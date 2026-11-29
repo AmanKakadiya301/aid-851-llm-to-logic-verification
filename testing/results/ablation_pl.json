@@ -1,0 +1,606 @@
+{
+  "measured_at_utc": "2026-11-23T17:42:31.179626+00:00",
+  "environment": {
+    "python": "3.12.14",
+    "platform": "macOS-27.0.1-arm64-arm-64bit"
+  },
+  "protocol": {
+    "repeats": 7,
+    "encoding": "The same parsed AST enters each variant. Rewrite time is included.",
+    "solver": "Same production DPLL with traces and a three-second limit per run. Solver construction and correctness checks are untimed.",
+    "order": "Variant order alternates per repeat.",
+    "correctness": "Independent truth-table values compared with existential CNF projections over every original assignment for both variants."
+  },
+  "results": [
+    {
+      "family": "biconditional",
+      "depth": 4,
+      "formulas": [
+        "((((A <-> B) <-> C) <-> D) <-> E)"
+      ],
+      "source_variables": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E"
+      ],
+      "original_assignments": 32,
+      "expected_satisfiable": true,
+      "dpll_omission": null,
+      "variants": {
+        "rewrite_first": {
+          "encoding_ms": [
+            0.01725,
+            0.011542,
+            0.010542,
+            0.010083,
+            0.009792,
+            0.009834,
+            0.009708
+          ],
+          "dpll_ms": [
+            0.922083,
+            0.632042,
+            0.627958,
+            0.623917,
+            0.609709,
+            0.619625,
+            0.605208
+          ],
+          "dpll_calls": [
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5
+          ],
+          "clauses": 136,
+          "auxiliary_variables": 45,
+          "projection_violations": 0,
+          "encoding_median_ms": 0.010083,
+          "dpll_median_ms": 0.623917,
+          "dpll_median_calls": 5
+        },
+        "native_gates": {
+          "encoding_ms": [
+            0.003875,
+            0.002125,
+            0.001875,
+            0.0015,
+            0.001541,
+            0.0015,
+            0.001583
+          ],
+          "dpll_ms": [
+            0.036,
+            0.029583,
+            0.03125,
+            0.031875,
+            0.03025,
+            0.028834,
+            0.029125
+          ],
+          "dpll_calls": [
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5
+          ],
+          "clauses": 17,
+          "auxiliary_variables": 4,
+          "projection_violations": 0,
+          "encoding_median_ms": 0.001583,
+          "dpll_median_ms": 0.03025,
+          "dpll_median_calls": 5
+        }
+      }
+    },
+    {
+      "family": "biconditional",
+      "depth": 8,
+      "formulas": [
+        "((((((((A <-> B) <-> C) <-> D) <-> E) <-> B) <-> C) <-> D) <-> E)"
+      ],
+      "source_variables": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E"
+      ],
+      "original_assignments": 32,
+      "expected_satisfiable": true,
+      "dpll_omission": null,
+      "variants": {
+        "rewrite_first": {
+          "encoding_ms": [
+            0.159458,
+            0.147667,
+            0.157292,
+            0.15075,
+            0.156292,
+            0.145875,
+            0.152875
+          ],
+          "dpll_ms": [
+            128.049666,
+            125.305083,
+            124.262625,
+            125.382625,
+            124.917875,
+            125.335792,
+            125.647125
+          ],
+          "dpll_calls": [
+            6,
+            6,
+            6,
+            6,
+            6,
+            6,
+            6
+          ],
+          "clauses": 2296,
+          "auxiliary_variables": 765,
+          "projection_violations": 0,
+          "encoding_median_ms": 0.152875,
+          "dpll_median_ms": 125.335792,
+          "dpll_median_calls": 6
+        },
+        "native_gates": {
+          "encoding_ms": [
+            0.007125,
+            0.0035,
+            0.010333,
+            0.004584,
+            0.00625,
+            0.002958,
+            0.006167
+          ],
+          "dpll_ms": [
+            0.083791,
+            0.073875,
+            0.084667,
+            0.073458,
+            0.082959,
+            0.07325,
+            0.08175
+          ],
+          "dpll_calls": [
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5
+          ],
+          "clauses": 33,
+          "auxiliary_variables": 8,
+          "projection_violations": 0,
+          "encoding_median_ms": 0.006167,
+          "dpll_median_ms": 0.08175,
+          "dpll_median_calls": 5
+        }
+      }
+    },
+    {
+      "family": "biconditional",
+      "depth": 12,
+      "formulas": [
+        "((((((((((((A <-> B) <-> C) <-> D) <-> E) <-> B) <-> C) <-> D) <-> E) <-> B) <-> C) <-> D) <-> E)"
+      ],
+      "source_variables": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E"
+      ],
+      "original_assignments": 32,
+      "expected_satisfiable": true,
+      "dpll_omission": "Encoding and correctness only for both variants at depth 12.",
+      "variants": {
+        "rewrite_first": {
+          "encoding_ms": [
+            2.853542,
+            2.546542,
+            2.720375,
+            2.526083,
+            2.534916,
+            2.51925,
+            2.53175
+          ],
+          "dpll_ms": [],
+          "dpll_calls": [],
+          "clauses": 36856,
+          "auxiliary_variables": 12285,
+          "projection_violations": 0,
+          "encoding_median_ms": 2.534916,
+          "dpll_median_ms": null,
+          "dpll_median_calls": null
+        },
+        "native_gates": {
+          "encoding_ms": [
+            0.011833,
+            0.004375,
+            0.006625,
+            0.003791,
+            0.004125,
+            0.003417,
+            0.003625
+          ],
+          "dpll_ms": [],
+          "dpll_calls": [],
+          "clauses": 49,
+          "auxiliary_variables": 12,
+          "projection_violations": 0,
+          "encoding_median_ms": 0.004125,
+          "dpll_median_ms": null,
+          "dpll_median_calls": null
+        }
+      }
+    },
+    {
+      "family": "implication_control",
+      "depth": 4,
+      "formulas": [
+        "((((A -> B) -> C) -> D) -> E)"
+      ],
+      "source_variables": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E"
+      ],
+      "original_assignments": 32,
+      "expected_satisfiable": true,
+      "dpll_omission": null,
+      "variants": {
+        "rewrite_first": {
+          "encoding_ms": [
+            0.003958,
+            0.002334,
+            0.001833,
+            0.001833,
+            0.001667,
+            0.001834,
+            0.00175
+          ],
+          "dpll_ms": [
+            0.043625,
+            0.022125,
+            0.021375,
+            0.020583,
+            0.020625,
+            0.021125,
+            0.021042
+          ],
+          "dpll_calls": [
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4
+          ],
+          "clauses": 13,
+          "auxiliary_variables": 4,
+          "projection_violations": 0,
+          "encoding_median_ms": 0.001833,
+          "dpll_median_ms": 0.021125,
+          "dpll_median_calls": 4
+        },
+        "native_gates": {
+          "encoding_ms": [
+            0.002833,
+            0.0015,
+            0.001375,
+            0.001209,
+            0.00125,
+            0.001541,
+            0.001375
+          ],
+          "dpll_ms": [
+            0.024458,
+            0.022417,
+            0.020833,
+            0.020875,
+            0.023959,
+            0.021875,
+            0.02075
+          ],
+          "dpll_calls": [
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4
+          ],
+          "clauses": 13,
+          "auxiliary_variables": 4,
+          "projection_violations": 0,
+          "encoding_median_ms": 0.001375,
+          "dpll_median_ms": 0.021875,
+          "dpll_median_calls": 4
+        }
+      }
+    },
+    {
+      "family": "implication_control",
+      "depth": 8,
+      "formulas": [
+        "((((((((A -> B) -> C) -> D) -> E) -> B) -> C) -> D) -> E)"
+      ],
+      "source_variables": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E"
+      ],
+      "original_assignments": 32,
+      "expected_satisfiable": true,
+      "dpll_omission": null,
+      "variants": {
+        "rewrite_first": {
+          "encoding_ms": [
+            0.005458,
+            0.003458,
+            0.003083,
+            0.003041,
+            0.002958,
+            0.003,
+            0.002875
+          ],
+          "dpll_ms": [
+            0.074334,
+            0.057458,
+            0.057084,
+            0.056459,
+            0.056292,
+            0.056333,
+            0.055875
+          ],
+          "dpll_calls": [
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5
+          ],
+          "clauses": 25,
+          "auxiliary_variables": 8,
+          "projection_violations": 0,
+          "encoding_median_ms": 0.003041,
+          "dpll_median_ms": 0.056459,
+          "dpll_median_calls": 5
+        },
+        "native_gates": {
+          "encoding_ms": [
+            0.002958,
+            0.002334,
+            0.002041,
+            0.001875,
+            0.002,
+            0.001875,
+            0.002
+          ],
+          "dpll_ms": [
+            0.061458,
+            0.058542,
+            0.056625,
+            0.056916,
+            0.057416,
+            0.056208,
+            0.056458
+          ],
+          "dpll_calls": [
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5
+          ],
+          "clauses": 25,
+          "auxiliary_variables": 8,
+          "projection_violations": 0,
+          "encoding_median_ms": 0.002,
+          "dpll_median_ms": 0.056916,
+          "dpll_median_calls": 5
+        }
+      }
+    },
+    {
+      "family": "implication_control",
+      "depth": 12,
+      "formulas": [
+        "((((((((((((A -> B) -> C) -> D) -> E) -> B) -> C) -> D) -> E) -> B) -> C) -> D) -> E)"
+      ],
+      "source_variables": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E"
+      ],
+      "original_assignments": 32,
+      "expected_satisfiable": true,
+      "dpll_omission": null,
+      "variants": {
+        "rewrite_first": {
+          "encoding_ms": [
+            0.008375,
+            0.004375,
+            0.004125,
+            0.004084,
+            0.003958,
+            0.004,
+            0.003917
+          ],
+          "dpll_ms": [
+            0.079584,
+            0.073083,
+            0.072834,
+            0.072042,
+            0.072167,
+            0.072,
+            0.072042
+          ],
+          "dpll_calls": [
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4
+          ],
+          "clauses": 37,
+          "auxiliary_variables": 12,
+          "projection_violations": 0,
+          "encoding_median_ms": 0.004084,
+          "dpll_median_ms": 0.072167,
+          "dpll_median_calls": 4
+        },
+        "native_gates": {
+          "encoding_ms": [
+            0.00325,
+            0.002917,
+            0.002666,
+            0.002542,
+            0.002625,
+            0.002667,
+            0.002583
+          ],
+          "dpll_ms": [
+            0.075833,
+            0.073667,
+            0.072541,
+            0.072209,
+            0.072292,
+            0.072542,
+            0.072375
+          ],
+          "dpll_calls": [
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4
+          ],
+          "clauses": 37,
+          "auxiliary_variables": 12,
+          "projection_violations": 0,
+          "encoding_median_ms": 0.002666,
+          "dpll_median_ms": 0.072541,
+          "dpll_median_calls": 4
+        }
+      }
+    },
+    {
+      "family": "inconsistent_claims",
+      "depth": 1,
+      "formulas": [
+        "(A <-> B)",
+        "A",
+        "!(B)"
+      ],
+      "source_variables": [
+        "A",
+        "B"
+      ],
+      "original_assignments": 4,
+      "expected_satisfiable": false,
+      "dpll_omission": null,
+      "variants": {
+        "rewrite_first": {
+          "encoding_ms": [
+            0.002667,
+            0.002042,
+            0.00175,
+            0.0015,
+            0.001541,
+            0.001541,
+            0.0015
+          ],
+          "dpll_ms": [
+            0.011042,
+            0.008417,
+            0.008167,
+            0.00825,
+            0.007875,
+            0.007834,
+            0.008041
+          ],
+          "dpll_calls": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "clauses": 12,
+          "auxiliary_variables": 3,
+          "projection_violations": 0,
+          "encoding_median_ms": 0.001541,
+          "dpll_median_ms": 0.008167,
+          "dpll_median_calls": 1
+        },
+        "native_gates": {
+          "encoding_ms": [
+            0.001291,
+            0.001,
+            0.000833,
+            0.00075,
+            0.000875,
+            0.00075,
+            0.000791
+          ],
+          "dpll_ms": [
+            0.004708,
+            0.004125,
+            0.00375,
+            0.00375,
+            0.003667,
+            0.003625,
+            0.003625
+          ],
+          "dpll_calls": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "clauses": 7,
+          "auxiliary_variables": 1,
+          "projection_violations": 0,
+          "encoding_median_ms": 0.000833,
+          "dpll_median_ms": 0.00375,
+          "dpll_median_calls": 1
+        }
+      }
+    }
+  ]
+}

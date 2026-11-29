@@ -1,0 +1,572 @@
+{
+  "created_at": "2026-11-23T17:24:10.257258+00:00",
+  "mode": "reviewed_fixture",
+  "semantic_fidelity_scored": false,
+  "cases": [
+    {
+      "case": "entailment",
+      "input": "If the alarm sounds, the light turns on. The alarm sounds. Is the light on?",
+      "expected_verdict": "ENTAILED",
+      "verdict_matches": true,
+      "reference_counterexample_verified": null,
+      "result": {
+        "status": "success",
+        "logic_type": "PL",
+        "translation": {
+          "premises": [
+            "A -> L",
+            "A"
+          ],
+          "conclusion": "L",
+          "propositions": {
+            "A": "The alarm sounds",
+            "L": "The light is on"
+          },
+          "predicates": {},
+          "constants": {},
+          "variables": [],
+          "structurally_valid": true,
+          "fidelity_verified": false,
+          "explanation": "Reviewed demonstration translation.",
+          "warnings": []
+        },
+        "verification": {
+          "status": "ENTAILED",
+          "entailed": true,
+          "premises_consistent": true,
+          "reason": "The premises together with the negation of the conclusion are unsatisfiable. Therefore, the conclusion is logically entailed.",
+          "model": null,
+          "sat_steps": {
+            "consistency": 1,
+            "entailment": 1
+          },
+          "proof_trace": {
+            "consistency": [
+              {
+                "step": 1,
+                "event": "dpll_call",
+                "depth": 0,
+                "clause_count": 5,
+                "assignment": {}
+              },
+              {
+                "step": 2,
+                "event": "unit_propagation",
+                "depth": 0,
+                "variable": 3,
+                "value": true,
+                "literal": 3,
+                "explanation": "Unit clause forces variable 3 to True"
+              },
+              {
+                "step": 3,
+                "event": "unit_propagation",
+                "depth": 0,
+                "variable": 1,
+                "value": true,
+                "literal": 1,
+                "explanation": "Unit clause forces variable 1 to True"
+              },
+              {
+                "step": 4,
+                "event": "unit_propagation",
+                "depth": 0,
+                "variable": 2,
+                "value": true,
+                "literal": 2,
+                "explanation": "Unit clause forces variable 2 to True"
+              },
+              {
+                "step": 5,
+                "event": "satisfiable",
+                "depth": 0,
+                "explanation": "A satisfying assignment was found"
+              }
+            ],
+            "entailment": [
+              {
+                "step": 1,
+                "event": "dpll_call",
+                "depth": 0,
+                "clause_count": 6,
+                "assignment": {}
+              },
+              {
+                "step": 2,
+                "event": "unit_propagation",
+                "depth": 0,
+                "variable": 3,
+                "value": true,
+                "literal": 3,
+                "explanation": "Unit clause forces variable 3 to True"
+              },
+              {
+                "step": 3,
+                "event": "unit_propagation",
+                "depth": 0,
+                "variable": 1,
+                "value": true,
+                "literal": 1,
+                "explanation": "Unit clause forces variable 1 to True"
+              },
+              {
+                "step": 4,
+                "event": "unit_propagation",
+                "depth": 0,
+                "variable": 2,
+                "value": true,
+                "literal": 2,
+                "explanation": "Unit clause forces variable 2 to True"
+              },
+              {
+                "step": 5,
+                "event": "conflict",
+                "depth": 0,
+                "reason": "Unit propagation produced an empty clause",
+                "literal": 2
+              },
+              {
+                "step": 6,
+                "event": "unsatisfiable",
+                "depth": 0,
+                "explanation": "All DPLL branches resulted in conflicts"
+              }
+            ]
+          },
+          "explanation": {
+            "consistency": [
+              "Unit propagation: variable 3 = True",
+              "Unit propagation: variable 1 = True",
+              "Unit propagation: variable 2 = True",
+              "SAT: a satisfying assignment was found"
+            ],
+            "entailment": [
+              "Unit propagation: variable 3 = True",
+              "Unit propagation: variable 1 = True",
+              "Unit propagation: variable 2 = True",
+              "Conflict: Unit propagation produced an empty clause",
+              "UNSAT: all DPLL branches resulted in conflicts"
+            ],
+            "final": "The premises together with the negated conclusion are UNSAT. Hence, the conclusion is entailed by the premises."
+          }
+        }
+      }
+    },
+    {
+      "case": "counterexample",
+      "input": "If the alarm sounds, the light turns on. The light is on. Did the alarm sound?",
+      "expected_verdict": "UNKNOWN",
+      "verdict_matches": true,
+      "reference_counterexample_verified": true,
+      "result": {
+        "status": "success",
+        "logic_type": "PL",
+        "translation": {
+          "premises": [
+            "A -> L",
+            "L"
+          ],
+          "conclusion": "A",
+          "propositions": {
+            "A": "The alarm sounds",
+            "L": "The light is on"
+          },
+          "predicates": {},
+          "constants": {},
+          "variables": [],
+          "structurally_valid": true,
+          "fidelity_verified": false,
+          "explanation": "Reviewed demonstration translation.",
+          "warnings": []
+        },
+        "verification": {
+          "status": "UNKNOWN",
+          "entailed": false,
+          "premises_consistent": true,
+          "reason": "Both the conclusion and its negation are consistent with the premises. Therefore, the premises do not determine the conclusion.",
+          "model": {
+            "A": false,
+            "L": true
+          },
+          "sat_steps": {
+            "consistency": 1,
+            "entailment": 1,
+            "contradiction": 1
+          },
+          "proof_trace": {
+            "consistency": [
+              {
+                "step": 1,
+                "event": "dpll_call",
+                "depth": 0,
+                "clause_count": 5,
+                "assignment": {}
+              },
+              {
+                "step": 2,
+                "event": "unit_propagation",
+                "depth": 0,
+                "variable": 3,
+                "value": true,
+                "literal": 3,
+                "explanation": "Unit clause forces variable 3 to True"
+              },
+              {
+                "step": 3,
+                "event": "unit_propagation",
+                "depth": 0,
+                "variable": 2,
+                "value": true,
+                "literal": 2,
+                "explanation": "Unit clause forces variable 2 to True"
+              },
+              {
+                "step": 4,
+                "event": "satisfiable",
+                "depth": 0,
+                "explanation": "A satisfying assignment was found"
+              }
+            ],
+            "entailment": [
+              {
+                "step": 1,
+                "event": "dpll_call",
+                "depth": 0,
+                "clause_count": 6,
+                "assignment": {}
+              },
+              {
+                "step": 2,
+                "event": "unit_propagation",
+                "depth": 0,
+                "variable": 3,
+                "value": true,
+                "literal": 3,
+                "explanation": "Unit clause forces variable 3 to True"
+              },
+              {
+                "step": 3,
+                "event": "unit_propagation",
+                "depth": 0,
+                "variable": 2,
+                "value": true,
+                "literal": 2,
+                "explanation": "Unit clause forces variable 2 to True"
+              },
+              {
+                "step": 4,
+                "event": "unit_propagation",
+                "depth": 0,
+                "variable": 1,
+                "value": false,
+                "literal": -1,
+                "explanation": "Unit clause forces variable 1 to False"
+              },
+              {
+                "step": 5,
+                "event": "satisfiable",
+                "depth": 0,
+                "explanation": "A satisfying assignment was found"
+              }
+            ],
+            "contradiction": [
+              {
+                "step": 1,
+                "event": "dpll_call",
+                "depth": 0,
+                "clause_count": 6,
+                "assignment": {}
+              },
+              {
+                "step": 2,
+                "event": "unit_propagation",
+                "depth": 0,
+                "variable": 3,
+                "value": true,
+                "literal": 3,
+                "explanation": "Unit clause forces variable 3 to True"
+              },
+              {
+                "step": 3,
+                "event": "unit_propagation",
+                "depth": 0,
+                "variable": 2,
+                "value": true,
+                "literal": 2,
+                "explanation": "Unit clause forces variable 2 to True"
+              },
+              {
+                "step": 4,
+                "event": "unit_propagation",
+                "depth": 0,
+                "variable": 1,
+                "value": true,
+                "literal": 1,
+                "explanation": "Unit clause forces variable 1 to True"
+              },
+              {
+                "step": 5,
+                "event": "satisfiable",
+                "depth": 0,
+                "explanation": "A satisfying assignment was found"
+              }
+            ]
+          },
+          "explanation": {
+            "consistency": [
+              "Unit propagation: variable 3 = True",
+              "Unit propagation: variable 2 = True",
+              "SAT: a satisfying assignment was found"
+            ],
+            "entailment": [
+              "Unit propagation: variable 3 = True",
+              "Unit propagation: variable 2 = True",
+              "Unit propagation: variable 1 = False",
+              "SAT: a satisfying assignment was found"
+            ],
+            "contradiction": [
+              "Unit propagation: variable 3 = True",
+              "Unit propagation: variable 2 = True",
+              "Unit propagation: variable 1 = True",
+              "SAT: a satisfying assignment was found"
+            ],
+            "final": "Both the conclusion and its negation are satisfiable with the premises. The premises therefore do not determine the conclusion."
+          }
+        }
+      }
+    },
+    {
+      "case": "resolution",
+      "input": "Every human is mortal. Socrates is human. Is Socrates mortal?",
+      "expected_verdict": "ENTAILED",
+      "verdict_matches": true,
+      "reference_counterexample_verified": null,
+      "result": {
+        "status": "success",
+        "logic_type": "FOL",
+        "translation": {
+          "premises": [
+            "forall x (Human(x) -> Mortal(x))",
+            "Human(Socrates)"
+          ],
+          "conclusion": "Mortal(Socrates)",
+          "propositions": {},
+          "predicates": {
+            "Human": {
+              "arity": 1
+            },
+            "Mortal": {
+              "arity": 1
+            }
+          },
+          "constants": {
+            "Socrates": "Socrates"
+          },
+          "variables": [
+            "x"
+          ],
+          "structurally_valid": true,
+          "fidelity_verified": false,
+          "explanation": "Reviewed demonstration translation.",
+          "warnings": []
+        },
+        "verification": {
+          "status": "ENTAILED",
+          "entailed": true,
+          "reason": "The premises and the negated conclusion yield the empty clause. The conclusion follows in classical logic. Premise consistency is undetermined.",
+          "premises_consistent": null,
+          "resolution": {
+            "checks": {
+              "consistency": {
+                "outcome": "SEARCH_EXHAUSTED",
+                "steps": 5,
+                "clauses_generated": 3,
+                "limit_reached": false,
+                "reason": "No additional clauses were generated."
+              },
+              "entailment": {
+                "outcome": "REFUTED",
+                "steps": 7,
+                "clauses_generated": 6,
+                "limit_reached": false,
+                "reason": "Empty clause derived by resolution."
+              },
+              "contradiction": {
+                "outcome": "NOT_RUN"
+              }
+            },
+            "steps": 7,
+            "clauses_generated": 6
+          },
+          "proof_trace": [
+            {
+              "stage": "parse",
+              "formula": "forall x (Human(x) -> Mortal(x))",
+              "detail": "Parsed formula as: forall x ((Human(x) -> Mortal(x)))"
+            },
+            {
+              "stage": "implication_elimination",
+              "formula": "forall x ((!(Human(x)) | Mortal(x)))",
+              "detail": "Removed implication and biconditional operators."
+            },
+            {
+              "stage": "nnf",
+              "formula": "forall x ((!(Human(x)) | Mortal(x)))",
+              "detail": "Moved negations inward using De Morgan's laws and quantifier duality."
+            },
+            {
+              "stage": "standardization",
+              "formula": "forall $V0 ((!(Human($V0)) | Mortal($V0)))",
+              "detail": "Renamed quantified variables apart to prevent variable capture."
+            },
+            {
+              "stage": "skolemization",
+              "formula": "(!(Human($V0)) | Mortal($V0))",
+              "detail": "Replaced existential variables with fresh Skolem constants/functions."
+            },
+            {
+              "stage": "cnf",
+              "clauses": [
+                "!Human($V0) | Mortal($V0)"
+              ],
+              "detail": "Converted the formula to conjunctive normal form."
+            },
+            {
+              "stage": "parse",
+              "formula": "Human(Socrates)",
+              "detail": "Parsed formula as: Human(Socrates)"
+            },
+            {
+              "stage": "implication_elimination",
+              "formula": "Human(Socrates)",
+              "detail": "Removed implication and biconditional operators."
+            },
+            {
+              "stage": "nnf",
+              "formula": "Human(Socrates)",
+              "detail": "Moved negations inward using De Morgan's laws and quantifier duality."
+            },
+            {
+              "stage": "standardization",
+              "formula": "Human(Socrates)",
+              "detail": "Renamed quantified variables apart to prevent variable capture."
+            },
+            {
+              "stage": "skolemization",
+              "formula": "Human(Socrates)",
+              "detail": "Replaced existential variables with fresh Skolem constants/functions."
+            },
+            {
+              "stage": "cnf",
+              "clauses": [
+                "Human(Socrates)"
+              ],
+              "detail": "Converted the formula to conjunctive normal form."
+            },
+            {
+              "stage": "parse",
+              "formula": "!(Mortal(Socrates))",
+              "detail": "Parsed formula as: !(Mortal(Socrates))"
+            },
+            {
+              "stage": "implication_elimination",
+              "formula": "!(Mortal(Socrates))",
+              "detail": "Removed implication and biconditional operators."
+            },
+            {
+              "stage": "nnf",
+              "formula": "!(Mortal(Socrates))",
+              "detail": "Moved negations inward using De Morgan's laws and quantifier duality."
+            },
+            {
+              "stage": "standardization",
+              "formula": "!(Mortal(Socrates))",
+              "detail": "Renamed quantified variables apart to prevent variable capture."
+            },
+            {
+              "stage": "skolemization",
+              "formula": "!(Mortal(Socrates))",
+              "detail": "Replaced existential variables with fresh Skolem constants/functions."
+            },
+            {
+              "stage": "cnf",
+              "clauses": [
+                "!Mortal(Socrates)"
+              ],
+              "detail": "Converted the formula to conjunctive normal form."
+            },
+            {
+              "stage": "resolution_start",
+              "clauses": [
+                "Human(Socrates)",
+                "!Mortal(Socrates)",
+                "!Human(X0) | Mortal(X0)"
+              ],
+              "detail": "Started first-order resolution with the generated clauses."
+            },
+            {
+              "stage": "unification",
+              "literal_pair": [
+                "!Human(R0)",
+                "Human(Socrates)"
+              ],
+              "substitution": "{R0 = Socrates}",
+              "detail": "Unified complementary literals before constructing the resolvent."
+            },
+            {
+              "stage": "resolution",
+              "parents": [
+                "!Human(X0) | Mortal(X0)",
+                "Human(Socrates)"
+              ],
+              "resolvent": "Mortal(Socrates)",
+              "detail": "Derived a resolvent by unifying complementary literals."
+            },
+            {
+              "stage": "unification",
+              "literal_pair": [
+                "Mortal(R1)",
+                "!Mortal(Socrates)"
+              ],
+              "substitution": "{R1 = Socrates}",
+              "detail": "Unified complementary literals before constructing the resolvent."
+            },
+            {
+              "stage": "resolution",
+              "parents": [
+                "!Human(X0) | Mortal(X0)",
+                "!Mortal(Socrates)"
+              ],
+              "resolvent": "!Human(Socrates)",
+              "detail": "Derived a resolvent by unifying complementary literals."
+            },
+            {
+              "stage": "unification",
+              "literal_pair": [
+                "Mortal(Socrates)",
+                "!Mortal(Socrates)"
+              ],
+              "substitution": "{}",
+              "detail": "Unified complementary literals before constructing the resolvent."
+            },
+            {
+              "stage": "resolution",
+              "parents": [
+                "Mortal(Socrates)",
+                "!Mortal(Socrates)"
+              ],
+              "resolvent": "\u25a1",
+              "detail": "Derived a resolvent by unifying complementary literals."
+            },
+            {
+              "stage": "empty_clause",
+              "clause": "\u25a1",
+              "detail": "Empty clause derived by resolution."
+            }
+          ],
+          "explanation": "Verification status: ENTAILED\n1. Parse the formula: Parsed formula as: forall x ((Human(x) -> Mortal(x))) Result: forall x (Human(x) -> Mortal(x))\n2. Eliminate implications: Removed implication and biconditional operators. Result: forall x ((!(Human(x)) | Mortal(x)))\n3. Convert to negation normal form: Moved negations inward using De Morgan's laws and quantifier duality. Result: forall x ((!(Human(x)) | Mortal(x)))\n4. Standardize variables apart: Renamed quantified variables apart to prevent variable capture. Result: forall $V0 ((!(Human($V0)) | Mortal($V0)))\n5. Skolemize existential variables: Replaced existential variables with fresh Skolem constants/functions. Result: (!(Human($V0)) | Mortal($V0))\n6. Convert to CNF: Converted the formula to conjunctive normal form. Clauses: !Human($V0) | Mortal($V0)\n7. Parse the formula: Parsed formula as: Human(Socrates) Result: Human(Socrates)\n8. Eliminate implications: Removed implication and biconditional operators. Result: Human(Socrates)\n9. Convert to negation normal form: Moved negations inward using De Morgan's laws and quantifier duality. Result: Human(Socrates)\n10. Standardize variables apart: Renamed quantified variables apart to prevent variable capture. Result: Human(Socrates)\n11. Skolemize existential variables: Replaced existential variables with fresh Skolem constants/functions. Result: Human(Socrates)\n12. Convert to CNF: Converted the formula to conjunctive normal form. Clauses: Human(Socrates)\n13. Parse the formula: Parsed formula as: !(Mortal(Socrates)) Result: !(Mortal(Socrates))\n14. Eliminate implications: Removed implication and biconditional operators. Result: !(Mortal(Socrates))\n15. Convert to negation normal form: Moved negations inward using De Morgan's laws and quantifier duality. Result: !(Mortal(Socrates))\n16. Standardize variables apart: Renamed quantified variables apart to prevent variable capture. Result: !(Mortal(Socrates))\n17. Skolemize existential variables: Replaced existential variables with fresh Skolem constants/functions. Result: !(Mortal(Socrates))\n18. Convert to CNF: Converted the formula to conjunctive normal form. Clauses: !Mortal(Socrates)\n19. Start resolution: Started first-order resolution with the generated clauses. Clauses: Human(Socrates); !Mortal(Socrates); !Human(X0) | Mortal(X0)\n20. Unify complementary literals: Unified complementary literals before constructing the resolvent. Literals: !Human(R0) and Human(Socrates) Substitution: {R0 = Socrates}\n21. Apply binary resolution: Derived a resolvent by unifying complementary literals. Parents: !Human(X0) | Mortal(X0) and Human(Socrates) Resolvent: Mortal(Socrates)\n22. Unify complementary literals: Unified complementary literals before constructing the resolvent. Literals: Mortal(R1) and !Mortal(Socrates) Substitution: {R1 = Socrates}\n23. Apply binary resolution: Derived a resolvent by unifying complementary literals. Parents: !Human(X0) | Mortal(X0) and !Mortal(Socrates) Resolvent: !Human(Socrates)\n24. Unify complementary literals: Unified complementary literals before constructing the resolvent. Literals: Mortal(Socrates) and !Mortal(Socrates) Substitution: {}\n25. Apply binary resolution: Derived a resolvent by unifying complementary literals. Parents: Mortal(Socrates) and !Mortal(Socrates) Resolvent: \u25a1\n26. Derive the empty clause: Empty clause derived by resolution. Clause: \u25a1"
+        }
+      }
+    }
+  ]
+}

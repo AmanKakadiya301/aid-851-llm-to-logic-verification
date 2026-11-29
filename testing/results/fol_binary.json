@@ -1,0 +1,6635 @@
+{
+  "executed_at": "2026-11-28T19:41:57.425704+05:30",
+  "summary": {
+    "PASS": 147
+  },
+  "verifier_verdicts": {
+    "ENTAILED": 34,
+    "UNKNOWN": 92,
+    "CONTRADICTED": 17,
+    "INCONSISTENT_PREMISES": 4
+  },
+  "seed": 8512026,
+  "interpretations_per_case": 66,
+  "cases": [
+    {
+      "id": "FOL-BINARY-001",
+      "category": "Differential Testing",
+      "input": {
+        "premises": [
+          "R(A,B)"
+        ],
+        "conclusion": "R(A,B)"
+      },
+      "expected": {
+        "verdicts_consistent_with_finite_models": [
+          "UNKNOWN",
+          "ENTAILED"
+        ]
+      },
+      "actual": "ENTAILED",
+      "status": "PASS",
+      "failure_explanation": "",
+      "witnesses_by_query_value": {
+        "true": {
+          "domain": [
+            0
+          ],
+          "constants": {
+            "A": 0,
+            "B": 0
+          },
+          "R": [
+            [
+              0,
+              0
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "id": "FOL-BINARY-002",
+      "category": "Differential Testing",
+      "input": {
+        "premises": [
+          "R(A,B)"
+        ],
+        "conclusion": "R(B,A)"
+      },
+      "expected": {
+        "verdicts_consistent_with_finite_models": [
+          "UNKNOWN"
+        ]
+      },
+      "actual": "UNKNOWN",
+      "status": "PASS",
+      "failure_explanation": "",
+      "witnesses_by_query_value": {
+        "true": {
+          "domain": [
+            0
+          ],
+          "constants": {
+            "A": 0,
+            "B": 0
+          },
+          "R": [
+            [
+              0,
+              0
+            ]
+          ]
+        },
+        "false": {
+          "domain": [
+            0,
+            1
+          ],
+          "constants": {
+            "A": 1,
+            "B": 0
+          },
+          "R": [
+            [
+              1,
+              0
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "id": "FOL-BINARY-003",
+      "category": "Differential Testing",
+      "input": {
+        "premises": [
+          "R(A,B)"
+        ],
+        "conclusion": "!(R(A,B))"
+      },
+      "expected": {
+        "verdicts_consistent_with_finite_models": [
+          "UNKNOWN",
+          "CONTRADICTED"
+        ]
+      },
+      "actual": "CONTRADICTED",
+      "status": "PASS",
+      "failure_explanation": "",
+      "witnesses_by_query_value": {
+        "false": {
+          "domain": [
+            0
+          ],
+          "constants": {
+            "A": 0,
+            "B": 0
+          },
+          "R": [
+            [
+              0,
+              0
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "id": "FOL-BINARY-004",
+      "category": "Differential Testing",
+      "input": {
+        "premises": [
+          "R(A,B)"
+        ],
+        "conclusion": "forall x (exists y (R(x,y)))"
+      },
+      "expected": {
+        "verdicts_consistent_with_finite_models": [
+          "UNKNOWN"
+        ]
+      },
+      "actual": "UNKNOWN",
+      "status": "PASS",
+      "failure_explanation": "",
+      "witnesses_by_query_value": {
+        "true": {
+          "domain": [
+            0
+          ],
+          "constants": {
+            "A": 0,
+            "B": 0
+          },
+          "R": [
+            [
+              0,
+              0
+            ]
+          ]
+        },
+        "false": {
+          "domain": [
+            0,
+            1
+          ],
+          "constants": {
+            "A": 1,
+            "B": 1
+          },
+          "R": [
+            [
+              1,
+              1
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "id": "FOL-BINARY-005",
+      "category": "Differential Testing",
+      "input": {
+        "premises": [
+          "R(A,B)"
+        ],
+        "conclusion": "exists y (forall x (R(x,y)))"
+      },
+      "expected": {
+        "verdicts_consistent_with_finite_models": [
+          "UNKNOWN"
+        ]
+      },
+      "actual": "UNKNOWN",
+      "status": "PASS",
+      "failure_explanation": "",
+      "witnesses_by_query_value": {
+        "true": {
+          "domain": [
+            0
+          ],
+          "constants": {
+            "A": 0,
+            "B": 0
+          },
+          "R": [
+            [
+              0,
+              0
+            ]
+          ]
+        },
+        "false": {
+          "domain": [
+            0,
+            1
+          ],
+          "constants": {
+            "A": 1,
+            "B": 1
+          },
+          "R": [
+            [
+              1,
+              1
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "id": "FOL-BINARY-006",
+      "category": "Differential Testing",
+      "input": {
+        "premises": [
+          "R(A,B)"
+        ],
+        "conclusion": "forall x (forall y ((R(x,y) -> R(y,x))))"
+      },
+      "expected": {
+        "verdicts_consistent_with_finite_models": [
+          "UNKNOWN"
+        ]
+      },
+      "actual": "UNKNOWN",
+      "status": "PASS",
+      "failure_explanation": "",
+      "witnesses_by_query_value": {
+        "true": {
+          "domain": [
+            0
+          ],
+          "constants": {
+            "A": 0,
+            "B": 0
+          },
+          "R": [
+            [
+              0,
+              0
+            ]
+          ]
+        },
+        "false": {
+          "domain": [
+            0,
+            1
+          ],
+          "constants": {
+            "A": 1,
+            "B": 0
+          },
+          "R": [
+            [
+              1,
+              0
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "id": "FOL-BINARY-007",
+      "category": "Differential Testing",
+      "input": {
+        "premises": [
+          "R(A,B)"
+        ],
+        "conclusion": "forall x (!(R(x,x)))"
+      },
+      "expected": {
+        "verdicts_consistent_with_finite_models": [
+          "UNKNOWN"
+        ]
+      },
+      "actual": "UNKNOWN",
+      "status": "PASS",
+      "failure_explanation": "",
+      "witnesses_by_query_value": {
+        "false": {
+          "domain": [
+            0
+          ],
+          "constants": {
+            "A": 0,
+            "B": 0
+          },
+          "R": [
+            [
+              0,
+              0
+            ]
+          ]
+        },
+        "true": {
+          "domain": [
+            0,
+            1
+          ],
+          "constants": {
+            "A": 1,
+            "B": 0
+          },
+          "R": [
+            [
+              1,
+              0
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "id": "FOL-BINARY-008",
+      "category": "Differential Testing",
+      "input": {
+        "premises": [
+          "R(A,B)"
+        ],
+        "conclusion": "forall x (forall y (R(x,y)))"
+      },
+      "expected": {
+        "verdicts_consistent_with_finite_models": [
+          "UNKNOWN"
+        ]
+      },
+      "actual": "UNKNOWN",
+      "status": "PASS",
+      "failure_explanation": "",
+      "witnesses_by_query_value": {
+        "true": {
+          "domain": [
+            0
+          ],
+          "constants": {
+            "A": 0,
+            "B": 0
+          },
+          "R": [
+            [
+              0,
+              0
+            ]
+          ]
+        },
+        "false": {
+          "domain": [
+            0,
+            1
+          ],
+          "constants": {
+            "A": 1,
+            "B": 1
+          },
+          "R": [
+            [
+              1,
+              1
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "id": "FOL-BINARY-009",
+      "category": "Differential Testing",
+      "input": {
+        "premises": [
+          "R(A,B)"
+        ],
+        "conclusion": "exists x (exists y (R(x,y)))"
+      },
+      "expected": {
+        "verdicts_consistent_with_finite_models": [
+          "UNKNOWN",
+          "ENTAILED"
+        ]
+      },
+      "actual": "ENTAILED",
+      "status": "PASS",
+      "failure_explanation": "",
+      "witnesses_by_query_value": {
+        "true": {
+          "domain": [
+            0
+          ],
+          "constants": {
+            "A": 0,
+            "B": 0
+          },
+          "R": [
+            [
+              0,
+              0
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "id": "FOL-BINARY-010",
+      "category": "Differential Testing",
+      "input": {
+        "premises": [
+          "R(B,A)"
+        ],
+        "conclusion": "R(A,B)"
+      },
+      "expected": {
+        "verdicts_consistent_with_finite_models": [
+          "UNKNOWN"
+        ]
+      },
+      "actual": "UNKNOWN",
+      "status": "PASS",
+      "failure_explanation": "",
+      "witnesses_by_query_value": {
+        "true": {
+          "domain": [
+            0
+          ],
+          "constants": {
+            "A": 0,
+            "B": 0
+          },
+          "R": [
+            [
+              0,
+              0
+            ]
+          ]
+        },
+        "false": {
+          "domain": [
+            0,
+            1
+          ],
+          "constants": {
+            "A": 0,
+            "B": 1
+          },
+          "R": [
+            [
+              1,
+              0
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "id": "FOL-BINARY-011",
+      "category": "Differential Testing",
+      "input": {
+        "premises": [
+          "R(B,A)"
+        ],
+        "conclusion": "R(B,A)"
+      },
+      "expected": {
+        "verdicts_consistent_with_finite_models": [
+          "UNKNOWN",
+          "ENTAILED"
+        ]
+      },
+      "actual": "ENTAILED",
+      "status": "PASS",
+      "failure_explanation": "",
+      "witnesses_by_query_value": {
+        "true": {
+          "domain": [
+            0
+          ],
+          "constants": {
+            "A": 0,
+            "B": 0
+          },
+          "R": [
+            [
+              0,
+              0
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "id": "FOL-BINARY-012",
+      "category": "Differential Testing",
+      "input": {
+        "premises": [
+          "R(B,A)"
+        ],
+        "conclusion": "!(R(A,B))"
+      },
+      "expected": {
+        "verdicts_consistent_with_finite_models": [
+          "UNKNOWN"
+        ]
+      },
+      "actual": "UNKNOWN",
+      "status": "PASS",
+      "failure_explanation": "",
+      "witnesses_by_query_value": {
+        "false": {
+          "domain": [
+            0
+          ],
+          "constants": {
+            "A": 0,
+            "B": 0
+          },
+          "R": [
+            [
+              0,
+              0
+            ]
+          ]
+        },
+        "true": {
+          "domain": [
+            0,
+            1
+          ],
+          "constants": {
+            "A": 0,
+            "B": 1
+          },
+          "R": [
+            [
+              1,
+              0
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "id": "FOL-BINARY-013",
+      "category": "Differential Testing",
+      "input": {
+        "premises": [
+          "R(B,A)"
+        ],
+        "conclusion": "forall x (exists y (R(x,y)))"
+      },
+      "expected": {
+        "verdicts_consistent_with_finite_models": [
+          "UNKNOWN"
+        ]
+      },
+      "actual": "UNKNOWN",
+      "status": "PASS",
+      "failure_explanation": "",
+      "witnesses_by_query_value": {
+        "true": {
+          "domain": [
+            0
+          ],
+          "constants": {
+            "A": 0,
+            "B": 0
+          },
+          "R": [
+            [
+              0,
+              0
+            ]
+          ]
+        },
+        "false": {
+          "domain": [
+            0,
+            1
+          ],
+          "constants": {
+            "A": 1,
+            "B": 1
+          },
+          "R": [
+            [
+              1,
+              1
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "id": "FOL-BINARY-014",
+      "category": "Differential Testing",
+      "input": {
+        "premises": [
+          "R(B,A)"
+        ],
+        "conclusion": "exists y (forall x (R(x,y)))"
+      },
+      "expected": {
+        "verdicts_consistent_with_finite_models": [
+          "UNKNOWN"
+        ]
+      },
+      "actual": "UNKNOWN",
+      "status": "PASS",
+      "failure_explanation": "",
+      "witnesses_by_query_value": {
+        "true": {
+          "domain": [
+            0
+          ],
+          "constants": {
+            "A": 0,
+            "B": 0
+          },
+          "R": [
+            [
+              0,
+              0
+            ]
+          ]
+        },
+        "false": {
+          "domain": [
+            0,
+            1
+          ],
+          "constants": {
+            "A": 1,
+            "B": 1
+          },
+          "R": [
+            [
+              1,
+              1
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "id": "FOL-BINARY-015",
+      "category": "Differential Testing",
+      "input": {
+        "premises": [
+          "R(B,A)"
+        ],
+        "conclusion": "forall x (forall y ((R(x,y) -> R(y,x))))"
+      },
+      "expected": {
+        "verdicts_consistent_with_finite_models": [
+          "UNKNOWN"
+        ]
+      },
+      "actual": "UNKNOWN",
+      "status": "PASS",
+      "failure_explanation": "",
+      "witnesses_by_query_value": {
+        "true": {
+          "domain": [
+            0
+          ],
+          "constants": {
+            "A": 0,
+            "B": 0
+          },
+          "R": [
+            [
+              0,
+              0
+            ]
+          ]
+        },
+        "false": {
+          "domain": [
+            0,
+            1
+          ],
+          "constants": {
+            "A": 0,
+            "B": 1
+          },
+          "R": [
+            [
+              1,
+              0
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "id": "FOL-BINARY-016",
+      "category": "Differential Testing",
+      "input": {
+        "premises": [
+          "R(B,A)"
+        ],
+        "conclusion": "forall x (!(R(x,x)))"
+      },
+      "expected": {
+        "verdicts_consistent_with_finite_models": [
+          "UNKNOWN"
+        ]
+      },
+      "actual": "UNKNOWN",
+      "status": "PASS",
+      "failure_explanation": "",
+      "witnesses_by_query_value": {
+        "false": {
+          "domain": [
+            0
+          ],
+          "constants": {
+            "A": 0,
+            "B": 0
+          },
+          "R": [
+            [
+              0,
+              0
+            ]
+          ]
+        },
+        "true": {
+          "domain": [
+            0,
+            1
+          ],
+          "constants": {
+            "A": 0,
+            "B": 1
+          },
+          "R": [
+            [
+              1,
+              0
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "id": "FOL-BINARY-017",
+      "category": "Differential Testing",
+      "input": {
+        "premises": [
+          "R(B,A)"
+        ],
+        "conclusion": "forall x (forall y (R(x,y)))"
+      },
+      "expected": {
+        "verdicts_consistent_with_finite_models": [
+          "UNKNOWN"
+        ]
+      },
+      "actual": "UNKNOWN",
+      "status": "PASS",
+      "failure_explanation": "",
+      "witnesses_by_query_value": {
+        "true": {
+          "domain": [
+            0
+          ],
+          "constants": {
+            "A": 0,
+            "B": 0
+          },
+          "R": [
+            [
+              0,
+              0
+            ]
+          ]
+        },
+        "false": {
+          "domain": [
+            0,
+            1
+          ],
+          "constants": {
+            "A": 1,
+            "B": 1
+          },
+          "R": [
+            [
+              1,
+              1
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "id": "FOL-BINARY-018",
+      "category": "Differential Testing",
+      "input": {
+        "premises": [
+          "R(B,A)"
+        ],
+        "conclusion": "exists x (exists y (R(x,y)))"
+      },
+      "expected": {
+        "verdicts_consistent_with_finite_models": [
+          "UNKNOWN",
+          "ENTAILED"
+        ]
+      },
+      "actual": "ENTAILED",
+      "status": "PASS",
+      "failure_explanation": "",
+      "witnesses_by_query_value": {
+        "true": {
+          "domain": [
+            0
+          ],
+          "constants": {
+            "A": 0,
+            "B": 0
+          },
+          "R": [
+            [
+              0,
+              0
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "id": "FOL-BINARY-019",
+      "category": "Differential Testing",
+      "input": {
+        "premises": [
+          "!(R(A,B))"
+        ],
+        "conclusion": "R(A,B)"
+      },
+      "expected": {
+        "verdicts_consistent_with_finite_models": [
+          "UNKNOWN",
+          "CONTRADICTED"
+        ]
+      },
+      "actual": "CONTRADICTED",
+      "status": "PASS",
+      "failure_explanation": "",
+      "witnesses_by_query_value": {
+        "false": {
+          "domain": [
+            0
+          ],
+          "constants": {
+            "A": 0,
+            "B": 0
+          },
+          "R": []
+        }
+      }
+    },
+    {
+      "id": "FOL-BINARY-020",
+      "category": "Differential Testing",
+      "input": {
+        "premises": [
+          "!(R(A,B))"
+        ],
+        "conclusion": "R(B,A)"
+      },
+      "expected": {
+        "verdicts_consistent_with_finite_models": [
+          "UNKNOWN"
+        ]
+      },
+      "actual": "UNKNOWN",
+      "status": "PASS",
+      "failure_explanation": "",
+      "witnesses_by_query_value": {
+        "false": {
+          "domain": [
+            0
+          ],
+          "constants": {
+            "A": 0,
+            "B": 0
+          },
+          "R": []
+        },
+        "true": {
+          "domain": [
+            0,
+            1
+          ],
+          "constants": {
+            "A": 0,
+            "B": 1
+          },
+          "R": [
+            [
+              1,
+              0
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "id": "FOL-BINARY-021",
+      "category": "Differential Testing",
+      "input": {
+        "premises": [
+          "!(R(A,B))"
+        ],
+        "conclusion": "!(R(A,B))"
+      },
+      "expected": {
+        "verdicts_consistent_with_finite_models": [
+          "UNKNOWN",
+          "ENTAILED"
+        ]
+      },
+      "actual": "ENTAILED",
+      "status": "PASS",
+      "failure_explanation": "",
+      "witnesses_by_query_value": {
+        "true": {
+          "domain": [
+            0
+          ],
+          "constants": {
+            "A": 0,
+            "B": 0
+          },
+          "R": []
+        }
+      }
+    },
+    {
+      "id": "FOL-BINARY-022",
+      "category": "Differential Testing",
+      "input": {
+        "premises": [
+          "!(R(A,B))"
+        ],
+        "conclusion": "forall x (exists y (R(x,y)))"
+      },
+      "expected": {
+        "verdicts_consistent_with_finite_models": [
+          "UNKNOWN"
+        ]
+      },
+      "actual": "UNKNOWN",
+      "status": "PASS",
+      "failure_explanation": "",
+      "witnesses_by_query_value": {
+        "false": {
+          "domain": [
+            0
+          ],
+          "constants": {
+            "A": 0,
+            "B": 0
+          },
+          "R": []
+        },
+        "true": {
+          "domain": [
+            0,
+            1
+          ],
+          "constants": {
+            "A": 0,
+            "B": 0
+          },
+          "R": [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              1
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "id": "FOL-BINARY-023",
+      "category": "Differential Testing",
+      "input": {
+        "premises": [
+          "!(R(A,B))"
+        ],
+        "conclusion": "exists y (forall x (R(x,y)))"
+      },
+      "expected": {
+        "verdicts_consistent_with_finite_models": [
+          "UNKNOWN"
+        ]
+      },
+      "actual": "UNKNOWN",
+      "status": "PASS",
+      "failure_explanation": "",
+      "witnesses_by_query_value": {
+        "false": {
+          "domain": [
+            0
+          ],
+          "constants": {
+            "A": 0,
+            "B": 0
+          },
+          "R": []
+        },
+        "true": {
+          "domain": [
+            0,
+            1
+          ],
+          "constants": {
+            "A": 0,
+            "B": 0
+          },
+          "R": [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              1
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "id": "FOL-BINARY-024",
+      "category": "Differential Testing",
+      "input": {
+        "premises": [
+          "!(R(A,B))"
+        ],
+        "conclusion": "forall x (forall y ((R(x,y) -> R(y,x))))"
+      },
+      "expected": {
+        "verdicts_consistent_with_finite_models": [
+          "UNKNOWN"
+        ]
+      },
+      "actual": "UNKNOWN",
+      "status": "PASS",
+      "failure_explanation": "",
+      "witnesses_by_query_value": {
+        "true": {
+          "domain": [
+            0
+          ],
+          "constants": {
+            "A": 0,
+            "B": 0
+          },
+          "R": []
+        },
+        "false": {
+          "domain": [
+            0,
+            1
+          ],
+          "constants": {
+            "A": 0,
+            "B": 0
+          },
+          "R": [
+            [
+              1,
+              0
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "id": "FOL-BINARY-025",
+      "category": "Differential Testing",
+      "input": {
+        "premises": [
+          "!(R(A,B))"
+        ],
+        "conclusion": "forall x (!(R(x,x)))"
+      },
+      "expected": {
+        "verdicts_consistent_with_finite_models": [
+          "UNKNOWN"
+        ]
+      },
+      "actual": "UNKNOWN",
+      "status": "PASS",
+      "failure_explanation": "",
+      "witnesses_by_query_value": {
+        "true": {
+          "domain": [
+            0
+          ],
+          "constants": {
+            "A": 0,
+            "B": 0
+          },
+          "R": []
+        },
+        "false": {
+          "domain": [
+            0,
+            1
+          ],
+          "constants": {
+            "A": 0,
+            "B": 0
+          },
+          "R": [
+            [
+              1,
+              1
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "id": "FOL-BINARY-026",
+      "category": "Differential Testing",
+      "input": {
+        "premises": [
+          "!(R(A,B))"
+        ],
+        "conclusion": "forall x (forall y (R(x,y)))"
+      },
+      "expected": {
+        "verdicts_consistent_with_finite_models": [
+          "UNKNOWN",
+          "CONTRADICTED"
+        ]
+      },
+      "actual": "CONTRADICTED",
+      "status": "PASS",
+      "failure_explanation": "",
+      "witnesses_by_query_value": {
+        "false": {
+          "domain": [
+            0
+          ],
+          "constants": {
+            "A": 0,
+            "B": 0
+          },
+          "R": []
+        }
+      }
+    },
+    {
+      "id": "FOL-BINARY-027",
+      "category": "Differential Testing",
+      "input": {
+        "premises": [
+          "!(R(A,B))"
+        ],
+        "conclusion": "exists x (exists y (R(x,y)))"
+      },
+      "expected": {
+        "verdicts_consistent_with_finite_models": [
+          "UNKNOWN"
+        ]
+      },
+      "actual": "UNKNOWN",
+      "status": "PASS",
+      "failure_explanation": "",
+      "witnesses_by_query_value": {
+        "false": {
+          "domain": [
+            0
+          ],
+          "constants": {
+            "A": 0,
+            "B": 0
+          },
+          "R": []
+        },
+        "true": {
+          "domain": [
+            0,
+            1
+          ],
+          "constants": {
+            "A": 0,
+            "B": 0
+          },
+          "R": [
+            [
+              1,
+              1
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "id": "FOL-BINARY-028",
+      "category": "Differential Testing",
+      "input": {
+        "premises": [
+          "forall x (exists y (R(x,y)))"
+        ],
+        "conclusion": "R(A,B)"
+      },
+      "expected": {
+        "verdicts_consistent_with_finite_models": [
+          "UNKNOWN"
+        ]
+      },
+      "actual": "UNKNOWN",
+      "status": "PASS",
+      "failure_explanation": "",
+      "witnesses_by_query_value": {
+        "true": {
+          "domain": [
+            0
+          ],
+          "constants": {
+            "A": 0,
+            "B": 0
+          },
+          "R": [
+            [
+              0,
+              0
+            ]
+          ]
+        },
+        "false": {
+          "domain": [
+            0,
+            1
+          ],
+          "constants": {
+            "A": 0,
+            "B": 0
+          },
+          "R": [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              1
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "id": "FOL-BINARY-029",
+      "category": "Differential Testing",
+      "input": {
+        "premises": [
+          "forall x (exists y (R(x,y)))"
+        ],
+        "conclusion": "R(B,A)"
+      },
+      "expected": {
+        "verdicts_consistent_with_finite_models": [
+          "UNKNOWN"
+        ]
+      },
+      "actual": "UNKNOWN",
+      "status": "PASS",
+      "failure_explanation": "",
+      "witnesses_by_query_value": {
+        "true": {
+          "domain": [
+            0
+          ],
+          "constants": {
+            "A": 0,
+            "B": 0
+          },
+          "R": [
+            [
+              0,
+              0
+            ]
+          ]
+        },
+        "false": {
+          "domain": [
+            0,
+            1
+          ],
+          "constants": {
+            "A": 0,
+            "B": 0
+          },
+          "R": [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              1
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "id": "FOL-BINARY-030",
+      "category": "Differential Testing",
+      "input": {
+        "premises": [
+          "forall x (exists y (R(x,y)))"
+        ],
+        "conclusion": "!(R(A,B))"
+      },
+      "expected": {
+        "verdicts_consistent_with_finite_models": [
+          "UNKNOWN"
+        ]
+      },
+      "actual": "UNKNOWN",
+      "status": "PASS",
+      "failure_explanation": "",
+      "witnesses_by_query_value": {
+        "false": {
+          "domain": [
+            0
+          ],
+          "constants": {
+            "A": 0,
+            "B": 0
+          },
+          "R": [
+            [
+              0,
+              0
+            ]
+          ]
+        },
+        "true": {
+          "domain": [
+            0,
+            1
+          ],
+          "constants": {
+            "A": 0,
+            "B": 0
+          },
+          "R": [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              1
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "id": "FOL-BINARY-031",
+      "category": "Differential Testing",
+      "input": {
+        "premises": [
+          "forall x (exists y (R(x,y)))"
+        ],
+        "conclusion": "forall x (exists y (R(x,y)))"
+      },
+      "expected": {
+        "verdicts_consistent_with_finite_models": [
+          "UNKNOWN",
+          "ENTAILED"
+        ]
+      },
+      "actual": "ENTAILED",
+      "status": "PASS",
+      "failure_explanation": "",
+      "witnesses_by_query_value": {
+        "true": {
+          "domain": [
+            0
+          ],
+          "constants": {
+            "A": 0,
+            "B": 0
+          },
+          "R": [
+            [
+              0,
+              0
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "id": "FOL-BINARY-032",
+      "category": "Differential Testing",
+      "input": {
+        "premises": [
+          "forall x (exists y (R(x,y)))"
+        ],
+        "conclusion": "exists y (forall x (R(x,y)))"
+      },
+      "expected": {
+        "verdicts_consistent_with_finite_models": [
+          "UNKNOWN"
+        ]
+      },
+      "actual": "UNKNOWN",
+      "status": "PASS",
+      "failure_explanation": "",
+      "witnesses_by_query_value": {
+        "true": {
+          "domain": [
+            0
+          ],
+          "constants": {
+            "A": 0,
+            "B": 0
+          },
+          "R": [
+            [
+              0,
+              0
+            ]
+          ]
+        },
+        "false": {
+          "domain": [
+            0,
+            1
+          ],
+          "constants": {
+            "A": 0,
+            "B": 0
+          },
+          "R": [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              0
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "id": "FOL-BINARY-033",
+      "category": "Differential Testing",
+      "input": {
+        "premises": [
+          "forall x (exists y (R(x,y)))"
+        ],
+        "conclusion": "forall x (forall y ((R(x,y) -> R(y,x))))"
+      },
+      "expected": {
+        "verdicts_consistent_with_finite_models": [
+          "UNKNOWN"
+        ]
+      },
+      "actual": "UNKNOWN",
+      "status": "PASS",
+      "failure_explanation": "",
+      "witnesses_by_query_value": {
+        "true": {
+          "domain": [
+            0
+          ],
+          "constants": {
+            "A": 0,
+            "B": 0
+          },
+          "R": [
+            [
+              0,
+              0
+            ]
+          ]
+        },
+        "false": {
+          "domain": [
+            0,
+            1
+          ],
+          "constants": {
+            "A": 0,
+            "B": 0
+          },
+          "R": [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              1
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "id": "FOL-BINARY-034",
+      "category": "Differential Testing",
+      "input": {
+        "premises": [
+          "forall x (exists y (R(x,y)))"
+        ],
+        "conclusion": "forall x (!(R(x,x)))"
+      },
+      "expected": {
+        "verdicts_consistent_with_finite_models": [
+          "UNKNOWN"
+        ]
+      },
+      "actual": "UNKNOWN",
+      "status": "PASS",
+      "failure_explanation": "",
+      "witnesses_by_query_value": {
+        "false": {
+          "domain": [
+            0
+          ],
+          "constants": {
+            "A": 0,
+            "B": 0
+          },
+          "R": [
+            [
+              0,
+              0
+            ]
+          ]
+        },
+        "true": {
+          "domain": [
+            0,
+            1
+          ],
+          "constants": {
+            "A": 0,
+            "B": 0
+          },
+          "R": [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              0
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "id": "FOL-BINARY-035",
+      "category": "Differential Testing",
+      "input": {
+        "premises": [
+          "forall x (exists y (R(x,y)))"
+        ],
+        "conclusion": "forall x (forall y (R(x,y)))"
+      },
+      "expected": {
+        "verdicts_consistent_with_finite_models": [
+          "UNKNOWN"
+        ]
+      },
+      "actual": "UNKNOWN",
+      "status": "PASS",
+      "failure_explanation": "",
+      "witnesses_by_query_value": {
+        "true": {
+          "domain": [
+            0
+          ],
+          "constants": {
+            "A": 0,
+            "B": 0
+          },
+          "R": [
+            [
+              0,
+              0
+            ]
+          ]
+        },
+        "false": {
+          "domain": [
+            0,
+            1
+          ],
+          "constants": {
+            "A": 0,
+            "B": 0
+          },
+          "R": [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              1
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "id": "FOL-BINARY-036",
+      "category": "Differential Testing",
+      "input": {
+        "premises": [
+          "forall x (exists y (R(x,y)))"
+        ],
+        "conclusion": "exists x (exists y (R(x,y)))"
+      },
+      "expected": {
+        "verdicts_consistent_with_finite_models": [
+          "UNKNOWN",
+          "ENTAILED"
+        ]
+      },
+      "actual": "ENTAILED",
+      "status": "PASS",
+      "failure_explanation": "",
+      "witnesses_by_query_value": {
+        "true": {
+          "domain": [
+            0
+          ],
+          "constants": {
+            "A": 0,
+            "B": 0
+          },
+          "R": [
+            [
+              0,
+              0
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "id": "FOL-BINARY-037",
+      "category": "Differential Testing",
+      "input": {
+        "premises": [
+          "exists y (forall x (R(x,y)))"
+        ],
+        "conclusion": "R(A,B)"
+      },
+      "expected": {
+        "verdicts_consistent_with_finite_models": [
+          "UNKNOWN"
+        ]
+      },
+      "actual": "UNKNOWN",
+      "status": "PASS",
+      "failure_explanation": "",
+      "witnesses_by_query_value": {
+        "true": {
+          "domain": [
+            0
+          ],
+          "constants": {
+            "A": 0,
+            "B": 0
+          },
+          "R": [
+            [
+              0,
+              0
+            ]
+          ]
+        },
+        "false": {
+          "domain": [
+            0,
+            1
+          ],
+          "constants": {
+            "A": 0,
+            "B": 0
+          },
+          "R": [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              1
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "id": "FOL-BINARY-038",
+      "category": "Differential Testing",
+      "input": {
+        "premises": [
+          "exists y (forall x (R(x,y)))"
+        ],
+        "conclusion": "R(B,A)"
+      },
+      "expected": {
+        "verdicts_consistent_with_finite_models": [
+          "UNKNOWN"
+        ]
+      },
+      "actual": "UNKNOWN",
+      "status": "PASS",
+      "failure_explanation": "",
+      "witnesses_by_query_value": {
+        "true": {
+          "domain": [
+            0
+          ],
+          "constants": {
+            "A": 0,
+            "B": 0
+          },
+          "R": [
+            [
+              0,
+              0
+            ]
+          ]
+        },
+        "false": {
+          "domain": [
+            0,
+            1
+          ],
+          "constants": {
+            "A": 0,
+            "B": 0
+          },
+          "R": [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              1
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "id": "FOL-BINARY-039",
+      "category": "Differential Testing",
+      "input": {
+        "premises": [
+          "exists y (forall x (R(x,y)))"
+        ],
+        "conclusion": "!(R(A,B))"
+      },
+      "expected": {
+        "verdicts_consistent_with_finite_models": [
+          "UNKNOWN"
+        ]
+      },
+      "actual": "UNKNOWN",
+      "status": "PASS",
+      "failure_explanation": "",
+      "witnesses_by_query_value": {
+        "false": {
+          "domain": [
+            0
+          ],
+          "constants": {
+            "A": 0,
+            "B": 0
+          },
+          "R": [
+            [
+              0,
+              0
+            ]
+          ]
+        },
+        "true": {
+          "domain": [
+            0,
+            1
+          ],
+          "constants": {
+            "A": 0,
+            "B": 0
+          },
+          "R": [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              1
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "id": "FOL-BINARY-040",
+      "category": "Differential Testing",
+      "input": {
+        "premises": [
+          "exists y (forall x (R(x,y)))"
+        ],
+        "conclusion": "forall x (exists y (R(x,y)))"
+      },
+      "expected": {
+        "verdicts_consistent_with_finite_models": [
+          "UNKNOWN",
+          "ENTAILED"
+        ]
+      },
+      "actual": "ENTAILED",
+      "status": "PASS",
+      "failure_explanation": "",
+      "witnesses_by_query_value": {
+        "true": {
+          "domain": [
+            0
+          ],
+          "constants": {
+            "A": 0,
+            "B": 0
+          },
+          "R": [
+            [
+              0,
+              0
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "id": "FOL-BINARY-041",
+      "category": "Differential Testing",
+      "input": {
+        "premises": [
+          "exists y (forall x (R(x,y)))"
+        ],
+        "conclusion": "exists y (forall x (R(x,y)))"
+      },
+      "expected": {
+        "verdicts_consistent_with_finite_models": [
+          "UNKNOWN",
+          "ENTAILED"
+        ]
+      },
+      "actual": "ENTAILED",
+      "status": "PASS",
+      "failure_explanation": "",
+      "witnesses_by_query_value": {
+        "true": {
+          "domain": [
+            0
+          ],
+          "constants": {
+            "A": 0,
+            "B": 0
+          },
+          "R": [
+            [
+              0,
+              0
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "id": "FOL-BINARY-042",
+      "category": "Differential Testing",
+      "input": {
+        "premises": [
+          "exists y (forall x (R(x,y)))"
+        ],
+        "conclusion": "forall x (forall y ((R(x,y) -> R(y,x))))"
+      },
+      "expected": {
+        "verdicts_consistent_with_finite_models": [
+          "UNKNOWN"
+        ]
+      },
+      "actual": "UNKNOWN",
+      "status": "PASS",
+      "failure_explanation": "",
+      "witnesses_by_query_value": {
+        "true": {
+          "domain": [
+            0
+          ],
+          "constants": {
+            "A": 0,
+            "B": 0
+          },
+          "R": [
+            [
+              0,
+              0
+            ]
+          ]
+        },
+        "false": {
+          "domain": [
+            0,
+            1
+          ],
+          "constants": {
+            "A": 0,
+            "B": 0
+          },
+          "R": [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              1
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "id": "FOL-BINARY-043",
+      "category": "Differential Testing",
+      "input": {
+        "premises": [
+          "exists y (forall x (R(x,y)))"
+        ],
+        "conclusion": "forall x (!(R(x,x)))"
+      },
+      "expected": {
+        "verdicts_consistent_with_finite_models": [
+          "UNKNOWN",
+          "CONTRADICTED"
+        ]
+      },
+      "actual": "CONTRADICTED",
+      "status": "PASS",
+      "failure_explanation": "",
+      "witnesses_by_query_value": {
+        "false": {
+          "domain": [
+            0
+          ],
+          "constants": {
+            "A": 0,
+            "B": 0
+          },
+          "R": [
+            [
+              0,
+              0
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "id": "FOL-BINARY-044",
+      "category": "Differential Testing",
+      "input": {
+        "premises": [
+          "exists y (forall x (R(x,y)))"
+        ],
+        "conclusion": "forall x (forall y (R(x,y)))"
+      },
+      "expected": {
+        "verdicts_consistent_with_finite_models": [
+          "UNKNOWN"
+        ]
+      },
+      "actual": "UNKNOWN",
+      "status": "PASS",
+      "failure_explanation": "",
+      "witnesses_by_query_value": {
+        "true": {
+          "domain": [
+            0
+          ],
+          "constants": {
+            "A": 0,
+            "B": 0
+          },
+          "R": [
+            [
+              0,
+              0
+            ]
+          ]
+        },
+        "false": {
+          "domain": [
+            0,
+            1
+          ],
+          "constants": {
+            "A": 0,
+            "B": 0
+          },
+          "R": [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              1
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "id": "FOL-BINARY-045",
+      "category": "Differential Testing",
+      "input": {
+        "premises": [
+          "exists y (forall x (R(x,y)))"
+        ],
+        "conclusion": "exists x (exists y (R(x,y)))"
+      },
+      "expected": {
+        "verdicts_consistent_with_finite_models": [
+          "UNKNOWN",
+          "ENTAILED"
+        ]
+      },
+      "actual": "ENTAILED",
+      "status": "PASS",
+      "failure_explanation": "",
+      "witnesses_by_query_value": {
+        "true": {
+          "domain": [
+            0
+          ],
+          "constants": {
+            "A": 0,
+            "B": 0
+          },
+          "R": [
+            [
+              0,
+              0
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "id": "FOL-BINARY-046",
+      "category": "Differential Testing",
+      "input": {
+        "premises": [
+          "forall x (forall y ((R(x,y) -> R(y,x))))"
+        ],
+        "conclusion": "R(A,B)"
+      },
+      "expected": {
+        "verdicts_consistent_with_finite_models": [
+          "UNKNOWN"
+        ]
+      },
+      "actual": "UNKNOWN",
+      "status": "PASS",
+      "failure_explanation": "",
+      "witnesses_by_query_value": {
+        "false": {
+          "domain": [
+            0
+          ],
+          "constants": {
+            "A": 0,
+            "B": 0
+          },
+          "R": []
+        },
+        "true": {
+          "domain": [
+            0
+          ],
+          "constants": {
+            "A": 0,
+            "B": 0
+          },
+          "R": [
+            [
+              0,
+              0
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "id": "FOL-BINARY-047",
+      "category": "Differential Testing",
+      "input": {
+        "premises": [
+          "forall x (forall y ((R(x,y) -> R(y,x))))"
+        ],
+        "conclusion": "R(B,A)"
+      },
+      "expected": {
+        "verdicts_consistent_with_finite_models": [
+          "UNKNOWN"
+        ]
+      },
+      "actual": "UNKNOWN",
+      "status": "PASS",
+      "failure_explanation": "",
+      "witnesses_by_query_value": {
+        "false": {
+          "domain": [
+            0
+          ],
+          "constants": {
+            "A": 0,
+            "B": 0
+          },
+          "R": []
+        },
+        "true": {
+          "domain": [
+            0
+          ],
+          "constants": {
+            "A": 0,
+            "B": 0
+          },
+          "R": [
+            [
+              0,
+              0
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "id": "FOL-BINARY-048",
+      "category": "Differential Testing",
+      "input": {
+        "premises": [
+          "forall x (forall y ((R(x,y) -> R(y,x))))"
+        ],
+        "conclusion": "!(R(A,B))"
+      },
+      "expected": {
+        "verdicts_consistent_with_finite_models": [
+          "UNKNOWN"
+        ]
+      },
+      "actual": "UNKNOWN",
+      "status": "PASS",
+      "failure_explanation": "",
+      "witnesses_by_query_value": {
+        "true": {
+          "domain": [
+            0
+          ],
+          "constants": {
+            "A": 0,
+            "B": 0
+          },
+          "R": []
+        },
+        "false": {
+          "domain": [
+            0
+          ],
+          "constants": {
+            "A": 0,
+            "B": 0
+          },
+          "R": [
+            [
+              0,
+              0
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "id": "FOL-BINARY-049",
+      "category": "Differential Testing",
+      "input": {
+        "premises": [
+          "forall x (forall y ((R(x,y) -> R(y,x))))"
+        ],
+        "conclusion": "forall x (exists y (R(x,y)))"
+      },
+      "expected": {
+        "verdicts_consistent_with_finite_models": [
+          "UNKNOWN"
+        ]
+      },
+      "actual": "UNKNOWN",
+      "status": "PASS",
+      "failure_explanation": "",
+      "witnesses_by_query_value": {
+        "false": {
+          "domain": [
+            0
+          ],
+          "constants": {
+            "A": 0,
+            "B": 0
+          },
+          "R": []
+        },
+        "true": {
+          "domain": [
+            0
+          ],
+          "constants": {
+            "A": 0,
+            "B": 0
+          },
+          "R": [
+            [
+              0,
+              0
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "id": "FOL-BINARY-050",
+      "category": "Differential Testing",
+      "input": {
+        "premises": [
+          "forall x (forall y ((R(x,y) -> R(y,x))))"
+        ],
+        "conclusion": "exists y (forall x (R(x,y)))"
+      },
+      "expected": {
+        "verdicts_consistent_with_finite_models": [
+          "UNKNOWN"
+        ]
+      },
+      "actual": "UNKNOWN",
+      "status": "PASS",
+      "failure_explanation": "",
+      "witnesses_by_query_value": {
+        "false": {
+          "domain": [
+            0
+          ],
+          "constants": {
+            "A": 0,
+            "B": 0
+          },
+          "R": []
+        },
+        "true": {
+          "domain": [
+            0
+          ],
+          "constants": {
+            "A": 0,
+            "B": 0
+          },
+          "R": [
+            [
+              0,
+              0
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "id": "FOL-BINARY-051",
+      "category": "Differential Testing",
+      "input": {
+        "premises": [
+          "forall x (forall y ((R(x,y) -> R(y,x))))"
+        ],
+        "conclusion": "forall x (forall y ((R(x,y) -> R(y,x))))"
+      },
+      "expected": {
+        "verdicts_consistent_with_finite_models": [
+          "UNKNOWN",
+          "ENTAILED"
+        ]
+      },
+      "actual": "ENTAILED",
+      "status": "PASS",
+      "failure_explanation": "",
+      "witnesses_by_query_value": {
+        "true": {
+          "domain": [
+            0
+          ],
+          "constants": {
+            "A": 0,
+            "B": 0
+          },
+          "R": []
+        }
+      }
+    },
+    {
+      "id": "FOL-BINARY-052",
+      "category": "Differential Testing",
+      "input": {
+        "premises": [
+          "forall x (forall y ((R(x,y) -> R(y,x))))"
+        ],
+        "conclusion": "forall x (!(R(x,x)))"
+      },
+      "expected": {
+        "verdicts_consistent_with_finite_models": [
+          "UNKNOWN"
+        ]
+      },
+      "actual": "UNKNOWN",
+      "status": "PASS",
+      "failure_explanation": "",
+      "witnesses_by_query_value": {
+        "true": {
+          "domain": [
+            0
+          ],
+          "constants": {
+            "A": 0,
+            "B": 0
+          },
+          "R": []
+        },
+        "false": {
+          "domain": [
+            0
+          ],
+          "constants": {
+            "A": 0,
+            "B": 0
+          },
+          "R": [
+            [
+              0,
+              0
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "id": "FOL-BINARY-053",
+      "category": "Differential Testing",
+      "input": {
+        "premises": [
+          "forall x (forall y ((R(x,y) -> R(y,x))))"
+        ],
+        "conclusion": "forall x (forall y (R(x,y)))"
+      },
+      "expected": {
+        "verdicts_consistent_with_finite_models": [
+          "UNKNOWN"
+        ]
+      },
+      "actual": "UNKNOWN",
+      "status": "PASS",
+      "failure_explanation": "",
+      "witnesses_by_query_value": {
+        "false": {
+          "domain": [
+            0
+          ],
+          "constants": {
+            "A": 0,
+            "B": 0
+          },
+          "R": []
+        },
+        "true": {
+          "domain": [
+            0
+          ],
+          "constants": {
+            "A": 0,
+            "B": 0
+          },
+          "R": [
+            [
+              0,
+              0
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "id": "FOL-BINARY-054",
+      "category": "Differential Testing",
+      "input": {
+        "premises": [
+          "forall x (forall y ((R(x,y) -> R(y,x))))"
+        ],
+        "conclusion": "exists x (exists y (R(x,y)))"
+      },
+      "expected": {
+        "verdicts_consistent_with_finite_models": [
+          "UNKNOWN"
+        ]
+      },
+      "actual": "UNKNOWN",
+      "status": "PASS",
+      "failure_explanation": "",
+      "witnesses_by_query_value": {
+        "false": {
+          "domain": [
+            0
+          ],
+          "constants": {
+            "A": 0,
+            "B": 0
+          },
+          "R": []
+        },
+        "true": {
+          "domain": [
+            0
+          ],
+          "constants": {
+            "A": 0,
+            "B": 0
+          },
+          "R": [
+            [
+              0,
+              0
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "id": "FOL-BINARY-055",
+      "category": "Differential Testing",
+      "input": {
+        "premises": [
+          "forall x (!(R(x,x)))"
+        ],
+        "conclusion": "R(A,B)"
+      },
+      "expected": {
+        "verdicts_consistent_with_finite_models": [
+          "UNKNOWN"
+        ]
+      },
+      "actual": "UNKNOWN",
+      "status": "PASS",
+      "failure_explanation": "",
+      "witnesses_by_query_value": {
+        "false": {
+          "domain": [
+            0
+          ],
+          "constants": {
+            "A": 0,
+            "B": 0
+          },
+          "R": []
+        },
+        "true": {
+          "domain": [
+            0,
+            1
+          ],
+          "constants": {
+            "A": 1,
+            "B": 0
+          },
+          "R": [
+            [
+              1,
+              0
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "id": "FOL-BINARY-056",
+      "category": "Differential Testing",
+      "input": {
+        "premises": [
+          "forall x (!(R(x,x)))"
+        ],
+        "conclusion": "R(B,A)"
+      },
+      "expected": {
+        "verdicts_consistent_with_finite_models": [
+          "UNKNOWN"
+        ]
+      },
+      "actual": "UNKNOWN",
+      "status": "PASS",
+      "failure_explanation": "",
+      "witnesses_by_query_value": {
+        "false": {
+          "domain": [
+            0
+          ],
+          "constants": {
+            "A": 0,
+            "B": 0
+          },
+          "R": []
+        },
+        "true": {
+          "domain": [
+            0,
+            1
+          ],
+          "constants": {
+            "A": 0,
+            "B": 1
+          },
+          "R": [
+            [
+              1,
+              0
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "id": "FOL-BINARY-057",
+      "category": "Differential Testing",
+      "input": {
+        "premises": [
+          "forall x (!(R(x,x)))"
+        ],
+        "conclusion": "!(R(A,B))"
+      },
+      "expected": {
+        "verdicts_consistent_with_finite_models": [
+          "UNKNOWN"
+        ]
+      },
+      "actual": "UNKNOWN",
+      "status": "PASS",
+      "failure_explanation": "",
+      "witnesses_by_query_value": {
+        "true": {
+          "domain": [
+            0
+          ],
+          "constants": {
+            "A": 0,
+            "B": 0
+          },
+          "R": []
+        },
+        "false": {
+          "domain": [
+            0,
+            1
+          ],
+          "constants": {
+            "A": 1,
+            "B": 0
+          },
+          "R": [
+            [
+              1,
+              0
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "id": "FOL-BINARY-058",
+      "category": "Differential Testing",
+      "input": {
+        "premises": [
+          "forall x (!(R(x,x)))"
+        ],
+        "conclusion": "forall x (exists y (R(x,y)))"
+      },
+      "expected": {
+        "verdicts_consistent_with_finite_models": [
+          "UNKNOWN"
+        ]
+      },
+      "actual": "UNKNOWN",
+      "status": "PASS",
+      "failure_explanation": "",
+      "witnesses_by_query_value": {
+        "false": {
+          "domain": [
+            0
+          ],
+          "constants": {
+            "A": 0,
+            "B": 0
+          },
+          "R": []
+        },
+        "true": {
+          "domain": [
+            0,
+            1
+          ],
+          "constants": {
+            "A": 0,
+            "B": 0
+          },
+          "R": [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              0
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "id": "FOL-BINARY-059",
+      "category": "Differential Testing",
+      "input": {
+        "premises": [
+          "forall x (!(R(x,x)))"
+        ],
+        "conclusion": "exists y (forall x (R(x,y)))"
+      },
+      "expected": {
+        "verdicts_consistent_with_finite_models": [
+          "UNKNOWN",
+          "CONTRADICTED"
+        ]
+      },
+      "actual": "CONTRADICTED",
+      "status": "PASS",
+      "failure_explanation": "",
+      "witnesses_by_query_value": {
+        "false": {
+          "domain": [
+            0
+          ],
+          "constants": {
+            "A": 0,
+            "B": 0
+          },
+          "R": []
+        }
+      }
+    },
+    {
+      "id": "FOL-BINARY-060",
+      "category": "Differential Testing",
+      "input": {
+        "premises": [
+          "forall x (!(R(x,x)))"
+        ],
+        "conclusion": "forall x (forall y ((R(x,y) -> R(y,x))))"
+      },
+      "expected": {
+        "verdicts_consistent_with_finite_models": [
+          "UNKNOWN"
+        ]
+      },
+      "actual": "UNKNOWN",
+      "status": "PASS",
+      "failure_explanation": "",
+      "witnesses_by_query_value": {
+        "true": {
+          "domain": [
+            0
+          ],
+          "constants": {
+            "A": 0,
+            "B": 0
+          },
+          "R": []
+        },
+        "false": {
+          "domain": [
+            0,
+            1
+          ],
+          "constants": {
+            "A": 0,
+            "B": 0
+          },
+          "R": [
+            [
+              1,
+              0
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "id": "FOL-BINARY-061",
+      "category": "Differential Testing",
+      "input": {
+        "premises": [
+          "forall x (!(R(x,x)))"
+        ],
+        "conclusion": "forall x (!(R(x,x)))"
+      },
+      "expected": {
+        "verdicts_consistent_with_finite_models": [
+          "UNKNOWN",
+          "ENTAILED"
+        ]
+      },
+      "actual": "ENTAILED",
+      "status": "PASS",
+      "failure_explanation": "",
+      "witnesses_by_query_value": {
+        "true": {
+          "domain": [
+            0
+          ],
+          "constants": {
+            "A": 0,
+            "B": 0
+          },
+          "R": []
+        }
+      }
+    },
+    {
+      "id": "FOL-BINARY-062",
+      "category": "Differential Testing",
+      "input": {
+        "premises": [
+          "forall x (!(R(x,x)))"
+        ],
+        "conclusion": "forall x (forall y (R(x,y)))"
+      },
+      "expected": {
+        "verdicts_consistent_with_finite_models": [
+          "UNKNOWN",
+          "CONTRADICTED"
+        ]
+      },
+      "actual": "CONTRADICTED",
+      "status": "PASS",
+      "failure_explanation": "",
+      "witnesses_by_query_value": {
+        "false": {
+          "domain": [
+            0
+          ],
+          "constants": {
+            "A": 0,
+            "B": 0
+          },
+          "R": []
+        }
+      }
+    },
+    {
+      "id": "FOL-BINARY-063",
+      "category": "Differential Testing",
+      "input": {
+        "premises": [
+          "forall x (!(R(x,x)))"
+        ],
+        "conclusion": "exists x (exists y (R(x,y)))"
+      },
+      "expected": {
+        "verdicts_consistent_with_finite_models": [
+          "UNKNOWN"
+        ]
+      },
+      "actual": "UNKNOWN",
+      "status": "PASS",
+      "failure_explanation": "",
+      "witnesses_by_query_value": {
+        "false": {
+          "domain": [
+            0
+          ],
+          "constants": {
+            "A": 0,
+            "B": 0
+          },
+          "R": []
+        },
+        "true": {
+          "domain": [
+            0,
+            1
+          ],
+          "constants": {
+            "A": 0,
+            "B": 0
+          },
+          "R": [
+            [
+              1,
+              0
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "id": "FOL-BINARY-064",
+      "category": "Differential Testing",
+      "input": {
+        "premises": [
+          "forall x (forall y (R(x,y)))"
+        ],
+        "conclusion": "R(A,B)"
+      },
+      "expected": {
+        "verdicts_consistent_with_finite_models": [
+          "UNKNOWN",
+          "ENTAILED"
+        ]
+      },
+      "actual": "ENTAILED",
+      "status": "PASS",
+      "failure_explanation": "",
+      "witnesses_by_query_value": {
+        "true": {
+          "domain": [
+            0
+          ],
+          "constants": {
+            "A": 0,
+            "B": 0
+          },
+          "R": [
+            [
+              0,
+              0
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "id": "FOL-BINARY-065",
+      "category": "Differential Testing",
+      "input": {
+        "premises": [
+          "forall x (forall y (R(x,y)))"
+        ],
+        "conclusion": "R(B,A)"
+      },
+      "expected": {
+        "verdicts_consistent_with_finite_models": [
+          "UNKNOWN",
+          "ENTAILED"
+        ]
+      },
+      "actual": "ENTAILED",
+      "status": "PASS",
+      "failure_explanation": "",
+      "witnesses_by_query_value": {
+        "true": {
+          "domain": [
+            0
+          ],
+          "constants": {
+            "A": 0,
+            "B": 0
+          },
+          "R": [
+            [
+              0,
+              0
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "id": "FOL-BINARY-066",
+      "category": "Differential Testing",
+      "input": {
+        "premises": [
+          "forall x (forall y (R(x,y)))"
+        ],
+        "conclusion": "!(R(A,B))"
+      },
+      "expected": {
+        "verdicts_consistent_with_finite_models": [
+          "UNKNOWN",
+          "CONTRADICTED"
+        ]
+      },
+      "actual": "CONTRADICTED",
+      "status": "PASS",
+      "failure_explanation": "",
+      "witnesses_by_query_value": {
+        "false": {
+          "domain": [
+            0
+          ],
+          "constants": {
+            "A": 0,
+            "B": 0
+          },
+          "R": [
+            [
+              0,
+              0
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "id": "FOL-BINARY-067",
+      "category": "Differential Testing",
+      "input": {
+        "premises": [
+          "forall x (forall y (R(x,y)))"
+        ],
+        "conclusion": "forall x (exists y (R(x,y)))"
+      },
+      "expected": {
+        "verdicts_consistent_with_finite_models": [
+          "UNKNOWN",
+          "ENTAILED"
+        ]
+      },
+      "actual": "ENTAILED",
+      "status": "PASS",
+      "failure_explanation": "",
+      "witnesses_by_query_value": {
+        "true": {
+          "domain": [
+            0
+          ],
+          "constants": {
+            "A": 0,
+            "B": 0
+          },
+          "R": [
+            [
+              0,
+              0
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "id": "FOL-BINARY-068",
+      "category": "Differential Testing",
+      "input": {
+        "premises": [
+          "forall x (forall y (R(x,y)))"
+        ],
+        "conclusion": "exists y (forall x (R(x,y)))"
+      },
+      "expected": {
+        "verdicts_consistent_with_finite_models": [
+          "UNKNOWN",
+          "ENTAILED"
+        ]
+      },
+      "actual": "ENTAILED",
+      "status": "PASS",
+      "failure_explanation": "",
+      "witnesses_by_query_value": {
+        "true": {
+          "domain": [
+            0
+          ],
+          "constants": {
+            "A": 0,
+            "B": 0
+          },
+          "R": [
+            [
+              0,
+              0
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "id": "FOL-BINARY-069",
+      "category": "Differential Testing",
+      "input": {
+        "premises": [
+          "forall x (forall y (R(x,y)))"
+        ],
+        "conclusion": "forall x (forall y ((R(x,y) -> R(y,x))))"
+      },
+      "expected": {
+        "verdicts_consistent_with_finite_models": [
+          "UNKNOWN",
+          "ENTAILED"
+        ]
+      },
+      "actual": "ENTAILED",
+      "status": "PASS",
+      "failure_explanation": "",
+      "witnesses_by_query_value": {
+        "true": {
+          "domain": [
+            0
+          ],
+          "constants": {
+            "A": 0,
+            "B": 0
+          },
+          "R": [
+            [
+              0,
+              0
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "id": "FOL-BINARY-070",
+      "category": "Differential Testing",
+      "input": {
+        "premises": [
+          "forall x (forall y (R(x,y)))"
+        ],
+        "conclusion": "forall x (!(R(x,x)))"
+      },
+      "expected": {
+        "verdicts_consistent_with_finite_models": [
+          "UNKNOWN",
+          "CONTRADICTED"
+        ]
+      },
+      "actual": "CONTRADICTED",
+      "status": "PASS",
+      "failure_explanation": "",
+      "witnesses_by_query_value": {
+        "false": {
+          "domain": [
+            0
+          ],
+          "constants": {
+            "A": 0,
+            "B": 0
+          },
+          "R": [
+            [
+              0,
+              0
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "id": "FOL-BINARY-071",
+      "category": "Differential Testing",
+      "input": {
+        "premises": [
+          "forall x (forall y (R(x,y)))"
+        ],
+        "conclusion": "forall x (forall y (R(x,y)))"
+      },
+      "expected": {
+        "verdicts_consistent_with_finite_models": [
+          "UNKNOWN",
+          "ENTAILED"
+        ]
+      },
+      "actual": "ENTAILED",
+      "status": "PASS",
+      "failure_explanation": "",
+      "witnesses_by_query_value": {
+        "true": {
+          "domain": [
+            0
+          ],
+          "constants": {
+            "A": 0,
+            "B": 0
+          },
+          "R": [
+            [
+              0,
+              0
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "id": "FOL-BINARY-072",
+      "category": "Differential Testing",
+      "input": {
+        "premises": [
+          "forall x (forall y (R(x,y)))"
+        ],
+        "conclusion": "exists x (exists y (R(x,y)))"
+      },
+      "expected": {
+        "verdicts_consistent_with_finite_models": [
+          "UNKNOWN",
+          "ENTAILED"
+        ]
+      },
+      "actual": "ENTAILED",
+      "status": "PASS",
+      "failure_explanation": "",
+      "witnesses_by_query_value": {
+        "true": {
+          "domain": [
+            0
+          ],
+          "constants": {
+            "A": 0,
+            "B": 0
+          },
+          "R": [
+            [
+              0,
+              0
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "id": "FOL-BINARY-073",
+      "category": "Differential Testing",
+      "input": {
+        "premises": [
+          "exists x (exists y (R(x,y)))"
+        ],
+        "conclusion": "R(A,B)"
+      },
+      "expected": {
+        "verdicts_consistent_with_finite_models": [
+          "UNKNOWN"
+        ]
+      },
+      "actual": "UNKNOWN",
+      "status": "PASS",
+      "failure_explanation": "",
+      "witnesses_by_query_value": {
+        "true": {
+          "domain": [
+            0
+          ],
+          "constants": {
+            "A": 0,
+            "B": 0
+          },
+          "R": [
+            [
+              0,
+              0
+            ]
+          ]
+        },
+        "false": {
+          "domain": [
+            0,
+            1
+          ],
+          "constants": {
+            "A": 0,
+            "B": 0
+          },
+          "R": [
+            [
+              1,
+              1
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "id": "FOL-BINARY-074",
+      "category": "Differential Testing",
+      "input": {
+        "premises": [
+          "exists x (exists y (R(x,y)))"
+        ],
+        "conclusion": "R(B,A)"
+      },
+      "expected": {
+        "verdicts_consistent_with_finite_models": [
+          "UNKNOWN"
+        ]
+      },
+      "actual": "UNKNOWN",
+      "status": "PASS",
+      "failure_explanation": "",
+      "witnesses_by_query_value": {
+        "true": {
+          "domain": [
+            0
+          ],
+          "constants": {
+            "A": 0,
+            "B": 0
+          },
+          "R": [
+            [
+              0,
+              0
+            ]
+          ]
+        },
+        "false": {
+          "domain": [
+            0,
+            1
+          ],
+          "constants": {
+            "A": 0,
+            "B": 0
+          },
+          "R": [
+            [
+              1,
+              1
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "id": "FOL-BINARY-075",
+      "category": "Differential Testing",
+      "input": {
+        "premises": [
+          "exists x (exists y (R(x,y)))"
+        ],
+        "conclusion": "!(R(A,B))"
+      },
+      "expected": {
+        "verdicts_consistent_with_finite_models": [
+          "UNKNOWN"
+        ]
+      },
+      "actual": "UNKNOWN",
+      "status": "PASS",
+      "failure_explanation": "",
+      "witnesses_by_query_value": {
+        "false": {
+          "domain": [
+            0
+          ],
+          "constants": {
+            "A": 0,
+            "B": 0
+          },
+          "R": [
+            [
+              0,
+              0
+            ]
+          ]
+        },
+        "true": {
+          "domain": [
+            0,
+            1
+          ],
+          "constants": {
+            "A": 0,
+            "B": 0
+          },
+          "R": [
+            [
+              1,
+              1
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "id": "FOL-BINARY-076",
+      "category": "Differential Testing",
+      "input": {
+        "premises": [
+          "exists x (exists y (R(x,y)))"
+        ],
+        "conclusion": "forall x (exists y (R(x,y)))"
+      },
+      "expected": {
+        "verdicts_consistent_with_finite_models": [
+          "UNKNOWN"
+        ]
+      },
+      "actual": "UNKNOWN",
+      "status": "PASS",
+      "failure_explanation": "",
+      "witnesses_by_query_value": {
+        "true": {
+          "domain": [
+            0
+          ],
+          "constants": {
+            "A": 0,
+            "B": 0
+          },
+          "R": [
+            [
+              0,
+              0
+            ]
+          ]
+        },
+        "false": {
+          "domain": [
+            0,
+            1
+          ],
+          "constants": {
+            "A": 0,
+            "B": 0
+          },
+          "R": [
+            [
+              1,
+              1
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "id": "FOL-BINARY-077",
+      "category": "Differential Testing",
+      "input": {
+        "premises": [
+          "exists x (exists y (R(x,y)))"
+        ],
+        "conclusion": "exists y (forall x (R(x,y)))"
+      },
+      "expected": {
+        "verdicts_consistent_with_finite_models": [
+          "UNKNOWN"
+        ]
+      },
+      "actual": "UNKNOWN",
+      "status": "PASS",
+      "failure_explanation": "",
+      "witnesses_by_query_value": {
+        "true": {
+          "domain": [
+            0
+          ],
+          "constants": {
+            "A": 0,
+            "B": 0
+          },
+          "R": [
+            [
+              0,
+              0
+            ]
+          ]
+        },
+        "false": {
+          "domain": [
+            0,
+            1
+          ],
+          "constants": {
+            "A": 0,
+            "B": 0
+          },
+          "R": [
+            [
+              1,
+              1
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "id": "FOL-BINARY-078",
+      "category": "Differential Testing",
+      "input": {
+        "premises": [
+          "exists x (exists y (R(x,y)))"
+        ],
+        "conclusion": "forall x (forall y ((R(x,y) -> R(y,x))))"
+      },
+      "expected": {
+        "verdicts_consistent_with_finite_models": [
+          "UNKNOWN"
+        ]
+      },
+      "actual": "UNKNOWN",
+      "status": "PASS",
+      "failure_explanation": "",
+      "witnesses_by_query_value": {
+        "true": {
+          "domain": [
+            0
+          ],
+          "constants": {
+            "A": 0,
+            "B": 0
+          },
+          "R": [
+            [
+              0,
+              0
+            ]
+          ]
+        },
+        "false": {
+          "domain": [
+            0,
+            1
+          ],
+          "constants": {
+            "A": 0,
+            "B": 0
+          },
+          "R": [
+            [
+              1,
+              0
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "id": "FOL-BINARY-079",
+      "category": "Differential Testing",
+      "input": {
+        "premises": [
+          "exists x (exists y (R(x,y)))"
+        ],
+        "conclusion": "forall x (!(R(x,x)))"
+      },
+      "expected": {
+        "verdicts_consistent_with_finite_models": [
+          "UNKNOWN"
+        ]
+      },
+      "actual": "UNKNOWN",
+      "status": "PASS",
+      "failure_explanation": "",
+      "witnesses_by_query_value": {
+        "false": {
+          "domain": [
+            0
+          ],
+          "constants": {
+            "A": 0,
+            "B": 0
+          },
+          "R": [
+            [
+              0,
+              0
+            ]
+          ]
+        },
+        "true": {
+          "domain": [
+            0,
+            1
+          ],
+          "constants": {
+            "A": 0,
+            "B": 0
+          },
+          "R": [
+            [
+              1,
+              0
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "id": "FOL-BINARY-080",
+      "category": "Differential Testing",
+      "input": {
+        "premises": [
+          "exists x (exists y (R(x,y)))"
+        ],
+        "conclusion": "forall x (forall y (R(x,y)))"
+      },
+      "expected": {
+        "verdicts_consistent_with_finite_models": [
+          "UNKNOWN"
+        ]
+      },
+      "actual": "UNKNOWN",
+      "status": "PASS",
+      "failure_explanation": "",
+      "witnesses_by_query_value": {
+        "true": {
+          "domain": [
+            0
+          ],
+          "constants": {
+            "A": 0,
+            "B": 0
+          },
+          "R": [
+            [
+              0,
+              0
+            ]
+          ]
+        },
+        "false": {
+          "domain": [
+            0,
+            1
+          ],
+          "constants": {
+            "A": 0,
+            "B": 0
+          },
+          "R": [
+            [
+              1,
+              1
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "id": "FOL-BINARY-081",
+      "category": "Differential Testing",
+      "input": {
+        "premises": [
+          "exists x (exists y (R(x,y)))"
+        ],
+        "conclusion": "exists x (exists y (R(x,y)))"
+      },
+      "expected": {
+        "verdicts_consistent_with_finite_models": [
+          "UNKNOWN",
+          "ENTAILED"
+        ]
+      },
+      "actual": "ENTAILED",
+      "status": "PASS",
+      "failure_explanation": "",
+      "witnesses_by_query_value": {
+        "true": {
+          "domain": [
+            0
+          ],
+          "constants": {
+            "A": 0,
+            "B": 0
+          },
+          "R": [
+            [
+              0,
+              0
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "id": "FOL-BINARY-082",
+      "category": "Differential Testing",
+      "input": {
+        "premises": [
+          "forall x (forall y ((R(x,y) -> R(y,x))))",
+          "R(A,B)"
+        ],
+        "conclusion": "R(B,A)"
+      },
+      "expected": {
+        "verdicts_consistent_with_finite_models": [
+          "UNKNOWN",
+          "ENTAILED"
+        ]
+      },
+      "actual": "ENTAILED",
+      "status": "PASS",
+      "failure_explanation": "",
+      "witnesses_by_query_value": {
+        "true": {
+          "domain": [
+            0
+          ],
+          "constants": {
+            "A": 0,
+            "B": 0
+          },
+          "R": [
+            [
+              0,
+              0
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "id": "FOL-BINARY-083",
+      "category": "Differential Testing",
+      "input": {
+        "premises": [
+          "forall x (!(R(x,x)))",
+          "forall x (exists y (R(x,y)))"
+        ],
+        "conclusion": "exists y (forall x (R(x,y)))"
+      },
+      "expected": {
+        "verdicts_consistent_with_finite_models": [
+          "UNKNOWN",
+          "CONTRADICTED"
+        ]
+      },
+      "actual": "CONTRADICTED",
+      "status": "PASS",
+      "failure_explanation": "",
+      "witnesses_by_query_value": {
+        "false": {
+          "domain": [
+            0,
+            1
+          ],
+          "constants": {
+            "A": 0,
+            "B": 0
+          },
+          "R": [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              0
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "id": "FOL-BINARY-084",
+      "category": "Differential Testing",
+      "input": {
+        "premises": [
+          "(R(B,A) | exists y ((R(y,y) <-> R(B,A))))",
+          "forall y (R(y,B))",
+          "((R(B,A) | (R(A,B) <-> R(A,A))) & R(A,B))"
+        ],
+        "conclusion": "((R(B,A) & forall y (R(B,A))) -> ((R(A,A) -> R(A,A)) -> !(R(A,B))))"
+      },
+      "expected": {
+        "verdicts_consistent_with_finite_models": [
+          "UNKNOWN",
+          "CONTRADICTED"
+        ]
+      },
+      "actual": "UNKNOWN",
+      "status": "PASS",
+      "failure_explanation": "",
+      "witnesses_by_query_value": {
+        "false": {
+          "domain": [
+            0
+          ],
+          "constants": {
+            "A": 0,
+            "B": 0
+          },
+          "R": [
+            [
+              0,
+              0
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "id": "FOL-BINARY-085",
+      "category": "Differential Testing",
+      "input": {
+        "premises": [
+          "R(B,B)",
+          "forall y ((R(A,y) -> R(B,B)))",
+          "R(A,B)"
+        ],
+        "conclusion": "(R(B,A) | exists y ((R(y,A) | R(A,y))))"
+      },
+      "expected": {
+        "verdicts_consistent_with_finite_models": [
+          "UNKNOWN",
+          "ENTAILED"
+        ]
+      },
+      "actual": "ENTAILED",
+      "status": "PASS",
+      "failure_explanation": "",
+      "witnesses_by_query_value": {
+        "true": {
+          "domain": [
+            0
+          ],
+          "constants": {
+            "A": 0,
+            "B": 0
+          },
+          "R": [
+            [
+              0,
+              0
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "id": "FOL-BINARY-086",
+      "category": "Differential Testing",
+      "input": {
+        "premises": [
+          "!(forall x ((R(A,A) & R(B,A))))",
+          "(!(R(B,B)) & exists y (R(y,y)))",
+          "forall y (((R(A,A) -> R(y,B)) & !(R(A,y))))"
+        ],
+        "conclusion": "(exists y (R(y,B)) | R(B,A))"
+      },
+      "expected": {
+        "verdicts_consistent_with_finite_models": [
+          "UNKNOWN"
+        ]
+      },
+      "actual": "UNKNOWN",
+      "status": "PASS",
+      "failure_explanation": "",
+      "witnesses_by_query_value": {
+        "false": {
+          "domain": [
+            0,
+            1
+          ],
+          "constants": {
+            "A": 0,
+            "B": 0
+          },
+          "R": [
+            [
+              1,
+              1
+            ]
+          ]
+        },
+        "true": {
+          "domain": [
+            0,
+            1
+          ],
+          "constants": {
+            "A": 0,
+            "B": 0
+          },
+          "R": [
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              1
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "id": "FOL-BINARY-087",
+      "category": "Differential Testing",
+      "input": {
+        "premises": [
+          "exists y (forall x (exists V0 (R(V0,V0))))",
+          "(forall V0 (forall y (R(y,B))) & R(B,B))",
+          "((R(B,A) & !(R(B,B))) | (R(A,A) -> R(B,B)))"
+        ],
+        "conclusion": "R(A,B)"
+      },
+      "expected": {
+        "verdicts_consistent_with_finite_models": [
+          "UNKNOWN",
+          "ENTAILED"
+        ]
+      },
+      "actual": "ENTAILED",
+      "status": "PASS",
+      "failure_explanation": "",
+      "witnesses_by_query_value": {
+        "true": {
+          "domain": [
+            0
+          ],
+          "constants": {
+            "A": 0,
+            "B": 0
+          },
+          "R": [
+            [
+              0,
+              0
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "id": "FOL-BINARY-088",
+      "category": "Differential Testing",
+      "input": {
+        "premises": [
+          "(forall V0 ((R(A,V0) -> R(B,A))) | (exists V0 (R(A,V0)) | forall y (R(A,A))))",
+          "exists V0 (forall y (R(A,B)))",
+          "(exists y ((R(y,B) -> R(A,y))) & exists V0 ((R(A,A) <-> R(V0,A))))"
+        ],
+        "conclusion": "!(R(A,B))"
+      },
+      "expected": {
+        "verdicts_consistent_with_finite_models": [
+          "UNKNOWN",
+          "CONTRADICTED"
+        ]
+      },
+      "actual": "CONTRADICTED",
+      "status": "PASS",
+      "failure_explanation": "",
+      "witnesses_by_query_value": {
+        "false": {
+          "domain": [
+            0
+          ],
+          "constants": {
+            "A": 0,
+            "B": 0
+          },
+          "R": [
+            [
+              0,
+              0
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "id": "FOL-BINARY-089",
+      "category": "Differential Testing",
+      "input": {
+        "premises": [
+          "forall V0 (R(A,A))"
+        ],
+        "conclusion": "forall V0 (((R(V0,V0) <-> R(A,V0)) | exists y (R(y,B))))"
+      },
+      "expected": {
+        "verdicts_consistent_with_finite_models": [
+          "UNKNOWN",
+          "ENTAILED"
+        ]
+      },
+      "actual": "UNKNOWN",
+      "status": "PASS",
+      "failure_explanation": "",
+      "witnesses_by_query_value": {
+        "true": {
+          "domain": [
+            0
+          ],
+          "constants": {
+            "A": 0,
+            "B": 0
+          },
+          "R": [
+            [
+              0,
+              0
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "id": "FOL-BINARY-090",
+      "category": "Differential Testing",
+      "input": {
+        "premises": [
+          "!(exists x ((R(B,x) & R(B,x))))"
+        ],
+        "conclusion": "exists V0 (forall y ((R(A,y) & R(y,B))))"
+      },
+      "expected": {
+        "verdicts_consistent_with_finite_models": [
+          "UNKNOWN",
+          "CONTRADICTED"
+        ]
+      },
+      "actual": "CONTRADICTED",
+      "status": "PASS",
+      "failure_explanation": "",
+      "witnesses_by_query_value": {
+        "false": {
+          "domain": [
+            0
+          ],
+          "constants": {
+            "A": 0,
+            "B": 0
+          },
+          "R": []
+        }
+      }
+    },
+    {
+      "id": "FOL-BINARY-091",
+      "category": "Differential Testing",
+      "input": {
+        "premises": [
+          "R(A,A)"
+        ],
+        "conclusion": "R(B,B)"
+      },
+      "expected": {
+        "verdicts_consistent_with_finite_models": [
+          "UNKNOWN"
+        ]
+      },
+      "actual": "UNKNOWN",
+      "status": "PASS",
+      "failure_explanation": "",
+      "witnesses_by_query_value": {
+        "true": {
+          "domain": [
+            0
+          ],
+          "constants": {
+            "A": 0,
+            "B": 0
+          },
+          "R": [
+            [
+              0,
+              0
+            ]
+          ]
+        },
+        "false": {
+          "domain": [
+            0,
+            1
+          ],
+          "constants": {
+            "A": 1,
+            "B": 0
+          },
+          "R": [
+            [
+              1,
+              1
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "id": "FOL-BINARY-092",
+      "category": "Differential Testing",
+      "input": {
+        "premises": [
+          "forall V0 (!((R(V0,A) | R(B,V0))))",
+          "((R(B,B) & R(B,B)) <-> ((R(B,A) <-> R(A,B)) | (R(B,A) -> R(A,B))))",
+          "(R(B,A) & R(B,A))"
+        ],
+        "conclusion": "(R(B,A) -> !((R(B,B) <-> R(B,A))))"
+      },
+      "expected": {
+        "verdicts_consistent_with_finite_models": [
+          "UNKNOWN",
+          "ENTAILED",
+          "CONTRADICTED",
+          "INCONSISTENT_PREMISES"
+        ]
+      },
+      "actual": "INCONSISTENT_PREMISES",
+      "status": "PASS",
+      "failure_explanation": "",
+      "witnesses_by_query_value": {}
+    },
+    {
+      "id": "FOL-BINARY-093",
+      "category": "Differential Testing",
+      "input": {
+        "premises": [
+          "!(!(R(A,A)))",
+          "(!((R(B,A) | R(B,A))) <-> R(A,B))"
+        ],
+        "conclusion": "R(B,B)"
+      },
+      "expected": {
+        "verdicts_consistent_with_finite_models": [
+          "UNKNOWN"
+        ]
+      },
+      "actual": "UNKNOWN",
+      "status": "PASS",
+      "failure_explanation": "",
+      "witnesses_by_query_value": {
+        "false": {
+          "domain": [
+            0,
+            1
+          ],
+          "constants": {
+            "A": 1,
+            "B": 0
+          },
+          "R": [
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              1
+            ]
+          ]
+        },
+        "true": {
+          "domain": [
+            0,
+            1
+          ],
+          "constants": {
+            "A": 0,
+            "B": 1
+          },
+          "R": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              1
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "id": "FOL-BINARY-094",
+      "category": "Differential Testing",
+      "input": {
+        "premises": [
+          "R(A,A)",
+          "(exists y ((R(y,B) -> R(B,A))) & !(R(B,A)))"
+        ],
+        "conclusion": "!((forall y (R(B,B)) -> exists x (R(x,A))))"
+      },
+      "expected": {
+        "verdicts_consistent_with_finite_models": [
+          "UNKNOWN",
+          "CONTRADICTED"
+        ]
+      },
+      "actual": "CONTRADICTED",
+      "status": "PASS",
+      "failure_explanation": "",
+      "witnesses_by_query_value": {
+        "false": {
+          "domain": [
+            0,
+            1
+          ],
+          "constants": {
+            "A": 1,
+            "B": 0
+          },
+          "R": [
+            [
+              1,
+              1
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "id": "FOL-BINARY-095",
+      "category": "Differential Testing",
+      "input": {
+        "premises": [
+          "R(B,A)",
+          "(!(R(A,A)) & (forall y (R(y,A)) & forall x (R(A,A))))",
+          "(!((R(B,A) -> R(A,B))) <-> ((R(B,B) -> R(B,B)) & R(B,A)))"
+        ],
+        "conclusion": "(forall y ((R(y,A) | R(B,y))) <-> forall y ((R(B,B) <-> R(A,A))))"
+      },
+      "expected": {
+        "verdicts_consistent_with_finite_models": [
+          "UNKNOWN",
+          "ENTAILED",
+          "CONTRADICTED",
+          "INCONSISTENT_PREMISES"
+        ]
+      },
+      "actual": "INCONSISTENT_PREMISES",
+      "status": "PASS",
+      "failure_explanation": "",
+      "witnesses_by_query_value": {}
+    },
+    {
+      "id": "FOL-BINARY-096",
+      "category": "Differential Testing",
+      "input": {
+        "premises": [
+          "forall x ((R(A,x) -> forall x (R(A,x))))",
+          "((exists V0 (R(V0,A)) & R(B,A)) | ((R(B,B) -> R(B,B)) & exists y (R(B,B))))",
+          "forall x (R(A,B))"
+        ],
+        "conclusion": "(forall x ((R(A,B) <-> R(B,B))) -> ((R(A,B) -> R(B,B)) & exists x (R(x,x))))"
+      },
+      "expected": {
+        "verdicts_consistent_with_finite_models": [
+          "UNKNOWN",
+          "ENTAILED"
+        ]
+      },
+      "actual": "ENTAILED",
+      "status": "PASS",
+      "failure_explanation": "",
+      "witnesses_by_query_value": {
+        "true": {
+          "domain": [
+            0
+          ],
+          "constants": {
+            "A": 0,
+            "B": 0
+          },
+          "R": [
+            [
+              0,
+              0
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "id": "FOL-BINARY-097",
+      "category": "Differential Testing",
+      "input": {
+        "premises": [
+          "!(R(B,B))"
+        ],
+        "conclusion": "!(R(B,B))"
+      },
+      "expected": {
+        "verdicts_consistent_with_finite_models": [
+          "UNKNOWN",
+          "ENTAILED"
+        ]
+      },
+      "actual": "ENTAILED",
+      "status": "PASS",
+      "failure_explanation": "",
+      "witnesses_by_query_value": {
+        "true": {
+          "domain": [
+            0
+          ],
+          "constants": {
+            "A": 0,
+            "B": 0
+          },
+          "R": []
+        }
+      }
+    },
+    {
+      "id": "FOL-BINARY-098",
+      "category": "Differential Testing",
+      "input": {
+        "premises": [
+          "R(B,B)",
+          "R(A,B)"
+        ],
+        "conclusion": "(R(A,B) <-> R(B,A))"
+      },
+      "expected": {
+        "verdicts_consistent_with_finite_models": [
+          "UNKNOWN"
+        ]
+      },
+      "actual": "UNKNOWN",
+      "status": "PASS",
+      "failure_explanation": "",
+      "witnesses_by_query_value": {
+        "true": {
+          "domain": [
+            0
+          ],
+          "constants": {
+            "A": 0,
+            "B": 0
+          },
+          "R": [
+            [
+              0,
+              0
+            ]
+          ]
+        },
+        "false": {
+          "domain": [
+            0,
+            1
+          ],
+          "constants": {
+            "A": 0,
+            "B": 1
+          },
+          "R": [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              1
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "id": "FOL-BINARY-099",
+      "category": "Differential Testing",
+      "input": {
+        "premises": [
+          "R(A,A)",
+          "R(B,A)",
+          "((forall y (R(B,y)) | (R(B,B) | R(A,B))) & forall y ((R(B,A) <-> R(A,B))))"
+        ],
+        "conclusion": "R(B,B)"
+      },
+      "expected": {
+        "verdicts_consistent_with_finite_models": [
+          "UNKNOWN"
+        ]
+      },
+      "actual": "UNKNOWN",
+      "status": "PASS",
+      "failure_explanation": "",
+      "witnesses_by_query_value": {
+        "true": {
+          "domain": [
+            0
+          ],
+          "constants": {
+            "A": 0,
+            "B": 0
+          },
+          "R": [
+            [
+              0,
+              0
+            ]
+          ]
+        },
+        "false": {
+          "domain": [
+            0,
+            1
+          ],
+          "constants": {
+            "A": 1,
+            "B": 0
+          },
+          "R": [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              1
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "id": "FOL-BINARY-100",
+      "category": "Differential Testing",
+      "input": {
+        "premises": [
+          "exists y (!((R(B,y) | R(y,A))))",
+          "(((R(A,B) | R(B,B)) | !(R(A,A))) <-> ((R(B,B) | R(B,B)) | exists x (R(x,A))))"
+        ],
+        "conclusion": "R(B,B)"
+      },
+      "expected": {
+        "verdicts_consistent_with_finite_models": [
+          "UNKNOWN"
+        ]
+      },
+      "actual": "UNKNOWN",
+      "status": "PASS",
+      "failure_explanation": "",
+      "witnesses_by_query_value": {
+        "true": {
+          "domain": [
+            0,
+            1
+          ],
+          "constants": {
+            "A": 0,
+            "B": 1
+          },
+          "R": [
+            [
+              1,
+              1
+            ]
+          ]
+        },
+        "false": {
+          "domain": [
+            0,
+            1
+          ],
+          "constants": {
+            "A": 0,
+            "B": 0
+          },
+          "R": [
+            [
+              1,
+              0
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "id": "FOL-BINARY-101",
+      "category": "Differential Testing",
+      "input": {
+        "premises": [
+          "R(B,A)",
+          "((R(A,B) & forall y (R(A,B))) <-> forall V0 (R(V0,V0)))",
+          "forall y (!(exists V0 (R(V0,B))))"
+        ],
+        "conclusion": "(!((R(A,A) | R(B,B))) | (exists y (R(A,B)) & (R(B,A) & R(B,B))))"
+      },
+      "expected": {
+        "verdicts_consistent_with_finite_models": [
+          "UNKNOWN"
+        ]
+      },
+      "actual": "UNKNOWN",
+      "status": "PASS",
+      "failure_explanation": "",
+      "witnesses_by_query_value": {
+        "true": {
+          "domain": [
+            0,
+            1
+          ],
+          "constants": {
+            "A": 0,
+            "B": 1
+          },
+          "R": [
+            [
+              1,
+              0
+            ]
+          ]
+        },
+        "false": {
+          "domain": [
+            0,
+            1
+          ],
+          "constants": {
+            "A": 1,
+            "B": 0
+          },
+          "R": [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              1
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "id": "FOL-BINARY-102",
+      "category": "Differential Testing",
+      "input": {
+        "premises": [
+          "(!(R(B,B)) <-> R(B,A))",
+          "R(B,B)"
+        ],
+        "conclusion": "R(B,B)"
+      },
+      "expected": {
+        "verdicts_consistent_with_finite_models": [
+          "UNKNOWN",
+          "ENTAILED"
+        ]
+      },
+      "actual": "ENTAILED",
+      "status": "PASS",
+      "failure_explanation": "",
+      "witnesses_by_query_value": {
+        "true": {
+          "domain": [
+            0,
+            1
+          ],
+          "constants": {
+            "A": 0,
+            "B": 1
+          },
+          "R": [
+            [
+              1,
+              1
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "id": "FOL-BINARY-103",
+      "category": "Differential Testing",
+      "input": {
+        "premises": [
+          "(R(B,A) | exists y ((R(B,A) | R(B,B))))"
+        ],
+        "conclusion": "exists V0 ((!(R(V0,A)) <-> exists x (R(A,V0))))"
+      },
+      "expected": {
+        "verdicts_consistent_with_finite_models": [
+          "UNKNOWN"
+        ]
+      },
+      "actual": "UNKNOWN",
+      "status": "PASS",
+      "failure_explanation": "",
+      "witnesses_by_query_value": {
+        "false": {
+          "domain": [
+            0
+          ],
+          "constants": {
+            "A": 0,
+            "B": 0
+          },
+          "R": [
+            [
+              0,
+              0
+            ]
+          ]
+        },
+        "true": {
+          "domain": [
+            0,
+            1
+          ],
+          "constants": {
+            "A": 0,
+            "B": 1
+          },
+          "R": [
+            [
+              1,
+              0
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "id": "FOL-BINARY-104",
+      "category": "Differential Testing",
+      "input": {
+        "premises": [
+          "R(A,B)",
+          "(R(B,B) <-> !(R(A,A)))",
+          "(R(A,A) -> (forall y (R(A,B)) -> !(R(B,B))))"
+        ],
+        "conclusion": "forall x (R(x,x))"
+      },
+      "expected": {
+        "verdicts_consistent_with_finite_models": [
+          "UNKNOWN",
+          "CONTRADICTED"
+        ]
+      },
+      "actual": "CONTRADICTED",
+      "status": "PASS",
+      "failure_explanation": "",
+      "witnesses_by_query_value": {
+        "false": {
+          "domain": [
+            0,
+            1
+          ],
+          "constants": {
+            "A": 1,
+            "B": 0
+          },
+          "R": [
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              1
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "id": "FOL-BINARY-105",
+      "category": "Differential Testing",
+      "input": {
+        "premises": [
+          "R(B,A)",
+          "forall y (!((R(A,A) & R(y,B))))",
+          "forall V0 (forall V0 (forall x (R(V0,B))))"
+        ],
+        "conclusion": "R(A,B)"
+      },
+      "expected": {
+        "verdicts_consistent_with_finite_models": [
+          "UNKNOWN",
+          "ENTAILED"
+        ]
+      },
+      "actual": "ENTAILED",
+      "status": "PASS",
+      "failure_explanation": "",
+      "witnesses_by_query_value": {
+        "true": {
+          "domain": [
+            0,
+            1
+          ],
+          "constants": {
+            "A": 0,
+            "B": 1
+          },
+          "R": [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              1
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "id": "FOL-BINARY-106",
+      "category": "Differential Testing",
+      "input": {
+        "premises": [
+          "forall x (((R(B,B) <-> R(x,A)) -> (R(A,B) | R(x,x))))"
+        ],
+        "conclusion": "(R(B,A) & (!(R(A,B)) -> (R(B,B) | R(B,A))))"
+      },
+      "expected": {
+        "verdicts_consistent_with_finite_models": [
+          "UNKNOWN"
+        ]
+      },
+      "actual": "UNKNOWN",
+      "status": "PASS",
+      "failure_explanation": "",
+      "witnesses_by_query_value": {
+        "true": {
+          "domain": [
+            0
+          ],
+          "constants": {
+            "A": 0,
+            "B": 0
+          },
+          "R": [
+            [
+              0,
+              0
+            ]
+          ]
+        },
+        "false": {
+          "domain": [
+            0,
+            1
+          ],
+          "constants": {
+            "A": 0,
+            "B": 1
+          },
+          "R": [
+            [
+              1,
+              1
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "id": "FOL-BINARY-107",
+      "category": "Differential Testing",
+      "input": {
+        "premises": [
+          "(R(B,B) | R(A,B))",
+          "R(A,A)"
+        ],
+        "conclusion": "!(R(A,A))"
+      },
+      "expected": {
+        "verdicts_consistent_with_finite_models": [
+          "UNKNOWN",
+          "CONTRADICTED"
+        ]
+      },
+      "actual": "CONTRADICTED",
+      "status": "PASS",
+      "failure_explanation": "",
+      "witnesses_by_query_value": {
+        "false": {
+          "domain": [
+            0
+          ],
+          "constants": {
+            "A": 0,
+            "B": 0
+          },
+          "R": [
+            [
+              0,
+              0
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "id": "FOL-BINARY-108",
+      "category": "Differential Testing",
+      "input": {
+        "premises": [
+          "forall V0 (exists V0 (R(V0,A)))",
+          "(((R(B,B) | R(B,A)) <-> (R(B,B) -> R(A,A))) & ((R(A,A) -> R(B,A)) & (R(B,B) & R(B,A))))",
+          "R(B,A)"
+        ],
+        "conclusion": "(((R(A,A) | R(B,B)) <-> R(B,A)) & forall V0 (!(R(A,B))))"
+      },
+      "expected": {
+        "verdicts_consistent_with_finite_models": [
+          "UNKNOWN"
+        ]
+      },
+      "actual": "UNKNOWN",
+      "status": "PASS",
+      "failure_explanation": "",
+      "witnesses_by_query_value": {
+        "false": {
+          "domain": [
+            0
+          ],
+          "constants": {
+            "A": 0,
+            "B": 0
+          },
+          "R": [
+            [
+              0,
+              0
+            ]
+          ]
+        },
+        "true": {
+          "domain": [
+            0,
+            1
+          ],
+          "constants": {
+            "A": 0,
+            "B": 1
+          },
+          "R": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              1
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "id": "FOL-BINARY-109",
+      "category": "Differential Testing",
+      "input": {
+        "premises": [
+          "((forall V0 (R(A,B)) -> R(A,B)) <-> R(B,B))",
+          "(((R(B,A) <-> R(A,B)) & (R(A,A) | R(A,B))) & (R(A,A) & R(A,B)))"
+        ],
+        "conclusion": "((exists V0 (R(V0,V0)) <-> (R(A,A) & R(A,A))) & !(R(A,A)))"
+      },
+      "expected": {
+        "verdicts_consistent_with_finite_models": [
+          "UNKNOWN",
+          "CONTRADICTED"
+        ]
+      },
+      "actual": "CONTRADICTED",
+      "status": "PASS",
+      "failure_explanation": "",
+      "witnesses_by_query_value": {
+        "false": {
+          "domain": [
+            0
+          ],
+          "constants": {
+            "A": 0,
+            "B": 0
+          },
+          "R": [
+            [
+              0,
+              0
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "id": "FOL-BINARY-110",
+      "category": "Differential Testing",
+      "input": {
+        "premises": [
+          "(!(R(A,B)) | (R(B,A) -> R(B,B)))"
+        ],
+        "conclusion": "!(forall V0 ((R(A,A) & R(A,V0))))"
+      },
+      "expected": {
+        "verdicts_consistent_with_finite_models": [
+          "UNKNOWN"
+        ]
+      },
+      "actual": "UNKNOWN",
+      "status": "PASS",
+      "failure_explanation": "",
+      "witnesses_by_query_value": {
+        "true": {
+          "domain": [
+            0
+          ],
+          "constants": {
+            "A": 0,
+            "B": 0
+          },
+          "R": []
+        },
+        "false": {
+          "domain": [
+            0
+          ],
+          "constants": {
+            "A": 0,
+            "B": 0
+          },
+          "R": [
+            [
+              0,
+              0
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "id": "FOL-BINARY-111",
+      "category": "Differential Testing",
+      "input": {
+        "premises": [
+          "!(R(B,A))",
+          "(forall V0 ((R(A,V0) & R(B,A))) & (R(A,A) -> R(B,A)))"
+        ],
+        "conclusion": "!(forall V0 (exists y (R(A,y))))"
+      },
+      "expected": {
+        "verdicts_consistent_with_finite_models": [
+          "UNKNOWN",
+          "ENTAILED",
+          "CONTRADICTED",
+          "INCONSISTENT_PREMISES"
+        ]
+      },
+      "actual": "INCONSISTENT_PREMISES",
+      "status": "PASS",
+      "failure_explanation": "",
+      "witnesses_by_query_value": {}
+    },
+    {
+      "id": "FOL-BINARY-112",
+      "category": "Differential Testing",
+      "input": {
+        "premises": [
+          "(((R(A,B) <-> R(B,B)) | !(R(A,B))) -> !(exists V0 (R(B,A))))"
+        ],
+        "conclusion": "R(B,A)"
+      },
+      "expected": {
+        "verdicts_consistent_with_finite_models": [
+          "UNKNOWN"
+        ]
+      },
+      "actual": "UNKNOWN",
+      "status": "PASS",
+      "failure_explanation": "",
+      "witnesses_by_query_value": {
+        "false": {
+          "domain": [
+            0
+          ],
+          "constants": {
+            "A": 0,
+            "B": 0
+          },
+          "R": []
+        },
+        "true": {
+          "domain": [
+            0,
+            1
+          ],
+          "constants": {
+            "A": 0,
+            "B": 1
+          },
+          "R": [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              0
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "id": "FOL-BINARY-113",
+      "category": "Differential Testing",
+      "input": {
+        "premises": [
+          "(((R(A,A) <-> R(B,A)) -> !(R(A,A))) -> (R(A,A) -> R(A,B)))"
+        ],
+        "conclusion": "!(((R(B,A) -> R(B,A)) & R(A,A)))"
+      },
+      "expected": {
+        "verdicts_consistent_with_finite_models": [
+          "UNKNOWN"
+        ]
+      },
+      "actual": "UNKNOWN",
+      "status": "PASS",
+      "failure_explanation": "",
+      "witnesses_by_query_value": {
+        "true": {
+          "domain": [
+            0
+          ],
+          "constants": {
+            "A": 0,
+            "B": 0
+          },
+          "R": []
+        },
+        "false": {
+          "domain": [
+            0
+          ],
+          "constants": {
+            "A": 0,
+            "B": 0
+          },
+          "R": [
+            [
+              0,
+              0
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "id": "FOL-BINARY-114",
+      "category": "Differential Testing",
+      "input": {
+        "premises": [
+          "R(B,B)"
+        ],
+        "conclusion": "R(B,A)"
+      },
+      "expected": {
+        "verdicts_consistent_with_finite_models": [
+          "UNKNOWN"
+        ]
+      },
+      "actual": "UNKNOWN",
+      "status": "PASS",
+      "failure_explanation": "",
+      "witnesses_by_query_value": {
+        "true": {
+          "domain": [
+            0
+          ],
+          "constants": {
+            "A": 0,
+            "B": 0
+          },
+          "R": [
+            [
+              0,
+              0
+            ]
+          ]
+        },
+        "false": {
+          "domain": [
+            0,
+            1
+          ],
+          "constants": {
+            "A": 0,
+            "B": 1
+          },
+          "R": [
+            [
+              1,
+              1
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "id": "FOL-BINARY-115",
+      "category": "Differential Testing",
+      "input": {
+        "premises": [
+          "R(B,A)",
+          "R(A,A)"
+        ],
+        "conclusion": "R(A,A)"
+      },
+      "expected": {
+        "verdicts_consistent_with_finite_models": [
+          "UNKNOWN",
+          "ENTAILED"
+        ]
+      },
+      "actual": "ENTAILED",
+      "status": "PASS",
+      "failure_explanation": "",
+      "witnesses_by_query_value": {
+        "true": {
+          "domain": [
+            0
+          ],
+          "constants": {
+            "A": 0,
+            "B": 0
+          },
+          "R": [
+            [
+              0,
+              0
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "id": "FOL-BINARY-116",
+      "category": "Differential Testing",
+      "input": {
+        "premises": [
+          "!(((R(A,B) & R(B,B)) | R(A,A)))",
+          "R(A,A)",
+          "R(A,A)"
+        ],
+        "conclusion": "!(R(B,B))"
+      },
+      "expected": {
+        "verdicts_consistent_with_finite_models": [
+          "UNKNOWN",
+          "ENTAILED",
+          "CONTRADICTED",
+          "INCONSISTENT_PREMISES"
+        ]
+      },
+      "actual": "INCONSISTENT_PREMISES",
+      "status": "PASS",
+      "failure_explanation": "",
+      "witnesses_by_query_value": {}
+    },
+    {
+      "id": "FOL-BINARY-117",
+      "category": "Differential Testing",
+      "input": {
+        "premises": [
+          "R(A,A)",
+          "(forall x ((R(x,A) -> R(x,A))) | ((R(B,B) & R(A,A)) | (R(B,B) -> R(A,A))))"
+        ],
+        "conclusion": "R(A,A)"
+      },
+      "expected": {
+        "verdicts_consistent_with_finite_models": [
+          "UNKNOWN",
+          "ENTAILED"
+        ]
+      },
+      "actual": "ENTAILED",
+      "status": "PASS",
+      "failure_explanation": "",
+      "witnesses_by_query_value": {
+        "true": {
+          "domain": [
+            0
+          ],
+          "constants": {
+            "A": 0,
+            "B": 0
+          },
+          "R": [
+            [
+              0,
+              0
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "id": "FOL-BINARY-118",
+      "category": "Differential Testing",
+      "input": {
+        "premises": [
+          "!(R(A,B))",
+          "exists x (R(B,B))",
+          "exists y (R(y,y))"
+        ],
+        "conclusion": "forall y (R(B,y))"
+      },
+      "expected": {
+        "verdicts_consistent_with_finite_models": [
+          "UNKNOWN"
+        ]
+      },
+      "actual": "UNKNOWN",
+      "status": "PASS",
+      "failure_explanation": "",
+      "witnesses_by_query_value": {
+        "false": {
+          "domain": [
+            0,
+            1
+          ],
+          "constants": {
+            "A": 0,
+            "B": 1
+          },
+          "R": [
+            [
+              1,
+              1
+            ]
+          ]
+        },
+        "true": {
+          "domain": [
+            0,
+            1
+          ],
+          "constants": {
+            "A": 0,
+            "B": 1
+          },
+          "R": [
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              1
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "id": "FOL-BINARY-119",
+      "category": "Differential Testing",
+      "input": {
+        "premises": [
+          "R(A,B)"
+        ],
+        "conclusion": "(!((R(B,B) -> R(B,A))) | (R(A,B) & R(B,A)))"
+      },
+      "expected": {
+        "verdicts_consistent_with_finite_models": [
+          "UNKNOWN"
+        ]
+      },
+      "actual": "UNKNOWN",
+      "status": "PASS",
+      "failure_explanation": "",
+      "witnesses_by_query_value": {
+        "true": {
+          "domain": [
+            0
+          ],
+          "constants": {
+            "A": 0,
+            "B": 0
+          },
+          "R": [
+            [
+              0,
+              0
+            ]
+          ]
+        },
+        "false": {
+          "domain": [
+            0,
+            1
+          ],
+          "constants": {
+            "A": 1,
+            "B": 0
+          },
+          "R": [
+            [
+              1,
+              0
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "id": "FOL-BINARY-120",
+      "category": "Differential Testing",
+      "input": {
+        "premises": [
+          "forall V0 (!(forall V0 (R(V0,V0))))",
+          "(exists x (R(x,B)) & R(B,A))"
+        ],
+        "conclusion": "(R(B,A) <-> exists V0 ((R(V0,B) | R(B,V0))))"
+      },
+      "expected": {
+        "verdicts_consistent_with_finite_models": [
+          "UNKNOWN",
+          "ENTAILED"
+        ]
+      },
+      "actual": "ENTAILED",
+      "status": "PASS",
+      "failure_explanation": "",
+      "witnesses_by_query_value": {
+        "true": {
+          "domain": [
+            0,
+            1
+          ],
+          "constants": {
+            "A": 1,
+            "B": 1
+          },
+          "R": [
+            [
+              1,
+              1
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "id": "FOL-BINARY-121",
+      "category": "Differential Testing",
+      "input": {
+        "premises": [
+          "exists y ((R(A,y) | (R(A,y) & R(B,y))))"
+        ],
+        "conclusion": "R(B,B)"
+      },
+      "expected": {
+        "verdicts_consistent_with_finite_models": [
+          "UNKNOWN"
+        ]
+      },
+      "actual": "UNKNOWN",
+      "status": "PASS",
+      "failure_explanation": "",
+      "witnesses_by_query_value": {
+        "true": {
+          "domain": [
+            0
+          ],
+          "constants": {
+            "A": 0,
+            "B": 0
+          },
+          "R": [
+            [
+              0,
+              0
+            ]
+          ]
+        },
+        "false": {
+          "domain": [
+            0,
+            1
+          ],
+          "constants": {
+            "A": 1,
+            "B": 0
+          },
+          "R": [
+            [
+              1,
+              1
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "id": "FOL-BINARY-122",
+      "category": "Differential Testing",
+      "input": {
+        "premises": [
+          "!(R(A,B))"
+        ],
+        "conclusion": "(forall x ((R(B,x) <-> R(B,A))) & R(A,A))"
+      },
+      "expected": {
+        "verdicts_consistent_with_finite_models": [
+          "UNKNOWN"
+        ]
+      },
+      "actual": "UNKNOWN",
+      "status": "PASS",
+      "failure_explanation": "",
+      "witnesses_by_query_value": {
+        "false": {
+          "domain": [
+            0
+          ],
+          "constants": {
+            "A": 0,
+            "B": 0
+          },
+          "R": []
+        },
+        "true": {
+          "domain": [
+            0,
+            1
+          ],
+          "constants": {
+            "A": 1,
+            "B": 0
+          },
+          "R": [
+            [
+              1,
+              1
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "id": "FOL-BINARY-123",
+      "category": "Differential Testing",
+      "input": {
+        "premises": [
+          "forall y (((R(A,y) <-> R(B,y)) | R(y,B)))"
+        ],
+        "conclusion": "(R(A,B) & exists V0 ((R(V0,V0) -> R(V0,B))))"
+      },
+      "expected": {
+        "verdicts_consistent_with_finite_models": [
+          "UNKNOWN"
+        ]
+      },
+      "actual": "UNKNOWN",
+      "status": "PASS",
+      "failure_explanation": "",
+      "witnesses_by_query_value": {
+        "false": {
+          "domain": [
+            0
+          ],
+          "constants": {
+            "A": 0,
+            "B": 0
+          },
+          "R": []
+        },
+        "true": {
+          "domain": [
+            0
+          ],
+          "constants": {
+            "A": 0,
+            "B": 0
+          },
+          "R": [
+            [
+              0,
+              0
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "id": "FOL-BINARY-124",
+      "category": "Differential Testing",
+      "input": {
+        "premises": [
+          "forall V0 (forall y (R(B,A)))",
+          "!(((R(B,A) -> R(A,A)) & !(R(B,A))))",
+          "(forall V0 (!(R(A,V0))) & ((R(B,B) -> R(A,B)) -> exists V0 (R(V0,B))))"
+        ],
+        "conclusion": "(R(A,B) | R(B,A))"
+      },
+      "expected": {
+        "verdicts_consistent_with_finite_models": [
+          "UNKNOWN",
+          "ENTAILED"
+        ]
+      },
+      "actual": "ENTAILED",
+      "status": "PASS",
+      "failure_explanation": "",
+      "witnesses_by_query_value": {
+        "true": {
+          "domain": [
+            0,
+            1
+          ],
+          "constants": {
+            "A": 0,
+            "B": 1
+          },
+          "R": [
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              1
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "id": "FOL-BINARY-125",
+      "category": "Differential Testing",
+      "input": {
+        "premises": [
+          "exists V0 (exists y ((R(V0,B) <-> R(B,y))))",
+          "R(B,B)"
+        ],
+        "conclusion": "!(R(B,B))"
+      },
+      "expected": {
+        "verdicts_consistent_with_finite_models": [
+          "UNKNOWN",
+          "CONTRADICTED"
+        ]
+      },
+      "actual": "CONTRADICTED",
+      "status": "PASS",
+      "failure_explanation": "",
+      "witnesses_by_query_value": {
+        "false": {
+          "domain": [
+            0
+          ],
+          "constants": {
+            "A": 0,
+            "B": 0
+          },
+          "R": [
+            [
+              0,
+              0
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "id": "FOL-BINARY-126",
+      "category": "Differential Testing",
+      "input": {
+        "premises": [
+          "forall V0 (exists x ((R(x,x) -> R(A,x))))",
+          "(exists V0 (R(B,A)) & exists y (R(A,B)))",
+          "(R(A,B) | ((R(A,B) & R(A,A)) <-> (R(B,B) -> R(A,A))))"
+        ],
+        "conclusion": "exists x (!((R(B,B) <-> R(B,A))))"
+      },
+      "expected": {
+        "verdicts_consistent_with_finite_models": [
+          "UNKNOWN"
+        ]
+      },
+      "actual": "UNKNOWN",
+      "status": "PASS",
+      "failure_explanation": "",
+      "witnesses_by_query_value": {
+        "false": {
+          "domain": [
+            0
+          ],
+          "constants": {
+            "A": 0,
+            "B": 0
+          },
+          "R": [
+            [
+              0,
+              0
+            ]
+          ]
+        },
+        "true": {
+          "domain": [
+            0,
+            1
+          ],
+          "constants": {
+            "A": 0,
+            "B": 1
+          },
+          "R": [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              0
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "id": "FOL-BINARY-127",
+      "category": "Differential Testing",
+      "input": {
+        "premises": [
+          "R(B,B)",
+          "R(B,B)",
+          "exists x (R(x,x))"
+        ],
+        "conclusion": "R(A,B)"
+      },
+      "expected": {
+        "verdicts_consistent_with_finite_models": [
+          "UNKNOWN"
+        ]
+      },
+      "actual": "UNKNOWN",
+      "status": "PASS",
+      "failure_explanation": "",
+      "witnesses_by_query_value": {
+        "true": {
+          "domain": [
+            0
+          ],
+          "constants": {
+            "A": 0,
+            "B": 0
+          },
+          "R": [
+            [
+              0,
+              0
+            ]
+          ]
+        },
+        "false": {
+          "domain": [
+            0,
+            1
+          ],
+          "constants": {
+            "A": 0,
+            "B": 1
+          },
+          "R": [
+            [
+              1,
+              1
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "id": "FOL-BINARY-128",
+      "category": "Differential Testing",
+      "input": {
+        "premises": [
+          "R(B,B)"
+        ],
+        "conclusion": "(exists x (R(A,B)) | forall V0 ((R(A,B) <-> R(B,B))))"
+      },
+      "expected": {
+        "verdicts_consistent_with_finite_models": [
+          "UNKNOWN"
+        ]
+      },
+      "actual": "UNKNOWN",
+      "status": "PASS",
+      "failure_explanation": "",
+      "witnesses_by_query_value": {
+        "true": {
+          "domain": [
+            0
+          ],
+          "constants": {
+            "A": 0,
+            "B": 0
+          },
+          "R": [
+            [
+              0,
+              0
+            ]
+          ]
+        },
+        "false": {
+          "domain": [
+            0,
+            1
+          ],
+          "constants": {
+            "A": 0,
+            "B": 1
+          },
+          "R": [
+            [
+              1,
+              1
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "id": "FOL-BINARY-129",
+      "category": "Differential Testing",
+      "input": {
+        "premises": [
+          "((forall V0 (R(V0,B)) | exists y (R(A,y))) | forall x (!(R(B,B))))"
+        ],
+        "conclusion": "(!(R(B,B)) <-> R(B,B))"
+      },
+      "expected": {
+        "verdicts_consistent_with_finite_models": [
+          "UNKNOWN",
+          "CONTRADICTED"
+        ]
+      },
+      "actual": "CONTRADICTED",
+      "status": "PASS",
+      "failure_explanation": "",
+      "witnesses_by_query_value": {
+        "false": {
+          "domain": [
+            0
+          ],
+          "constants": {
+            "A": 0,
+            "B": 0
+          },
+          "R": []
+        }
+      }
+    },
+    {
+      "id": "FOL-BINARY-130",
+      "category": "Differential Testing",
+      "input": {
+        "premises": [
+          "((exists x (R(x,A)) <-> exists V0 (R(A,V0))) & (exists x (R(A,x)) <-> (R(A,A) & R(B,A))))"
+        ],
+        "conclusion": "(R(A,B) <-> forall y ((R(y,y) <-> R(A,B))))"
+      },
+      "expected": {
+        "verdicts_consistent_with_finite_models": [
+          "UNKNOWN"
+        ]
+      },
+      "actual": "UNKNOWN",
+      "status": "PASS",
+      "failure_explanation": "",
+      "witnesses_by_query_value": {
+        "false": {
+          "domain": [
+            0
+          ],
+          "constants": {
+            "A": 0,
+            "B": 0
+          },
+          "R": []
+        },
+        "true": {
+          "domain": [
+            0
+          ],
+          "constants": {
+            "A": 0,
+            "B": 0
+          },
+          "R": [
+            [
+              0,
+              0
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "id": "FOL-BINARY-131",
+      "category": "Differential Testing",
+      "input": {
+        "premises": [
+          "R(B,B)"
+        ],
+        "conclusion": "((forall V0 (R(B,A)) & forall V0 (R(A,A))) | !((R(B,B) -> R(B,A))))"
+      },
+      "expected": {
+        "verdicts_consistent_with_finite_models": [
+          "UNKNOWN"
+        ]
+      },
+      "actual": "UNKNOWN",
+      "status": "PASS",
+      "failure_explanation": "",
+      "witnesses_by_query_value": {
+        "true": {
+          "domain": [
+            0
+          ],
+          "constants": {
+            "A": 0,
+            "B": 0
+          },
+          "R": [
+            [
+              0,
+              0
+            ]
+          ]
+        },
+        "false": {
+          "domain": [
+            0,
+            1
+          ],
+          "constants": {
+            "A": 0,
+            "B": 1
+          },
+          "R": [
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              1
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "id": "FOL-BINARY-132",
+      "category": "Differential Testing",
+      "input": {
+        "premises": [
+          "(R(A,A) & !(forall y (R(y,B))))",
+          "((forall V0 (R(B,A)) <-> exists V0 (R(B,V0))) -> (R(A,A) & (R(A,B) | R(A,B))))",
+          "((R(B,A) | R(B,B)) -> R(A,A))"
+        ],
+        "conclusion": "!(!(exists y (R(y,B))))"
+      },
+      "expected": {
+        "verdicts_consistent_with_finite_models": [
+          "UNKNOWN",
+          "ENTAILED"
+        ]
+      },
+      "actual": "UNKNOWN",
+      "status": "PASS",
+      "failure_explanation": "",
+      "witnesses_by_query_value": {
+        "true": {
+          "domain": [
+            0,
+            1
+          ],
+          "constants": {
+            "A": 1,
+            "B": 1
+          },
+          "R": [
+            [
+              1,
+              1
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "id": "FOL-BINARY-133",
+      "category": "Differential Testing",
+      "input": {
+        "premises": [
+          "exists x ((!(R(x,A)) <-> (R(x,A) -> R(A,x))))"
+        ],
+        "conclusion": "(!(forall x (R(B,x))) & ((R(B,A) -> R(B,B)) -> (R(B,A) & R(A,B))))"
+      },
+      "expected": {
+        "verdicts_consistent_with_finite_models": [
+          "UNKNOWN"
+        ]
+      },
+      "actual": "UNKNOWN",
+      "status": "PASS",
+      "failure_explanation": "",
+      "witnesses_by_query_value": {
+        "false": {
+          "domain": [
+            0
+          ],
+          "constants": {
+            "A": 0,
+            "B": 0
+          },
+          "R": []
+        },
+        "true": {
+          "domain": [
+            0,
+            1
+          ],
+          "constants": {
+            "A": 1,
+            "B": 1
+          },
+          "R": [
+            [
+              1,
+              1
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "id": "FOL-BINARY-134",
+      "category": "Differential Testing",
+      "input": {
+        "premises": [
+          "R(A,A)",
+          "R(A,B)"
+        ],
+        "conclusion": "(exists x (forall y (R(y,B))) & (R(B,A) -> (R(A,B) & R(A,B))))"
+      },
+      "expected": {
+        "verdicts_consistent_with_finite_models": [
+          "UNKNOWN"
+        ]
+      },
+      "actual": "UNKNOWN",
+      "status": "PASS",
+      "failure_explanation": "",
+      "witnesses_by_query_value": {
+        "true": {
+          "domain": [
+            0
+          ],
+          "constants": {
+            "A": 0,
+            "B": 0
+          },
+          "R": [
+            [
+              0,
+              0
+            ]
+          ]
+        },
+        "false": {
+          "domain": [
+            0,
+            1
+          ],
+          "constants": {
+            "A": 1,
+            "B": 1
+          },
+          "R": [
+            [
+              1,
+              1
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "id": "FOL-BINARY-135",
+      "category": "Differential Testing",
+      "input": {
+        "premises": [
+          "R(B,B)"
+        ],
+        "conclusion": "exists y ((R(A,y) & R(y,B)))"
+      },
+      "expected": {
+        "verdicts_consistent_with_finite_models": [
+          "UNKNOWN"
+        ]
+      },
+      "actual": "UNKNOWN",
+      "status": "PASS",
+      "failure_explanation": "",
+      "witnesses_by_query_value": {
+        "true": {
+          "domain": [
+            0
+          ],
+          "constants": {
+            "A": 0,
+            "B": 0
+          },
+          "R": [
+            [
+              0,
+              0
+            ]
+          ]
+        },
+        "false": {
+          "domain": [
+            0,
+            1
+          ],
+          "constants": {
+            "A": 0,
+            "B": 1
+          },
+          "R": [
+            [
+              1,
+              1
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "id": "FOL-BINARY-136",
+      "category": "Differential Testing",
+      "input": {
+        "premises": [
+          "((R(B,A) & (R(B,A) <-> R(B,B))) | !((R(B,B) -> R(A,A))))",
+          "R(B,B)",
+          "((R(B,B) -> (R(B,A) <-> R(A,A))) | (exists y (R(y,A)) <-> (R(B,A) & R(B,A))))"
+        ],
+        "conclusion": "((forall x (R(x,x)) | forall y (R(y,B))) <-> (exists y (R(B,B)) & R(B,A)))"
+      },
+      "expected": {
+        "verdicts_consistent_with_finite_models": [
+          "UNKNOWN"
+        ]
+      },
+      "actual": "UNKNOWN",
+      "status": "PASS",
+      "failure_explanation": "",
+      "witnesses_by_query_value": {
+        "true": {
+          "domain": [
+            0
+          ],
+          "constants": {
+            "A": 0,
+            "B": 0
+          },
+          "R": [
+            [
+              0,
+              0
+            ]
+          ]
+        },
+        "false": {
+          "domain": [
+            0,
+            1
+          ],
+          "constants": {
+            "A": 1,
+            "B": 1
+          },
+          "R": [
+            [
+              1,
+              1
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "id": "FOL-BINARY-137",
+      "category": "Differential Testing",
+      "input": {
+        "premises": [
+          "((R(A,A) <-> (R(B,B) & R(A,B))) -> exists x (R(B,B)))"
+        ],
+        "conclusion": "exists y (exists y (R(A,B)))"
+      },
+      "expected": {
+        "verdicts_consistent_with_finite_models": [
+          "UNKNOWN"
+        ]
+      },
+      "actual": "UNKNOWN",
+      "status": "PASS",
+      "failure_explanation": "",
+      "witnesses_by_query_value": {
+        "true": {
+          "domain": [
+            0
+          ],
+          "constants": {
+            "A": 0,
+            "B": 0
+          },
+          "R": [
+            [
+              0,
+              0
+            ]
+          ]
+        },
+        "false": {
+          "domain": [
+            0,
+            1
+          ],
+          "constants": {
+            "A": 0,
+            "B": 1
+          },
+          "R": [
+            [
+              1,
+              1
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "id": "FOL-BINARY-138",
+      "category": "Differential Testing",
+      "input": {
+        "premises": [
+          "forall x (forall x ((R(x,A) | R(B,B))))",
+          "R(A,A)",
+          "((exists V0 (R(B,V0)) | (R(A,B) -> R(B,B))) | exists x (R(A,A)))"
+        ],
+        "conclusion": "(exists x (R(A,A)) | !(R(B,A)))"
+      },
+      "expected": {
+        "verdicts_consistent_with_finite_models": [
+          "UNKNOWN",
+          "ENTAILED"
+        ]
+      },
+      "actual": "ENTAILED",
+      "status": "PASS",
+      "failure_explanation": "",
+      "witnesses_by_query_value": {
+        "true": {
+          "domain": [
+            0
+          ],
+          "constants": {
+            "A": 0,
+            "B": 0
+          },
+          "R": [
+            [
+              0,
+              0
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "id": "FOL-BINARY-139",
+      "category": "Differential Testing",
+      "input": {
+        "premises": [
+          "R(B,A)",
+          "!(!(forall x (R(B,x))))",
+          "((R(B,A) & R(A,B)) & ((R(A,A) <-> R(B,A)) <-> (R(B,A) | R(B,A))))"
+        ],
+        "conclusion": "R(A,B)"
+      },
+      "expected": {
+        "verdicts_consistent_with_finite_models": [
+          "UNKNOWN",
+          "ENTAILED"
+        ]
+      },
+      "actual": "ENTAILED",
+      "status": "PASS",
+      "failure_explanation": "",
+      "witnesses_by_query_value": {
+        "true": {
+          "domain": [
+            0
+          ],
+          "constants": {
+            "A": 0,
+            "B": 0
+          },
+          "R": [
+            [
+              0,
+              0
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "id": "FOL-BINARY-140",
+      "category": "Differential Testing",
+      "input": {
+        "premises": [
+          "forall x ((exists V0 (R(V0,V0)) -> (R(B,B) <-> R(B,x))))",
+          "exists V0 (R(B,V0))"
+        ],
+        "conclusion": "R(B,A)"
+      },
+      "expected": {
+        "verdicts_consistent_with_finite_models": [
+          "UNKNOWN"
+        ]
+      },
+      "actual": "UNKNOWN",
+      "status": "PASS",
+      "failure_explanation": "",
+      "witnesses_by_query_value": {
+        "true": {
+          "domain": [
+            0
+          ],
+          "constants": {
+            "A": 0,
+            "B": 0
+          },
+          "R": [
+            [
+              0,
+              0
+            ]
+          ]
+        },
+        "false": {
+          "domain": [
+            0,
+            1
+          ],
+          "constants": {
+            "A": 1,
+            "B": 1
+          },
+          "R": [
+            [
+              1,
+              0
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "id": "FOL-BINARY-141",
+      "category": "Differential Testing",
+      "input": {
+        "premises": [
+          "(R(B,A) & ((R(B,B) | R(B,A)) | forall y (R(B,A))))"
+        ],
+        "conclusion": "R(A,A)"
+      },
+      "expected": {
+        "verdicts_consistent_with_finite_models": [
+          "UNKNOWN"
+        ]
+      },
+      "actual": "UNKNOWN",
+      "status": "PASS",
+      "failure_explanation": "",
+      "witnesses_by_query_value": {
+        "true": {
+          "domain": [
+            0
+          ],
+          "constants": {
+            "A": 0,
+            "B": 0
+          },
+          "R": [
+            [
+              0,
+              0
+            ]
+          ]
+        },
+        "false": {
+          "domain": [
+            0,
+            1
+          ],
+          "constants": {
+            "A": 0,
+            "B": 1
+          },
+          "R": [
+            [
+              1,
+              0
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "id": "FOL-BINARY-142",
+      "category": "Differential Testing",
+      "input": {
+        "premises": [
+          "exists x (forall y (R(y,y)))"
+        ],
+        "conclusion": "!((!(R(A,B)) <-> exists x (R(x,B))))"
+      },
+      "expected": {
+        "verdicts_consistent_with_finite_models": [
+          "UNKNOWN"
+        ]
+      },
+      "actual": "UNKNOWN",
+      "status": "PASS",
+      "failure_explanation": "",
+      "witnesses_by_query_value": {
+        "true": {
+          "domain": [
+            0
+          ],
+          "constants": {
+            "A": 0,
+            "B": 0
+          },
+          "R": [
+            [
+              0,
+              0
+            ]
+          ]
+        },
+        "false": {
+          "domain": [
+            0,
+            1
+          ],
+          "constants": {
+            "A": 0,
+            "B": 1
+          },
+          "R": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              1
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "id": "FOL-BINARY-143",
+      "category": "Differential Testing",
+      "input": {
+        "premises": [
+          "(forall y ((R(y,y) | R(y,y))) | (!(R(A,A)) <-> exists V0 (R(A,V0))))",
+          "(R(A,B) | (forall x (R(x,x)) | (R(A,B) | R(A,B))))",
+          "((R(B,A) <-> !(R(B,A))) -> (R(A,A) <-> forall V0 (R(B,A))))"
+        ],
+        "conclusion": "exists V0 (!((R(B,B) <-> R(V0,A))))"
+      },
+      "expected": {
+        "verdicts_consistent_with_finite_models": [
+          "UNKNOWN"
+        ]
+      },
+      "actual": "UNKNOWN",
+      "status": "PASS",
+      "failure_explanation": "",
+      "witnesses_by_query_value": {
+        "false": {
+          "domain": [
+            0
+          ],
+          "constants": {
+            "A": 0,
+            "B": 0
+          },
+          "R": [
+            [
+              0,
+              0
+            ]
+          ]
+        },
+        "true": {
+          "domain": [
+            0,
+            1
+          ],
+          "constants": {
+            "A": 0,
+            "B": 1
+          },
+          "R": [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              1
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "id": "FOL-BINARY-144",
+      "category": "Differential Testing",
+      "input": {
+        "premises": [
+          "forall y ((forall y (R(A,y)) <-> !(R(y,A))))",
+          "(R(A,B) | (!(R(B,A)) <-> !(R(B,B))))",
+          "R(B,A)"
+        ],
+        "conclusion": "((!(R(A,B)) <-> (R(B,A) & R(B,A))) | ((R(A,B) <-> R(A,B)) <-> forall y (R(A,B))))"
+      },
+      "expected": {
+        "verdicts_consistent_with_finite_models": [
+          "UNKNOWN",
+          "ENTAILED"
+        ]
+      },
+      "actual": "ENTAILED",
+      "status": "PASS",
+      "failure_explanation": "",
+      "witnesses_by_query_value": {
+        "true": {
+          "domain": [
+            0,
+            1
+          ],
+          "constants": {
+            "A": 1,
+            "B": 1
+          },
+          "R": [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              1
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "id": "FOL-BINARY-145",
+      "category": "Differential Testing",
+      "input": {
+        "premises": [
+          "R(A,B)",
+          "(forall x ((R(B,A) | R(x,A))) & R(A,B))"
+        ],
+        "conclusion": "(R(A,A) & ((R(B,A) <-> R(B,A)) -> R(B,A)))"
+      },
+      "expected": {
+        "verdicts_consistent_with_finite_models": [
+          "UNKNOWN"
+        ]
+      },
+      "actual": "UNKNOWN",
+      "status": "PASS",
+      "failure_explanation": "",
+      "witnesses_by_query_value": {
+        "true": {
+          "domain": [
+            0
+          ],
+          "constants": {
+            "A": 0,
+            "B": 0
+          },
+          "R": [
+            [
+              0,
+              0
+            ]
+          ]
+        },
+        "false": {
+          "domain": [
+            0,
+            1
+          ],
+          "constants": {
+            "A": 0,
+            "B": 1
+          },
+          "R": [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              0
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "id": "FOL-BINARY-146",
+      "category": "Differential Testing",
+      "input": {
+        "premises": [
+          "R(A,A)"
+        ],
+        "conclusion": "((!(R(A,A)) -> R(B,B)) <-> ((R(A,B) & R(B,B)) <-> R(B,A)))"
+      },
+      "expected": {
+        "verdicts_consistent_with_finite_models": [
+          "UNKNOWN"
+        ]
+      },
+      "actual": "UNKNOWN",
+      "status": "PASS",
+      "failure_explanation": "",
+      "witnesses_by_query_value": {
+        "true": {
+          "domain": [
+            0
+          ],
+          "constants": {
+            "A": 0,
+            "B": 0
+          },
+          "R": [
+            [
+              0,
+              0
+            ]
+          ]
+        },
+        "false": {
+          "domain": [
+            0,
+            1
+          ],
+          "constants": {
+            "A": 1,
+            "B": 0
+          },
+          "R": [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              1
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "id": "FOL-BINARY-147",
+      "category": "Differential Testing",
+      "input": {
+        "premises": [
+          "(R(B,B) & R(B,A))",
+          "((R(B,B) -> R(B,A)) & exists y (forall V0 (R(y,V0))))",
+          "forall y (exists y ((R(B,B) <-> R(B,A))))"
+        ],
+        "conclusion": "!((!(R(A,A)) | (R(A,B) & R(B,A))))"
+      },
+      "expected": {
+        "verdicts_consistent_with_finite_models": [
+          "UNKNOWN"
+        ]
+      },
+      "actual": "UNKNOWN",
+      "status": "PASS",
+      "failure_explanation": "",
+      "witnesses_by_query_value": {
+        "false": {
+          "domain": [
+            0
+          ],
+          "constants": {
+            "A": 0,
+            "B": 0
+          },
+          "R": [
+            [
+              0,
+              0
+            ]
+          ]
+        },
+        "true": {
+          "domain": [
+            0,
+            1
+          ],
+          "constants": {
+            "A": 0,
+            "B": 1
+          },
+          "R": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              1
+            ]
+          ]
+        }
+      }
+    }
+  ]
+}

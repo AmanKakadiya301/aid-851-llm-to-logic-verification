@@ -1,0 +1,97 @@
+{
+  "control": "PASS",
+  "killed": 9,
+  "total": 9,
+  "cases": [
+    {
+      "id": "MUT-01",
+      "category": "Mutation Testing",
+      "input": "Treat implication as disjunction",
+      "expected": "KILLED",
+      "actual": "KILLED",
+      "status": "PASS",
+      "failure_explanation": "",
+      "assertion": "AssertionError: ('gate projection', 'A -> B', False, False)"
+    },
+    {
+      "id": "MUT-02",
+      "category": "Mutation Testing",
+      "input": "Reverse implication direction",
+      "expected": "KILLED",
+      "actual": "KILLED",
+      "status": "PASS",
+      "failure_explanation": "",
+      "assertion": "AssertionError: ('gate projection', 'A -> B', False, True)"
+    },
+    {
+      "id": "MUT-03",
+      "category": "Mutation Testing",
+      "input": "Drop negation",
+      "expected": "KILLED",
+      "actual": "KILLED",
+      "status": "PASS",
+      "failure_explanation": "",
+      "assertion": "AssertionError: ('gate projection', '!A', False, False)"
+    },
+    {
+      "id": "MUT-04",
+      "category": "Mutation Testing",
+      "input": "Treat conjunction as disjunction",
+      "expected": "KILLED",
+      "actual": "KILLED",
+      "status": "PASS",
+      "failure_explanation": "",
+      "assertion": "AssertionError: ('gate projection', 'A & B', False, True)"
+    },
+    {
+      "id": "MUT-05",
+      "category": "Mutation Testing",
+      "input": "Skip assertion of the encoded root",
+      "expected": "KILLED",
+      "actual": "KILLED",
+      "status": "PASS",
+      "failure_explanation": "",
+      "assertion": "AssertionError: ('gate projection', '!A', True, False)"
+    },
+    {
+      "id": "MUT-06",
+      "category": "Mutation Testing",
+      "input": "Treat contradictory DPLL branches as satisfiable",
+      "expected": "KILLED",
+      "actual": "KILLED",
+      "status": "PASS",
+      "failure_explanation": "",
+      "assertion": "AssertionError: opposite units"
+    },
+    {
+      "id": "MUT-07",
+      "category": "Mutation Testing",
+      "input": "Misclassify a refuted negated conclusion",
+      "expected": "KILLED",
+      "actual": "KILLED",
+      "status": "PASS",
+      "failure_explanation": "",
+      "assertion": "AssertionError: modus ponens"
+    },
+    {
+      "id": "MUT-08",
+      "category": "Mutation Testing",
+      "input": "Negate every reported counterexample bit",
+      "expected": "KILLED",
+      "actual": "KILLED",
+      "status": "PASS",
+      "failure_explanation": "",
+      "assertion": "AssertionError: counterexample"
+    },
+    {
+      "id": "MUT-09",
+      "category": "Mutation Testing",
+      "input": "Drop one direction of the biconditional encoding",
+      "expected": "KILLED",
+      "actual": "KILLED",
+      "status": "PASS",
+      "failure_explanation": "",
+      "assertion": "AssertionError: ('gate projection', '!(A <-> B)', False, False)"
+    }
+  ]
+}

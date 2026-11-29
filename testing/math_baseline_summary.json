@@ -1,0 +1,181 @@
+{
+  "executed_at": "2026-11-23T22:18:43.534493+05:30",
+  "environment": {
+    "python": "3.12.14",
+    "os": "macOS-27.0.1-arm64-arm-64bit",
+    "machine": "arm64",
+    "sympy": "1.14.0",
+    "python-sat": "1.9.dev24",
+    "hypothesis": "6.170.17"
+  },
+  "source_directory_name": "LLM-to-Logic-Translation-and-Formal-Verification-master",
+  "seed": 8516026,
+  "native_connective_encoder": false,
+  "summary": {
+    "CNF Testing": {
+      "pass": 1239,
+      "fail": 0,
+      "skip": 0
+    },
+    "Unit Testing": {
+      "pass": 20,
+      "fail": 0,
+      "skip": 0
+    },
+    "SAT Testing": {
+      "pass": 7,
+      "fail": 0,
+      "skip": 0
+    },
+    "Entailment Testing": {
+      "pass": 14,
+      "fail": 0,
+      "skip": 0
+    },
+    "Counterexample Testing": {
+      "pass": 2,
+      "fail": 0,
+      "skip": 0
+    },
+    "Mathematical Correctness": {
+      "pass": 26,
+      "fail": 0,
+      "skip": 0
+    },
+    "Property-Based Testing": {
+      "pass": 401,
+      "fail": 0,
+      "skip": 0
+    },
+    "Differential Testing": {
+      "pass": 216,
+      "fail": 0,
+      "skip": 0
+    },
+    "Performance Testing": {
+      "pass": 57,
+      "fail": 0,
+      "skip": 0
+    },
+    "Regression Testing": {
+      "pass": 0,
+      "fail": 2,
+      "skip": 3
+    }
+  },
+  "source_sha256": "888bca17459055617f3afaeac9810096e2fca5b37853a85bd6067bae89460ae9",
+  "regression_cases": [
+    {
+      "id": "REG-IFF-SCALING-04",
+      "category": "Regression Testing",
+      "input": "((((A <-> B) <-> C) <-> D) <-> E)",
+      "expected": {
+        "linear_gate_budget": true,
+        "clauses": 17
+      },
+      "actual": {
+        "linear_gate_budget": false,
+        "clauses": 136
+      },
+      "status": "FAIL",
+      "explanation": "AssertionError: {'linear_gate_budget': False, 'clauses': 136} != {'linear_gate_budget': True, 'clauses': 17}\n- {'clauses': 136, 'linear_gate_budget': False}\n?              ^^                        ^^^^\n\n+ {'clauses': 17, 'linear_gate_budget': True}\n?              ^                        ^^^"
+    },
+    {
+      "id": "REG-IFF-SCALING-08",
+      "category": "Regression Testing",
+      "input": "((((((((A <-> B) <-> C) <-> D) <-> E) <-> B) <-> C) <-> D) <-> E)",
+      "expected": {
+        "linear_gate_budget": true,
+        "clauses": 33
+      },
+      "actual": {
+        "linear_gate_budget": false,
+        "clauses": 2296
+      },
+      "status": "FAIL",
+      "explanation": "AssertionError: {'linear_gate_budget': False, 'clauses': 2296} != {'linear_gate_budget': True, 'clauses': 33}\n- {'clauses': 2296, 'linear_gate_budget': False}\n?             ^^^^                        ^^^^\n\n+ {'clauses': 33, 'linear_gate_budget': True}\n?             ^^                        ^^^"
+    },
+    {
+      "id": "REG-IFF-SCALING-12",
+      "category": "Regression Testing",
+      "input": "((((((((((((A <-> B) <-> C) <-> D) <-> E) <-> B) <-> C) <-> D) <-> E) <-> B) <-> C) <-> D) <-> E)",
+      "expected": {
+        "linear_gate_budget": true,
+        "clauses": 49
+      },
+      "actual": null,
+      "status": "SKIP",
+      "explanation": "Legacy encoding was bounded after the eight-gate measurement."
+    },
+    {
+      "id": "REG-IFF-SCALING-24",
+      "category": "Regression Testing",
+      "input": "((((((((((((((((((((((((A <-> B) <-> C) <-> D) <-> E) <-> B) <-> C) <-> D) <-> E) <-> B) <-> C) <-> D) <-> E) <-> B) <-> C) <-> D) <-> E) <-> B) <-> C) <-> D) <-> E) <-> B) <-> C) <-> D) <-> E)",
+      "expected": {
+        "linear_gate_budget": true,
+        "clauses": 97
+      },
+      "actual": null,
+      "status": "SKIP",
+      "explanation": "Legacy encoding was bounded after the eight-gate measurement."
+    },
+    {
+      "id": "REG-IFF-SCALING-40",
+      "category": "Regression Testing",
+      "input": "((((((((((((((((((((((((((((((((((((((((A <-> B) <-> C) <-> D) <-> E) <-> B) <-> C) <-> D) <-> E) <-> B) <-> C) <-> D) <-> E) <-> B) <-> C) <-> D) <-> E) <-> B) <-> C) <-> D) <-> E) <-> B) <-> C) <-> D) <-> E) <-> B) <-> C) <-> D) <-> E) <-> B) <-> C) <-> D) <-> E) <-> B) <-> C) <-> D) <-> E) <-> B) <-> C) <-> D) <-> E)",
+      "expected": {
+        "linear_gate_budget": true,
+        "clauses": 161
+      },
+      "actual": null,
+      "status": "SKIP",
+      "explanation": "Legacy encoding was bounded after the eight-gate measurement."
+    }
+  ],
+  "biconditional_performance": [
+    {
+      "family": "biconditional_left_chain",
+      "level": 4,
+      "encoding": "tseitin",
+      "formula_characters": 33,
+      "original_variables": 5,
+      "encoded_variables": 50,
+      "clauses": 136,
+      "maximum_clause_length": 3,
+      "parsing_ms": 0.00904,
+      "conversion_ms": 0.01246,
+      "conversion_peak_python_bytes": 5016,
+      "sat_solver_ms_with_trace": 0.65079,
+      "parse_conversion_solve_ms": 0.67229,
+      "sat": true
+    },
+    {
+      "family": "biconditional_left_chain",
+      "level": 8,
+      "encoding": "tseitin",
+      "formula_characters": 65,
+      "original_variables": 5,
+      "encoded_variables": 770,
+      "clauses": 2296,
+      "maximum_clause_length": 3,
+      "parsing_ms": 0.01279,
+      "conversion_ms": 0.15358,
+      "conversion_peak_python_bytes": 162824,
+      "sat_solver_ms_with_trace": 127.98542,
+      "parse_conversion_solve_ms": 128.15179,
+      "sat": true
+    },
+    {
+      "family": "biconditional_left_chain",
+      "level": 12,
+      "encoding": "legacy_tseitin_conversion_only",
+      "formula_characters": 97,
+      "original_variables": 5,
+      "encoded_variables": 12290,
+      "clauses": 36856,
+      "maximum_clause_length": 3,
+      "parsing_and_conversion_ms": 2.75246,
+      "parsing_and_conversion_peak_python_bytes": 3969960
+    }
+  ]
+}

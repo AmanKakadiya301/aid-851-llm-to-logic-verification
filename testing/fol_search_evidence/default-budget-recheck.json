@@ -1,0 +1,745 @@
+[
+  {
+    "id": "FOL-HELD-0074",
+    "category": "Differential",
+    "name": "Held-out deeper quantified unary formulas",
+    "input": {
+      "premises": [
+        "(!((P(A) | Q(A))) <-> exists V0 ((Q(V0) & Q(A))))"
+      ],
+      "conclusion": "exists y ((forall x ((P(x) | P(y))) & ((Q(y) -> Q(y)) | forall y (Q(y)))))",
+      "max_steps": 10000
+    },
+    "expected": {
+      "status": "ENTAILED"
+    },
+    "actual": {
+      "status": "ENTAILED",
+      "entailed": true,
+      "premises_consistent": null,
+      "checks": {
+        "consistency": "SEARCH_EXHAUSTED",
+        "entailment": "REFUTED",
+        "contradiction": "NOT_RUN"
+      },
+      "reason": "The premises and the negated conclusion yield the empty clause. The conclusion follows in classical logic. Premise consistency is undetermined."
+    },
+    "status": "PASS",
+    "failure": null,
+    "evidence": {
+      "true_model": [
+        [
+          [
+            true,
+            false
+          ]
+        ],
+        [
+          true,
+          false
+        ]
+      ],
+      "false_model": null,
+      "satisfying_type_structures": 8,
+      "seed": 20261123,
+      "structures_checked": 32
+    },
+    "elapsed_seconds": 0.0012375000000000025
+  },
+  {
+    "id": "FOL-HELD-0094",
+    "category": "Differential",
+    "name": "Held-out deeper quantified unary formulas",
+    "input": {
+      "premises": [
+        "(!(P(A)) -> forall V0 ((P(V0) <-> P(A))))",
+        "P(A)",
+        "forall x (((P(x) <-> Q(x)) <-> exists x (P(x))))"
+      ],
+      "conclusion": "(((exists V0 (P(V0)) <-> Q(A)) <-> ((P(A) -> Q(A)) <-> !(Q(A)))) -> Q(A))",
+      "max_steps": 10000
+    },
+    "expected": {
+      "status": "ENTAILED"
+    },
+    "actual": {
+      "status": "ENTAILED",
+      "entailed": true,
+      "premises_consistent": null,
+      "checks": {
+        "consistency": "STEP_LIMIT",
+        "entailment": "REFUTED",
+        "contradiction": "NOT_RUN"
+      },
+      "reason": "The premises and the negated conclusion yield the empty clause. The conclusion follows in classical logic. Premise consistency is undetermined."
+    },
+    "status": "PASS",
+    "failure": null,
+    "evidence": {
+      "true_model": [
+        [
+          [
+            true,
+            true
+          ]
+        ],
+        [
+          true,
+          true
+        ]
+      ],
+      "false_model": null,
+      "satisfying_type_structures": 2,
+      "seed": 20261123,
+      "structures_checked": 32
+    },
+    "elapsed_seconds": 0.42375450000000003
+  },
+  {
+    "id": "FOL-HELD-0095",
+    "category": "Differential",
+    "name": "Held-out deeper quantified unary formulas",
+    "input": {
+      "premises": [
+        "(forall x (!(Q(x))) | (forall x (P(x)) <-> Q(A)))",
+        "P(A)",
+        "(Q(A) -> !(forall x (Q(x))))"
+      ],
+      "conclusion": "(((forall x (Q(x)) | (P(A) -> Q(A))) & P(A)) -> (Q(A) | forall V0 (P(V0))))",
+      "max_steps": 10000
+    },
+    "expected": {
+      "status": "ENTAILED"
+    },
+    "actual": {
+      "status": "ENTAILED",
+      "entailed": true,
+      "premises_consistent": null,
+      "checks": {
+        "consistency": "SEARCH_EXHAUSTED",
+        "entailment": "REFUTED",
+        "contradiction": "NOT_RUN"
+      },
+      "reason": "The premises and the negated conclusion yield the empty clause. The conclusion follows in classical logic. Premise consistency is undetermined."
+    },
+    "status": "PASS",
+    "failure": null,
+    "evidence": {
+      "true_model": [
+        [
+          [
+            true,
+            false
+          ]
+        ],
+        [
+          true,
+          false
+        ]
+      ],
+      "false_model": null,
+      "satisfying_type_structures": 8,
+      "seed": 20261123,
+      "structures_checked": 32
+    },
+    "elapsed_seconds": 0.0011621250000000138
+  },
+  {
+    "id": "FOL-HELD-0314",
+    "category": "Differential",
+    "name": "Held-out deeper quantified unary formulas",
+    "input": {
+      "premises": [
+        "P(A)",
+        "Q(A)",
+        "forall x (Q(x))"
+      ],
+      "conclusion": "forall y (((forall V0 (Q(y)) & !(P(A))) <-> ((P(y) <-> Q(y)) -> (P(y) & Q(A)))))",
+      "max_steps": 10000
+    },
+    "expected": {
+      "status": "CONTRADICTED"
+    },
+    "actual": {
+      "status": "CONTRADICTED",
+      "entailed": false,
+      "premises_consistent": null,
+      "checks": {
+        "consistency": "SEARCH_EXHAUSTED",
+        "entailment": "SEARCH_EXHAUSTED",
+        "contradiction": "REFUTED"
+      },
+      "reason": "The premises and the conclusion yield the empty clause. Its negation follows in classical logic. Premise consistency is undetermined."
+    },
+    "status": "PASS",
+    "failure": null,
+    "evidence": {
+      "true_model": null,
+      "false_model": [
+        [
+          [
+            true,
+            true
+          ]
+        ],
+        [
+          true,
+          true
+        ]
+      ],
+      "satisfying_type_structures": 2,
+      "seed": 20261123,
+      "structures_checked": 32
+    },
+    "elapsed_seconds": 0.00172924999999996
+  },
+  {
+    "id": "FOL-HELD-0392",
+    "category": "Differential",
+    "name": "Held-out deeper quantified unary formulas",
+    "input": {
+      "premises": [
+        "P(A)",
+        "((forall V0 (P(A)) -> Q(A)) -> forall V0 ((Q(V0) & P(V0))))",
+        "forall x (forall V0 (Q(x)))"
+      ],
+      "conclusion": "forall V0 ((((Q(A) <-> P(A)) <-> Q(A)) & Q(V0)))",
+      "max_steps": 10000
+    },
+    "expected": {
+      "status": "ENTAILED"
+    },
+    "actual": {
+      "status": "ENTAILED",
+      "entailed": true,
+      "premises_consistent": null,
+      "checks": {
+        "consistency": "SEARCH_EXHAUSTED",
+        "entailment": "REFUTED",
+        "contradiction": "NOT_RUN"
+      },
+      "reason": "The premises and the negated conclusion yield the empty clause. The conclusion follows in classical logic. Premise consistency is undetermined."
+    },
+    "status": "PASS",
+    "failure": null,
+    "evidence": {
+      "true_model": [
+        [
+          [
+            true,
+            true
+          ]
+        ],
+        [
+          true,
+          true
+        ]
+      ],
+      "false_model": null,
+      "satisfying_type_structures": 1,
+      "seed": 20261123,
+      "structures_checked": 32
+    },
+    "elapsed_seconds": 0.0011602910000000355
+  },
+  {
+    "id": "FOL-HELD-0402",
+    "category": "Differential",
+    "name": "Held-out deeper quantified unary formulas",
+    "input": {
+      "premises": [
+        "exists V0 ((Q(A) | exists x (Q(x))))"
+      ],
+      "conclusion": "exists y ((((Q(y) <-> P(A)) <-> exists x (Q(A))) | (Q(A) | (P(A) & P(y)))))",
+      "max_steps": 10000
+    },
+    "expected": {
+      "status": "ENTAILED"
+    },
+    "actual": {
+      "status": "ENTAILED",
+      "entailed": true,
+      "premises_consistent": null,
+      "checks": {
+        "consistency": "SEARCH_EXHAUSTED",
+        "entailment": "REFUTED",
+        "contradiction": "NOT_RUN"
+      },
+      "reason": "The premises and the negated conclusion yield the empty clause. The conclusion follows in classical logic. Premise consistency is undetermined."
+    },
+    "status": "PASS",
+    "failure": null,
+    "evidence": {
+      "true_model": [
+        [
+          [
+            false,
+            true
+          ]
+        ],
+        [
+          false,
+          true
+        ]
+      ],
+      "false_model": null,
+      "satisfying_type_structures": 28,
+      "seed": 20261123,
+      "structures_checked": 32
+    },
+    "elapsed_seconds": 0.000453542000000029
+  },
+  {
+    "id": "FOL-HELD-0484",
+    "category": "Differential",
+    "name": "Held-out deeper quantified unary formulas",
+    "input": {
+      "premises": [
+        "Q(A)",
+        "(exists y (forall V0 (Q(y))) & forall x ((P(A) -> Q(x))))",
+        "P(A)"
+      ],
+      "conclusion": "forall x ((((Q(x) | P(x)) & exists V0 (P(A))) <-> (exists V0 (Q(V0)) & (Q(x) & Q(A)))))",
+      "max_steps": 10000
+    },
+    "expected": {
+      "status": "ENTAILED"
+    },
+    "actual": {
+      "status": "ENTAILED",
+      "entailed": true,
+      "premises_consistent": null,
+      "checks": {
+        "consistency": "SEARCH_EXHAUSTED",
+        "entailment": "REFUTED",
+        "contradiction": "NOT_RUN"
+      },
+      "reason": "The premises and the negated conclusion yield the empty clause. The conclusion follows in classical logic. Premise consistency is undetermined."
+    },
+    "status": "PASS",
+    "failure": null,
+    "evidence": {
+      "true_model": [
+        [
+          [
+            true,
+            true
+          ]
+        ],
+        [
+          true,
+          true
+        ]
+      ],
+      "false_model": null,
+      "satisfying_type_structures": 2,
+      "seed": 20261123,
+      "structures_checked": 32
+    },
+    "elapsed_seconds": 0.0037671249999999823
+  },
+  {
+    "id": "FOL-HELD-0605",
+    "category": "Differential",
+    "name": "Held-out deeper quantified unary formulas",
+    "input": {
+      "premises": [
+        "!(exists V0 ((P(V0) | Q(A))))",
+        "forall x (((P(A) <-> Q(x)) <-> (P(x) & Q(A))))",
+        "(((P(A) & Q(A)) -> !(P(A))) & !(P(A)))"
+      ],
+      "conclusion": "(P(A) & (forall V0 ((Q(A) <-> Q(V0))) -> !((P(A) & Q(A)))))",
+      "max_steps": 10000
+    },
+    "expected": {
+      "status": "INCONSISTENT_PREMISES"
+    },
+    "actual": {
+      "status": "INCONSISTENT_PREMISES",
+      "entailed": false,
+      "premises_consistent": false,
+      "checks": {
+        "consistency": "REFUTED",
+        "entailment": "NOT_RUN",
+        "contradiction": "NOT_RUN"
+      },
+      "reason": "The premises themselves are inconsistent. Classical logic allows every conclusion to follow from inconsistent premises."
+    },
+    "status": "PASS",
+    "failure": null,
+    "evidence": {
+      "true_model": null,
+      "false_model": null,
+      "satisfying_type_structures": 0,
+      "seed": 20261123,
+      "structures_checked": 32
+    },
+    "elapsed_seconds": 0.00035958299999999666
+  },
+  {
+    "id": "FOL-HELD-0666",
+    "category": "Differential",
+    "name": "Held-out deeper quantified unary formulas",
+    "input": {
+      "premises": [
+        "(((P(A) | P(A)) -> !(Q(A))) <-> exists V0 (P(V0)))",
+        "(forall x ((P(x) & Q(x))) <-> P(A))",
+        "P(A)"
+      ],
+      "conclusion": "exists y ((Q(y) <-> P(A)))",
+      "max_steps": 10000
+    },
+    "expected": {
+      "status": "INCONSISTENT_PREMISES"
+    },
+    "actual": {
+      "status": "INCONSISTENT_PREMISES",
+      "entailed": false,
+      "premises_consistent": false,
+      "checks": {
+        "consistency": "REFUTED",
+        "entailment": "NOT_RUN",
+        "contradiction": "NOT_RUN"
+      },
+      "reason": "The premises themselves are inconsistent. Classical logic allows every conclusion to follow from inconsistent premises."
+    },
+    "status": "PASS",
+    "failure": null,
+    "evidence": {
+      "true_model": null,
+      "false_model": null,
+      "satisfying_type_structures": 0,
+      "seed": 20261123,
+      "structures_checked": 32
+    },
+    "elapsed_seconds": 0.000741500000000006
+  },
+  {
+    "id": "FOL-HELD-0692",
+    "category": "Differential",
+    "name": "Held-out deeper quantified unary formulas",
+    "input": {
+      "premises": [
+        "(P(A) <-> ((P(A) -> Q(A)) | exists x (Q(A))))",
+        "P(A)"
+      ],
+      "conclusion": "((((Q(A) | P(A)) | Q(A)) <-> (exists V0 (Q(V0)) | P(A))) <-> exists x (((Q(x) | P(A)) -> Q(x))))",
+      "max_steps": 10000
+    },
+    "expected": {
+      "status": "ENTAILED"
+    },
+    "actual": {
+      "status": "ENTAILED",
+      "entailed": true,
+      "premises_consistent": null,
+      "checks": {
+        "consistency": "SEARCH_EXHAUSTED",
+        "entailment": "REFUTED",
+        "contradiction": "NOT_RUN"
+      },
+      "reason": "The premises and the negated conclusion yield the empty clause. The conclusion follows in classical logic. Premise consistency is undetermined."
+    },
+    "status": "PASS",
+    "failure": null,
+    "evidence": {
+      "true_model": [
+        [
+          [
+            true,
+            true
+          ]
+        ],
+        [
+          true,
+          true
+        ]
+      ],
+      "false_model": null,
+      "satisfying_type_structures": 8,
+      "seed": 20261123,
+      "structures_checked": 32
+    },
+    "elapsed_seconds": 0.000627875
+  },
+  {
+    "id": "FOL-HELD-0705",
+    "category": "Differential",
+    "name": "Held-out deeper quantified unary formulas",
+    "input": {
+      "premises": [
+        "((forall x (P(A)) <-> P(A)) & forall y (Q(y)))",
+        "((Q(A) <-> (P(A) -> Q(A))) <-> forall x ((Q(x) | Q(x))))",
+        "(forall V0 (Q(V0)) -> (exists x (P(x)) & forall x (P(x))))"
+      ],
+      "conclusion": "forall x ((!((Q(A) <-> P(A))) <-> forall x ((Q(x) & Q(A)))))",
+      "max_steps": 10000
+    },
+    "expected": {
+      "status": "CONTRADICTED"
+    },
+    "actual": {
+      "status": "CONTRADICTED",
+      "entailed": false,
+      "premises_consistent": null,
+      "checks": {
+        "consistency": "SEARCH_EXHAUSTED",
+        "entailment": "SEARCH_EXHAUSTED",
+        "contradiction": "REFUTED"
+      },
+      "reason": "The premises and the conclusion yield the empty clause. Its negation follows in classical logic. Premise consistency is undetermined."
+    },
+    "status": "PASS",
+    "failure": null,
+    "evidence": {
+      "true_model": null,
+      "false_model": [
+        [
+          [
+            true,
+            true
+          ]
+        ],
+        [
+          true,
+          true
+        ]
+      ],
+      "satisfying_type_structures": 1,
+      "seed": 20261123,
+      "structures_checked": 32
+    },
+    "elapsed_seconds": 0.004004416999999982
+  },
+  {
+    "id": "FOL-HELD-0713",
+    "category": "Differential",
+    "name": "Held-out deeper quantified unary formulas",
+    "input": {
+      "premises": [
+        "(Q(A) -> P(A))",
+        "(forall x (Q(x)) | (Q(A) & !(P(A))))"
+      ],
+      "conclusion": "(exists V0 ((!(Q(A)) -> forall x (P(x)))) & (((Q(A) | Q(A)) & (Q(A) -> P(A))) & forall x (exists x (P(x)))))",
+      "max_steps": 10000
+    },
+    "expected": {
+      "status": "ENTAILED"
+    },
+    "actual": {
+      "status": "ENTAILED",
+      "entailed": true,
+      "premises_consistent": null,
+      "checks": {
+        "consistency": "SEARCH_EXHAUSTED",
+        "entailment": "REFUTED",
+        "contradiction": "NOT_RUN"
+      },
+      "reason": "The premises and the negated conclusion yield the empty clause. The conclusion follows in classical logic. Premise consistency is undetermined."
+    },
+    "status": "PASS",
+    "failure": null,
+    "evidence": {
+      "true_model": [
+        [
+          [
+            true,
+            true
+          ]
+        ],
+        [
+          true,
+          true
+        ]
+      ],
+      "false_model": null,
+      "satisfying_type_structures": 2,
+      "seed": 20261123,
+      "structures_checked": 32
+    },
+    "elapsed_seconds": 0.0011248750000000252
+  },
+  {
+    "id": "FOL-HELD-0722",
+    "category": "Differential",
+    "name": "Held-out deeper quantified unary formulas",
+    "input": {
+      "premises": [
+        "(((P(A) <-> Q(A)) | !(P(A))) <-> !((Q(A) & Q(A))))",
+        "(Q(A) | !(forall V0 (Q(V0))))",
+        "(P(A) <-> (forall x (P(x)) <-> Q(A)))"
+      ],
+      "conclusion": "!((forall V0 ((Q(V0) <-> Q(A))) | Q(A)))",
+      "max_steps": 10000
+    },
+    "expected": {
+      "status": "INCONSISTENT_PREMISES"
+    },
+    "actual": {
+      "status": "INCONSISTENT_PREMISES",
+      "entailed": false,
+      "premises_consistent": false,
+      "checks": {
+        "consistency": "REFUTED",
+        "entailment": "NOT_RUN",
+        "contradiction": "NOT_RUN"
+      },
+      "reason": "The premises themselves are inconsistent. Classical logic allows every conclusion to follow from inconsistent premises."
+    },
+    "status": "PASS",
+    "failure": null,
+    "evidence": {
+      "true_model": null,
+      "false_model": null,
+      "satisfying_type_structures": 0,
+      "seed": 20261123,
+      "structures_checked": 32
+    },
+    "elapsed_seconds": 0.0006531670000000656
+  },
+  {
+    "id": "FOL-HELD-0775",
+    "category": "Differential",
+    "name": "Held-out deeper quantified unary formulas",
+    "input": {
+      "premises": [
+        "(((P(A) -> P(A)) | exists y (P(y))) & (P(A) -> (Q(A) -> Q(A))))",
+        "((P(A) -> P(A)) <-> Q(A))",
+        "P(A)"
+      ],
+      "conclusion": "exists y ((((Q(A) <-> Q(y)) <-> forall V0 (P(y))) -> ((Q(A) <-> Q(y)) & forall x (P(y)))))",
+      "max_steps": 10000
+    },
+    "expected": {
+      "status": "ENTAILED"
+    },
+    "actual": {
+      "status": "ENTAILED",
+      "entailed": true,
+      "premises_consistent": null,
+      "checks": {
+        "consistency": "SEARCH_EXHAUSTED",
+        "entailment": "REFUTED",
+        "contradiction": "NOT_RUN"
+      },
+      "reason": "The premises and the negated conclusion yield the empty clause. The conclusion follows in classical logic. Premise consistency is undetermined."
+    },
+    "status": "PASS",
+    "failure": null,
+    "evidence": {
+      "true_model": [
+        [
+          [
+            true,
+            true
+          ]
+        ],
+        [
+          true,
+          true
+        ]
+      ],
+      "false_model": null,
+      "satisfying_type_structures": 8,
+      "seed": 20261123,
+      "structures_checked": 32
+    },
+    "elapsed_seconds": 0.0016079580000000204
+  },
+  {
+    "id": "FOL-HELD-0779",
+    "category": "Differential",
+    "name": "Held-out deeper quantified unary formulas",
+    "input": {
+      "premises": [
+        "P(A)"
+      ],
+      "conclusion": "((!((P(A) & P(A))) -> (Q(A) & (Q(A) -> P(A)))) <-> ((exists V0 (P(V0)) | forall x (Q(A))) & exists x ((P(x) | Q(x)))))",
+      "max_steps": 10000
+    },
+    "expected": {
+      "status": "ENTAILED"
+    },
+    "actual": {
+      "status": "ENTAILED",
+      "entailed": true,
+      "premises_consistent": null,
+      "checks": {
+        "consistency": "SEARCH_EXHAUSTED",
+        "entailment": "REFUTED",
+        "contradiction": "NOT_RUN"
+      },
+      "reason": "The premises and the negated conclusion yield the empty clause. The conclusion follows in classical logic. Premise consistency is undetermined."
+    },
+    "status": "PASS",
+    "failure": null,
+    "evidence": {
+      "true_model": [
+        [
+          [
+            true,
+            false
+          ]
+        ],
+        [
+          true,
+          false
+        ]
+      ],
+      "false_model": null,
+      "satisfying_type_structures": 16,
+      "seed": 20261123,
+      "structures_checked": 32
+    },
+    "elapsed_seconds": 0.0005156250000000195
+  },
+  {
+    "id": "FOL-HELD-0783",
+    "category": "Differential",
+    "name": "Held-out deeper quantified unary formulas",
+    "input": {
+      "premises": [
+        "(((Q(A) <-> Q(A)) <-> (Q(A) <-> Q(A))) | (Q(A) | (Q(A) & P(A))))",
+        "Q(A)",
+        "P(A)"
+      ],
+      "conclusion": "((forall x (forall y (Q(y))) | P(A)) & ((!(Q(A)) -> (Q(A) <-> P(A))) <-> (forall V0 (Q(V0)) | (Q(A) & P(A)))))",
+      "max_steps": 10000
+    },
+    "expected": {
+      "status": "ENTAILED"
+    },
+    "actual": {
+      "status": "ENTAILED",
+      "entailed": true,
+      "premises_consistent": null,
+      "checks": {
+        "consistency": "SEARCH_EXHAUSTED",
+        "entailment": "REFUTED",
+        "contradiction": "NOT_RUN"
+      },
+      "reason": "The premises and the negated conclusion yield the empty clause. The conclusion follows in classical logic. Premise consistency is undetermined."
+    },
+    "status": "PASS",
+    "failure": null,
+    "evidence": {
+      "true_model": [
+        [
+          [
+            true,
+            true
+          ]
+        ],
+        [
+          true,
+          true
+        ]
+      ],
+      "false_model": null,
+      "satisfying_type_structures": 8,
+      "seed": 20261123,
+      "structures_checked": 32
+    },
+    "elapsed_seconds": 0.0004919999999999369
+  }
+]

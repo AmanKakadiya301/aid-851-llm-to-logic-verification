@@ -1,0 +1,196 @@
+{
+    "generated_at": "2026-11-22T22:31:51.402735",
+    "metrics": {
+        "total_tests": 12,
+        "passed": 12,
+        "failed": 0,
+        "accuracy_percent": 100.0,
+        "translation_successes": 12,
+        "translation_success_rate_percent": 100.0,
+        "average_execution_time_seconds": 4.5729
+    },
+    "category_metrics": {
+        "PL - Basic inference": {
+            "total": 1,
+            "passed": 1,
+            "accuracy_percent": 100.0
+        },
+        "PL - Disjunctive reasoning": {
+            "total": 1,
+            "passed": 1,
+            "accuracy_percent": 100.0
+        },
+        "PL - Modus tollens": {
+            "total": 1,
+            "passed": 1,
+            "accuracy_percent": 100.0
+        },
+        "PL - Insufficient information": {
+            "total": 1,
+            "passed": 1,
+            "accuracy_percent": 100.0
+        },
+        "PL - Multi-step inference": {
+            "total": 1,
+            "passed": 1,
+            "accuracy_percent": 100.0
+        },
+        "PL - Contradiction": {
+            "total": 1,
+            "passed": 1,
+            "accuracy_percent": 100.0
+        },
+        "FOL - Universal inference": {
+            "total": 1,
+            "passed": 1,
+            "accuracy_percent": 100.0
+        },
+        "FOL - Universal instantiation": {
+            "total": 1,
+            "passed": 1,
+            "accuracy_percent": 100.0
+        },
+        "FOL - Existential reasoning": {
+            "total": 1,
+            "passed": 1,
+            "accuracy_percent": 100.0
+        },
+        "FOL - Insufficient information": {
+            "total": 1,
+            "passed": 1,
+            "accuracy_percent": 100.0
+        },
+        "FOL - Relational reasoning": {
+            "total": 1,
+            "passed": 1,
+            "accuracy_percent": 100.0
+        },
+        "FOL - Contradictory knowledge": {
+            "total": 1,
+            "passed": 1,
+            "accuracy_percent": 100.0
+        }
+    },
+    "test_results": [
+        {
+            "id": "PL01",
+            "category": "PL - Basic inference",
+            "expected": "ENTAILED",
+            "actual": "ENTAILED",
+            "passed": true,
+            "translation_success": true,
+            "execution_time_seconds": 1.4732,
+            "error": null
+        },
+        {
+            "id": "PL02",
+            "category": "PL - Disjunctive reasoning",
+            "expected": "ENTAILED",
+            "actual": "ENTAILED",
+            "passed": true,
+            "translation_success": true,
+            "execution_time_seconds": 1.054,
+            "error": null
+        },
+        {
+            "id": "PL03",
+            "category": "PL - Modus tollens",
+            "expected": "CONTRADICTED",
+            "actual": "CONTRADICTED",
+            "passed": true,
+            "translation_success": true,
+            "execution_time_seconds": 1.2965,
+            "error": null
+        },
+        {
+            "id": "PL04",
+            "category": "PL - Insufficient information",
+            "expected": "UNKNOWN",
+            "actual": "UNKNOWN",
+            "passed": true,
+            "translation_success": true,
+            "execution_time_seconds": 2.2959,
+            "error": null
+        },
+        {
+            "id": "PL05",
+            "category": "PL - Multi-step inference",
+            "expected": "ENTAILED",
+            "actual": "ENTAILED",
+            "passed": true,
+            "translation_success": true,
+            "execution_time_seconds": 1.3246,
+            "error": null
+        },
+        {
+            "id": "PL06",
+            "category": "PL - Contradiction",
+            "expected": "INCONSISTENT_PREMISES",
+            "actual": "INCONSISTENT_PREMISES",
+            "passed": true,
+            "translation_success": true,
+            "execution_time_seconds": 0.9676,
+            "error": null
+        },
+        {
+            "id": "FOL01",
+            "category": "FOL - Universal inference",
+            "expected": "ENTAILED",
+            "actual": "ENTAILED",
+            "passed": true,
+            "translation_success": true,
+            "execution_time_seconds": 1.1655,
+            "error": null
+        },
+        {
+            "id": "FOL02",
+            "category": "FOL - Universal instantiation",
+            "expected": "ENTAILED",
+            "actual": "ENTAILED",
+            "passed": true,
+            "translation_success": true,
+            "execution_time_seconds": 2.3589,
+            "error": null
+        },
+        {
+            "id": "FOL03",
+            "category": "FOL - Existential reasoning",
+            "expected": "ENTAILED",
+            "actual": "ENTAILED",
+            "passed": true,
+            "translation_success": true,
+            "execution_time_seconds": 4.9561,
+            "error": null
+        },
+        {
+            "id": "FOL04",
+            "category": "FOL - Insufficient information",
+            "expected": "UNKNOWN",
+            "actual": "UNKNOWN",
+            "passed": true,
+            "translation_success": true,
+            "execution_time_seconds": 17.9097,
+            "error": null
+        },
+        {
+            "id": "FOL05",
+            "category": "FOL - Relational reasoning",
+            "expected": "ENTAILED",
+            "actual": "ENTAILED",
+            "passed": true,
+            "translation_success": true,
+            "execution_time_seconds": 4.4995,
+            "error": null
+        },
+        {
+            "id": "FOL06",
+            "category": "FOL - Contradictory knowledge",
+            "expected": "INCONSISTENT_PREMISES",
+            "actual": "INCONSISTENT_PREMISES",
+            "passed": true,
+            "translation_success": true,
+            "execution_time_seconds": 15.5731,
+            "error": null
+        }
+    ]
+}

@@ -1,0 +1,267 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb}
+\usepackage{array,booktabs,tabularx}
+\usepackage{xcolor}
+\usepackage{fancyhdr}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage[unicode,colorlinks,linkcolor=navy,urlcolor=navy,citecolor=navy]{hyperref}
+\definecolor{navy}{HTML}{17334D}
+\definecolor{teal}{HTML}{146762}
+\definecolor{slate}{HTML}{4F5D69}
+\definecolor{panel}{HTML}{EDF4F5}
+\hypersetup{pdftitle={LLM-to-Logic Translation and Formal Verification},pdfauthor={Kakadiya Aman Jitendrabhai, Kashyap Samitbhai Dhameliya, M Vinay, Prasanna Kumar M},pdfsubject={AID 851 Machine Reasoning course project report}}
+\setcounter{tocdepth}{1}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{2em}
+\renewcommand{\arraystretch}{1.18}
+\setlist{topsep=4pt,itemsep=3pt,parsep=1pt,leftmargin=*}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcommand{\api}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\lead}[1]{\textbf{\color{navy}#1}}
+\newcommand{\note}[1]{\begin{center}\fcolorbox{panel}{panel}{\parbox{0.93\linewidth}{\vspace{2pt}#1\vspace{2pt}}}\end{center}}
+\newcommand{\stage}[2]{\fcolorbox{panel}{panel}{\parbox[c][12mm][c]{0.25\linewidth}{\centering\small\textbf{#1}\\[-1pt]\footnotesize#2}}}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\textcolor{slate}{AID 851 \quad Machine Reasoning}}
+\fancyhead[R]{\small\textcolor{slate}{Project report}}
+\fancyfoot[L]{\small\textcolor{slate}{LLM-to-Logic Translation and Formal Verification}}
+\fancyfoot[R]{\small\textcolor{navy}{\thepage}}
+\renewcommand{\headrulewidth}{0.3pt}
+\renewcommand{\footrulewidth}{0pt}
+
+\begin{document}
+\hypersetup{pageanchor=false}
+\begin{titlepage}
+\thispagestyle{empty}
+\vspace*{13mm}
+{\large\bfseries\textcolor{teal}{AID 851 \quad MACHINE REASONING}}\par
+\vspace{6mm}
+{\color{teal}\rule{\linewidth}{1.2pt}}\par
+\vspace{16mm}
+{\Huge\bfseries\color{navy} LLM-to-Logic Translation\\[4pt] and Formal Verification\par}
+\vspace{9mm}
+{\Large Course Project Report\par}
+\vspace{5mm}
+{\large\textcolor{slate}{Checking conclusions from English premises}\par}
+\vspace{19mm}
+{\large\bfseries Submitted by}\par
+\vspace{3mm}
+\begin{tabularx}{\linewidth}{@{}lY@{}}
+\toprule
+\textbf{Student ID} & \textbf{Team member}\\
+\midrule
+MT2025058 & Kakadiya Aman Jitendrabhai\\
+MT2025063 & Kashyap Samitbhai Dhameliya\\
+MT2025068 & M Vinay\\
+MT2025090 & Prasanna Kumar M\\
+\bottomrule
+\end{tabularx}
+\vfill
+\textbf{Course instructor} \quad Dr. Anutosh Maitra\par
+\textbf{Report date} \quad 29 November 2026\par
+\end{titlepage}
+\pagenumbering{arabic}
+\hypersetup{pageanchor=true}
+
+\section{Project overview}
+
+The project takes statements in English and a question about them. A large language model (LLM) translates the statements and question into logical formulas. A separate verifier checks whether the conclusion follows from the translated premises. The program shows the formulas alongside the verdict so users can review both steps.
+
+\note{\textbf{Evaluation snapshot.} The team reports 47 correct verdicts across 50 English cases (94\%). Direct LLM answers matched 45 of 50 (90\%). Mean response times were 12.41 seconds with verification and 4.3 seconds for the LLM alone.}
+
+\subsection*{Why use a verifier?}
+Suppose someone says, ``If the alarm sounds, the light turns on'' and ``The light is on.'' The light could be on for another reason. The verifier can show this by finding an assignment in which both statements are true and the alarm is off. This is a \emph{counterexample} to the claim that the alarm must have sounded.
+
+\subsection*{How the system works}
+\begin{figure}[h!]
+\centering
+\stage{English input}{Statements and a question}
+\enspace $\longrightarrow$ \enspace
+\stage{LLM translation}{Formulas and symbol meanings}
+\enspace $\longrightarrow$ \enspace
+\stage{Logical verification}{Verdict and supporting evidence}
+\caption{Review Groq suggestions before solving, or enter formulas directly for offline verification.}
+\end{figure}
+
+\begin{enumerate}
+\item \textbf{Translate.} The program asks Groq for the premises, conclusion, and meanings of the symbols in a structured format.
+\item \textbf{Validate and review.} The program checks syntax and symbol declarations. In the interactive English mode, the user reviews the proposed formulas before the verifier runs.
+\item \textbf{Verify and explain.} The program selects the propositional or first-order verifier and displays the verdict with a proof trace or counterexample when available.
+\end{enumerate}
+
+\subsection*{What the result means}
+\textbf{Symbolic reasoning} uses explicit formulas and rules. \textbf{Automated reasoning} means a program applies those rules. The verifier can establish what follows from the formulas it receives. Checking whether those formulas preserve the meaning of the English is a separate task.
+
+\clearpage
+\section{Verification methods}
+
+\subsection*{Propositional logic}
+Propositional logic represents whole statements with symbols, such as $A$ for ``the alarm sounds'' and $L$ for ``the light is on.'' The verifier first checks whether the premises can all be true. It then tests the conclusion by adding its negation. When the combined formulas cannot all be true, the conclusion follows.
+
+For example, $A\to L$ and $A$ imply $L$. Adding $\neg L$ would require the alarm to sound while the light stays off, which conflicts with the rule. In the example on page 1, the premises are $A\to L$ and $L$. The assignment $A=\mathrm{false}$ and $L=\mathrm{true}$ satisfies both premises and shows that $A$ need not follow.
+
+Internally, the verifier converts the formulas into a conjunction of clauses (CNF). Its \textbf{Tseitin encoding} uses helper variables to keep the clause count manageable. Its \textbf{DPLL solver} applies forced values and tries alternatives until it finds a satisfying assignment or rules them out. The displayed counterexample uses the original propositions.
+
+\subsection*{First-order logic}
+First-order logic (FOL) represents objects, relationships, and statements involving ``every'' or ``some.'' Suppose every human is mortal and Socrates is human. The verifier matches the general rule to Socrates and derives that he is mortal. Adding ``Socrates is not mortal'' produces a contradiction. This proof method is called \textbf{resolution}.
+
+The first-order verifier uses a limited search budget. If it produces no decisive proof, the result can remain inconclusive. The implementation does not support equality reasoning.
+
+\medskip
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{0.33\linewidth}Y@{}}
+\toprule
+\textbf{Verdict} & \textbf{Meaning}\\
+\midrule
+\api{ENTAILED} & The translated premises imply the conclusion.\\
+\api{CONTRADICTED} & The translated premises imply the opposite of the conclusion.\\
+\api{INCONSISTENT_PREMISES} & The premises cannot all be true together.\\
+\api{UNKNOWN} & In propositional logic, both sides are possible. In first-order logic, the search found no decisive proof.\\
+\bottomrule
+\end{tabularx}
+
+\clearpage
+\section{Practical evaluation on English inputs}
+The team's 50-case evaluation scores the final verdict for each English question. Translation fidelity is a separate question: two different formalizations can produce the same verdict.
+
+\begin{center}
+\begin{tabularx}{\linewidth}{@{}Yrrr@{}}
+\toprule
+\textbf{Team benchmark} & \textbf{Cases} & \textbf{Correct} & \textbf{Accuracy}\\
+\midrule
+Propositional logic & 25 & 24 & 96\%\\
+First-order logic & 22 & 22 & 100\%\\
+Ambiguous inputs & 3 & 1 & 33\%\\
+\midrule
+Overall & 50 & 47 & 94\%\\
+\bottomrule
+\end{tabularx}
+\end{center}
+The team timed the running program from English input to final verdict. Across the 50 cases, the mean was \textbf{12.41 seconds per case}. The team's case analysis attributes the three missed verdicts to translation: one involved a pronoun, one involved scope, and one involved a propositional question with insufficient information. The \href{https://github.com/Vinay-Manjunath/LLM-to-Logic-Translation-and-Formal-Verification}{project repository} contains the team's detailed case explanations.
+
+\subsection*{What changed when the verifier was removed?}
+\begin{center}
+\begin{tabularx}{\linewidth}{@{}Yrrr@{}}
+\toprule
+\textbf{Workflow} & \textbf{Correct / tested} & \textbf{Accuracy} & \textbf{Mean latency}\\
+\midrule
+LLM answers directly & 45/50 & 90\% & 4.3 s\\
+LLM translates, verifier checks & 47/50 & 94\% & 12.41 s\\
+\bottomrule
+\end{tabularx}
+\end{center}
+Direct answers were faster. Across the 50 cases, the verification workflow returned two more correct verdicts overall, a difference of four percentage points. Its mean end-to-end time was about 8.1 seconds longer per case. This difference measures the two complete workflows, including their model calls. The team stopped at 50 cases when further requests exceeded the provider's daily quota.
+
+\subsection*{Running the evaluation}
+From the project directory, run \api{python test_evaluation.py} with Groq access configured. The script evaluates the cases in its local test list, compares each verdict with its expected label, and writes \api{evaluation_results.csv} and \api{evaluation_report.json}. The repository linked above contains the team's explanations for the reported benchmark.
+
+\clearpage
+\section{Example inference output}
+The following console interaction shows how automatic logic selection, translation and verification work together. The user enters an English rule, an observation and a question.
+{\small
+\begin{verbatim}
+Select logic type:
+1. AUTO - Automatically detect PL or FOL
+2. PL   - Propositional Logic
+3. FOL  - First-Order Logic
+Your choice [1]: 1
+
+Enter premises and question:
+If it rains, the ground becomes wet. It is raining.
+Will the ground become wet?
+END
+\end{verbatim}
+}
+
+\subsection*{Translation}
+The system selected propositional logic and returned the following translation.
+{\small
+\begin{verbatim}
+Logic type: PL
+Propositions: None
+Predicates: None
+Constants: None
+Variables: None
+
+Translated premises:
+1. (R -> W)
+2. R
+Translated conclusion:
+W
+
+Translation explanation:
+Rain implies wet ground, and it is raining.
+Translation warnings: None
+\end{verbatim}
+}
+The separate symbol fields display \api{None} in this transcript. In the formulas, $R$ represents rain and $W$ represents wet ground. The question is whether $W$ follows from $R\to W$ and $R$.
+
+\clearpage
+\subsection*{Formal verification result}
+The verifier first tested whether both premises could be true. It then added $\neg W$ and searched for a counterexample. The console reported:
+{\small
+\begin{verbatim}
+Status: ENTAILED
+Meaning: The conclusion logically follows from the premises.
+
+Detailed explanation:
+consistency:
+  Unit propagation: variable 3 = True
+  Unit propagation: variable 1 = True
+  Unit propagation: variable 2 = True
+  SAT: a satisfying assignment was found
+entailment:
+  Unit propagation: variable 3 = True
+  Unit propagation: variable 1 = True
+  Unit propagation: variable 2 = True
+  Conflict: Unit propagation produced an empty clause
+  UNSAT: all DPLL branches resulted in conflicts
+Final: The premises together with the negated conclusion
+are UNSAT. Hence, the conclusion is entailed by the premises.
+\end{verbatim}
+}
+
+\subsection*{Reading the proof trace}
+The consistency check succeeds with $R=W=\mathrm{true}$. In the entailment check, $R$ and $R\to W$ force $W$. Adding $\neg W$ creates the conflict recorded in the trace. Its numbered variables are internal SAT identifiers. The conclusion can be checked directly using the two original symbols.
+
+{\small
+\begin{verbatim}
+entailed: True
+premises_consistent: True
+reason: The premises together with the negation of the
+conclusion are unsatisfiable. Therefore, the conclusion
+is logically entailed.
+model: None
+sat_steps: {'consistency': 1, 'entailment': 1}
+\end{verbatim}
+}
+
+\clearpage
+\section{Conclusion}
+If rain makes the ground wet, does finding wet ground prove that it rained? A language model could answer yes and give a convincing account of how rain wets the ground. Every sentence in that explanation could sound reasonable while the central inference is wrong: the rule says what rain causes, but leaves open other causes of wet ground. This is the kind of reasoning hallucination our verifier addresses.
+
+The LLM translates the rule as $R\to W$. Given wet ground ($W$), the verifier tests whether rain ($R$) must follow. It finds a counterexample: $W$ is true and $R$ is false. That single assignment satisfies everything the user stated, so the system can explain exactly why the evidence is insufficient. When the observation is instead that it is raining, as in the console example, the verifier shows why wet ground \emph{does} follow. In each case the displayed evidence comes from the computation that produced the verdict. Users can inspect both the rule and the decisive step, an approach also explored in work on solver-assisted language models~\cite{logiclm,faithful,pal}.
+
+On our 50 cases, verification produced two more correct verdicts overall (47 versus 45) and took about 8.1 seconds longer per case. The extra time is most useful when someone needs to justify a decision or challenge an unsupported claim. One limitation matters in practice: if the translator reverses the rule or drops a negation, the solver can correctly prove a conclusion about the wrong statement. Showing the English alongside its formal translation gives the user a chance to catch that error before accepting the proof.
+
+\begin{thebibliography}{9}
+\small\raggedright
+\bibitem{logiclm} L. Pan, A. Albalak, X. Wang and W. Wang (2023).
+\href{https://aclanthology.org/2023.findings-emnlp.248/}{Logic-LM: Empowering Large Language Models with Symbolic Solvers for Faithful Logical Reasoning}. \emph{Findings of EMNLP}.
+\bibitem{faithful} Q. Lyu et al. (2023).
+\href{https://aclanthology.org/2023.ijcnlp-main.20/}{Faithful Chain-of-Thought Reasoning}. \emph{IJCNLP-AACL}.
+\bibitem{pal} L. Gao et al. (2022).
+\href{https://arxiv.org/abs/2211.10435}{PAL: Program-aided Language Models}. \emph{arXiv:2211.10435}.
+\bibitem{dpll} M. Davis, G. Logemann and D. Loveland (1962).
+\href{https://doi.org/10.1145/368273.368557}{A Machine Program for Theorem-Proving}. \emph{Communications of the ACM}, 5(7), 394--397.
+\bibitem{resolution} J. A. Robinson (1965).
+\href{https://doi.org/10.1145/321250.321253}{A Machine-Oriented Logic Based on the Resolution Principle}. \emph{Journal of the ACM}, 12(1), 23--41.
+\end{thebibliography}
+
+\textbf{Project repository on GitHub}\par
+{\small\url{https://github.com/Vinay-Manjunath/LLM-to-Logic-Translation-and-Formal-Verification}}
+\end{document}

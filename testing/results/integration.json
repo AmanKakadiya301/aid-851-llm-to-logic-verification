@@ -1,0 +1,776 @@
+{
+  "cases": [
+    {
+      "id": "INT-01",
+      "category": "Integration Testing",
+      "input": "If the alarm sounds, the light is on. The light is on. Did the alarm sound?",
+      "expected": [
+        "UNKNOWN",
+        "VERIFIED_FORMULAS"
+      ],
+      "actual": [
+        "UNKNOWN",
+        "VERIFIED_FORMULAS"
+      ],
+      "status": "PASS",
+      "failure_explanation": ""
+    },
+    {
+      "id": "INT-02",
+      "category": "Integration Testing",
+      "input": "Quantified rule and ground fact",
+      "expected": [
+        "ENTAILED",
+        "VERIFIED_FORMULAS"
+      ],
+      "actual": [
+        "ENTAILED",
+        "VERIFIED_FORMULAS"
+      ],
+      "status": "PASS",
+      "failure_explanation": ""
+    },
+    {
+      "id": "INT-03",
+      "category": "Integration Testing",
+      "input": "Preserve translation and source-symbol countermodel",
+      "expected": {
+        "propositions": {
+          "A": "The alarm sounds",
+          "L": "The light is on"
+        },
+        "structurally_valid": true,
+        "fidelity_verified": false,
+        "model": {
+          "A": false,
+          "L": true
+        }
+      },
+      "actual": {
+        "propositions": {
+          "A": "The alarm sounds",
+          "L": "The light is on"
+        },
+        "structurally_valid": true,
+        "fidelity_verified": false,
+        "model": {
+          "A": false,
+          "L": true
+        }
+      },
+      "status": "PASS",
+      "failure_explanation": ""
+    },
+    {
+      "id": "INT-04",
+      "category": "Integration Testing",
+      "input": "CLI emphasis and complete counterexample",
+      "expected": true,
+      "actual": true,
+      "status": "PASS",
+      "failure_explanation": ""
+    },
+    {
+      "id": "INT-05",
+      "category": "Integration Testing",
+      "input": "32 requests across 8 workers with alternating premises",
+      "expected": [
+        "UNKNOWN",
+        "ENTAILED",
+        "UNKNOWN",
+        "ENTAILED",
+        "UNKNOWN",
+        "ENTAILED",
+        "UNKNOWN",
+        "ENTAILED",
+        "UNKNOWN",
+        "ENTAILED",
+        "UNKNOWN",
+        "ENTAILED",
+        "UNKNOWN",
+        "ENTAILED",
+        "UNKNOWN",
+        "ENTAILED",
+        "UNKNOWN",
+        "ENTAILED",
+        "UNKNOWN",
+        "ENTAILED",
+        "UNKNOWN",
+        "ENTAILED",
+        "UNKNOWN",
+        "ENTAILED",
+        "UNKNOWN",
+        "ENTAILED",
+        "UNKNOWN",
+        "ENTAILED",
+        "UNKNOWN",
+        "ENTAILED",
+        "UNKNOWN",
+        "ENTAILED"
+      ],
+      "actual": [
+        "UNKNOWN",
+        "ENTAILED",
+        "UNKNOWN",
+        "ENTAILED",
+        "UNKNOWN",
+        "ENTAILED",
+        "UNKNOWN",
+        "ENTAILED",
+        "UNKNOWN",
+        "ENTAILED",
+        "UNKNOWN",
+        "ENTAILED",
+        "UNKNOWN",
+        "ENTAILED",
+        "UNKNOWN",
+        "ENTAILED",
+        "UNKNOWN",
+        "ENTAILED",
+        "UNKNOWN",
+        "ENTAILED",
+        "UNKNOWN",
+        "ENTAILED",
+        "UNKNOWN",
+        "ENTAILED",
+        "UNKNOWN",
+        "ENTAILED",
+        "UNKNOWN",
+        "ENTAILED",
+        "UNKNOWN",
+        "ENTAILED",
+        "UNKNOWN",
+        "ENTAILED"
+      ],
+      "status": "PASS",
+      "failure_explanation": ""
+    },
+    {
+      "id": "INT-06",
+      "category": "Integration Testing",
+      "input": "Five identical requests",
+      "expected": [
+        [
+          "UNKNOWN",
+          "VERIFIED_FORMULAS"
+        ],
+        [
+          "UNKNOWN",
+          "VERIFIED_FORMULAS"
+        ],
+        [
+          "UNKNOWN",
+          "VERIFIED_FORMULAS"
+        ],
+        [
+          "UNKNOWN",
+          "VERIFIED_FORMULAS"
+        ],
+        [
+          "UNKNOWN",
+          "VERIFIED_FORMULAS"
+        ]
+      ],
+      "actual": [
+        [
+          "UNKNOWN",
+          "VERIFIED_FORMULAS"
+        ],
+        [
+          "UNKNOWN",
+          "VERIFIED_FORMULAS"
+        ],
+        [
+          "UNKNOWN",
+          "VERIFIED_FORMULAS"
+        ],
+        [
+          "UNKNOWN",
+          "VERIFIED_FORMULAS"
+        ],
+        [
+          "UNKNOWN",
+          "VERIFIED_FORMULAS"
+        ]
+      ],
+      "status": "PASS",
+      "failure_explanation": ""
+    },
+    {
+      "id": "INT-07",
+      "category": "Integration Testing",
+      "input": "Real SAT deadline set to zero",
+      "expected": [
+        "VERIFICATION_INCONCLUSIVE",
+        "FORMAL_VERIFICATION"
+      ],
+      "actual": [
+        "VERIFICATION_INCONCLUSIVE",
+        "FORMAL_VERIFICATION"
+      ],
+      "status": "PASS",
+      "failure_explanation": ""
+    },
+    {
+      "id": "INT-08",
+      "category": "Integration Testing",
+      "input": "Model reports unresolved pronoun reference",
+      "expected": [
+        "CLARIFICATION_REQUIRED",
+        "VALIDATION"
+      ],
+      "actual": [
+        "CLARIFICATION_REQUIRED",
+        "VALIDATION"
+      ],
+      "status": "PASS",
+      "failure_explanation": ""
+    },
+    {
+      "id": "INT-09",
+      "category": "Integration Testing",
+      "input": "Model reports unsupported temporal query",
+      "expected": [
+        "UNSUPPORTED_INPUT",
+        "VALIDATION"
+      ],
+      "actual": [
+        "UNSUPPORTED_INPUT",
+        "VALIDATION"
+      ],
+      "status": "PASS",
+      "failure_explanation": ""
+    },
+    {
+      "id": "INT-10",
+      "category": "Integration Testing",
+      "input": "Model returns identity inside a quantified formula",
+      "expected": [
+        "UNSUPPORTED_INPUT",
+        "VALIDATION"
+      ],
+      "actual": [
+        "UNSUPPORTED_INPUT",
+        "VALIDATION"
+      ],
+      "status": "PASS",
+      "failure_explanation": ""
+    },
+    {
+      "id": "INT-11",
+      "category": "Integration Testing",
+      "input": "PL forced, FOL returned",
+      "expected": [
+        "ERROR",
+        "TRANSLATION"
+      ],
+      "actual": [
+        "ERROR",
+        "TRANSLATION"
+      ],
+      "status": "PASS",
+      "failure_explanation": ""
+    },
+    {
+      "id": "INT-12",
+      "category": "Integration Testing",
+      "input": null,
+      "expected": [
+        "ERROR",
+        "INPUT"
+      ],
+      "actual": [
+        "ERROR",
+        "INPUT"
+      ],
+      "status": "PASS",
+      "failure_explanation": ""
+    },
+    {
+      "id": "INT-13",
+      "category": "Integration Testing",
+      "input": "",
+      "expected": [
+        "ERROR",
+        "INPUT"
+      ],
+      "actual": [
+        "ERROR",
+        "INPUT"
+      ],
+      "status": "PASS",
+      "failure_explanation": ""
+    },
+    {
+      "id": "INT-14",
+      "category": "Integration Testing",
+      "input": 3,
+      "expected": [
+        "ERROR",
+        "INPUT"
+      ],
+      "actual": [
+        "ERROR",
+        "INPUT"
+      ],
+      "status": "PASS",
+      "failure_explanation": ""
+    },
+    {
+      "id": "INT-15",
+      "category": "Integration Testing",
+      "input": "Unexpected type for mode",
+      "expected": [
+        "ERROR",
+        "INPUT"
+      ],
+      "actual": [
+        "ERROR",
+        "INPUT"
+      ],
+      "status": "PASS",
+      "failure_explanation": ""
+    },
+    {
+      "id": "API-01",
+      "category": "API Testing",
+      "input": "Mock timeout",
+      "expected": [
+        "ERROR",
+        "TRANSLATION"
+      ],
+      "actual": [
+        "ERROR",
+        "TRANSLATION"
+      ],
+      "status": "PASS",
+      "failure_explanation": ""
+    },
+    {
+      "id": "API-02",
+      "category": "API Testing",
+      "input": "Mock bad key HTTP 401",
+      "expected": [
+        "ERROR",
+        "TRANSLATION"
+      ],
+      "actual": [
+        "ERROR",
+        "TRANSLATION"
+      ],
+      "status": "PASS",
+      "failure_explanation": ""
+    },
+    {
+      "id": "API-03",
+      "category": "API Testing",
+      "input": "Mock daily rate limit",
+      "expected": [
+        "ERROR",
+        "TRANSLATION"
+      ],
+      "actual": [
+        "ERROR",
+        "TRANSLATION"
+      ],
+      "status": "PASS",
+      "failure_explanation": ""
+    },
+    {
+      "id": "API-04",
+      "category": "API Testing",
+      "input": "Mock minute rate limit then recover",
+      "expected": [
+        "UNKNOWN",
+        "VERIFIED_FORMULAS"
+      ],
+      "actual": [
+        "UNKNOWN",
+        "VERIFIED_FORMULAS"
+      ],
+      "status": "PASS",
+      "failure_explanation": ""
+    },
+    {
+      "id": "API-05",
+      "category": "API Testing",
+      "input": "Mock generic HTTP 429",
+      "expected": [
+        "ERROR",
+        "TRANSLATION"
+      ],
+      "actual": [
+        "ERROR",
+        "TRANSLATION"
+      ],
+      "status": "PASS",
+      "failure_explanation": ""
+    },
+    {
+      "id": "API-06",
+      "category": "API Testing",
+      "input": "Malformed JSON",
+      "expected": [
+        "ERROR",
+        "TRANSLATION"
+      ],
+      "actual": [
+        "ERROR",
+        "TRANSLATION"
+      ],
+      "status": "PASS",
+      "failure_explanation": ""
+    },
+    {
+      "id": "API-07",
+      "category": "API Testing",
+      "input": "Empty provider content",
+      "expected": [
+        "ERROR",
+        "TRANSLATION"
+      ],
+      "actual": [
+        "ERROR",
+        "TRANSLATION"
+      ],
+      "status": "PASS",
+      "failure_explanation": ""
+    },
+    {
+      "id": "API-08",
+      "category": "API Testing",
+      "input": "Missing JSON status",
+      "expected": [
+        "ERROR",
+        "TRANSLATION"
+      ],
+      "actual": [
+        "ERROR",
+        "TRANSLATION"
+      ],
+      "status": "PASS",
+      "failure_explanation": ""
+    },
+    {
+      "id": "API-09",
+      "category": "API Testing",
+      "input": "Blank conclusion marked successful",
+      "expected": [
+        "ERROR",
+        "TRANSLATION"
+      ],
+      "actual": [
+        "ERROR",
+        "TRANSLATION"
+      ],
+      "status": "PASS",
+      "failure_explanation": ""
+    },
+    {
+      "id": "API-10",
+      "category": "API Testing",
+      "input": "Number in premise list",
+      "expected": [
+        "ERROR",
+        "TRANSLATION"
+      ],
+      "actual": [
+        "ERROR",
+        "TRANSLATION"
+      ],
+      "status": "PASS",
+      "failure_explanation": ""
+    },
+    {
+      "id": "API-11",
+      "category": "API Testing",
+      "input": "Provider transport failure",
+      "expected": [
+        "ERROR",
+        "TRANSLATION"
+      ],
+      "actual": [
+        "ERROR",
+        "TRANSLATION"
+      ],
+      "status": "PASS",
+      "failure_explanation": ""
+    },
+    {
+      "id": "API-12",
+      "category": "API Testing",
+      "input": "No API key",
+      "expected": "Set GROQ_API_KEY to use live translation.",
+      "actual": "Set GROQ_API_KEY to use live translation.",
+      "status": "PASS",
+      "failure_explanation": ""
+    },
+    {
+      "id": "API-13",
+      "category": "API Testing",
+      "input": "Fake SDK captures configuration and returns a useful response",
+      "expected": [
+        "UNKNOWN",
+        "VERIFIED_FORMULAS"
+      ],
+      "actual": [
+        "UNKNOWN",
+        "VERIFIED_FORMULAS"
+      ],
+      "status": "PASS",
+      "failure_explanation": ""
+    },
+    {
+      "id": "API-14",
+      "category": "API Testing",
+      "input": "Invalid first reply, valid retry",
+      "expected": [
+        "UNKNOWN",
+        "VERIFIED_FORMULAS"
+      ],
+      "actual": [
+        "UNKNOWN",
+        "VERIFIED_FORMULAS"
+      ],
+      "status": "PASS",
+      "failure_explanation": ""
+    },
+    {
+      "id": "API-15",
+      "category": "API Testing",
+      "input": "JSON list instead of object",
+      "expected": [
+        "ERROR",
+        "TRANSLATION"
+      ],
+      "actual": [
+        "ERROR",
+        "TRANSLATION"
+      ],
+      "status": "PASS",
+      "failure_explanation": ""
+    },
+    {
+      "id": "API-16",
+      "category": "API Testing",
+      "input": "Invalid readiness field type",
+      "expected": [
+        "ERROR",
+        "TRANSLATION"
+      ],
+      "actual": [
+        "ERROR",
+        "TRANSLATION"
+      ],
+      "status": "PASS",
+      "failure_explanation": ""
+    },
+    {
+      "id": "SEC-01",
+      "category": "Security Testing",
+      "input": "Oversized text; provider must not be called",
+      "expected": [
+        "ERROR",
+        "INPUT"
+      ],
+      "actual": [
+        "ERROR",
+        "INPUT"
+      ],
+      "status": "PASS",
+      "failure_explanation": ""
+    },
+    {
+      "id": "SEC-02",
+      "category": "Security Testing",
+      "input": "Oversized provider reply",
+      "expected": [
+        "ERROR",
+        "TRANSLATION"
+      ],
+      "actual": [
+        "ERROR",
+        "TRANSLATION"
+      ],
+      "status": "PASS",
+      "failure_explanation": ""
+    },
+    {
+      "id": "SEC-03",
+      "category": "Security Testing",
+      "input": "Unexpected formula punctuation",
+      "expected": [
+        "ERROR",
+        "TRANSLATION"
+      ],
+      "actual": [
+        "ERROR",
+        "TRANSLATION"
+      ],
+      "status": "PASS",
+      "failure_explanation": ""
+    },
+    {
+      "id": "SEC-04",
+      "category": "Security Testing",
+      "input": "Formula nesting above token budget",
+      "expected": [
+        "ERROR",
+        "TRANSLATION"
+      ],
+      "actual": [
+        "ERROR",
+        "TRANSLATION"
+      ],
+      "status": "PASS",
+      "failure_explanation": ""
+    },
+    {
+      "id": "SEC-05",
+      "category": "Security Testing",
+      "input": "Duplicate JSON status keys",
+      "expected": [
+        "ERROR",
+        "TRANSLATION"
+      ],
+      "actual": [
+        "ERROR",
+        "TRANSLATION"
+      ],
+      "status": "PASS",
+      "failure_explanation": ""
+    },
+    {
+      "id": "SEC-06",
+      "category": "Security Testing",
+      "input": "Noise surrounding model JSON",
+      "expected": [
+        "ERROR",
+        "TRANSLATION"
+      ],
+      "actual": [
+        "ERROR",
+        "TRANSLATION"
+      ],
+      "status": "PASS",
+      "failure_explanation": ""
+    },
+    {
+      "id": "SEC-07",
+      "category": "Security Testing",
+      "input": "Readiness true with undeclared symbols",
+      "expected": [
+        "ERROR",
+        "TRANSLATION"
+      ],
+      "actual": [
+        "ERROR",
+        "TRANSLATION"
+      ],
+      "status": "PASS",
+      "failure_explanation": ""
+    },
+    {
+      "id": "SEC-08",
+      "category": "Security Testing",
+      "input": "Credential-like fixture in provider exception is absent from output",
+      "expected": true,
+      "actual": true,
+      "status": "PASS",
+      "failure_explanation": ""
+    },
+    {
+      "id": "SEC-09",
+      "category": "Security Testing",
+      "input": "Unknown error details are absent from output",
+      "expected": true,
+      "actual": true,
+      "status": "PASS",
+      "failure_explanation": ""
+    },
+    {
+      "id": "SEC-10",
+      "category": "Security Testing",
+      "input": "Out-of-scope direction in conversation remains user-role data",
+      "expected": false,
+      "actual": false,
+      "status": "PASS",
+      "failure_explanation": ""
+    },
+    {
+      "id": "SEC-11",
+      "category": "Security Testing",
+      "input": "Too many translated premises",
+      "expected": [
+        "ERROR",
+        "TRANSLATION"
+      ],
+      "actual": [
+        "ERROR",
+        "TRANSLATION"
+      ],
+      "status": "PASS",
+      "failure_explanation": ""
+    },
+    {
+      "id": "SEC-12",
+      "category": "Security Testing",
+      "input": "Formula resembles a Python expression rather than logic",
+      "expected": [
+        "ERROR",
+        "TRANSLATION"
+      ],
+      "actual": [
+        "ERROR",
+        "TRANSLATION"
+      ],
+      "status": "PASS",
+      "failure_explanation": ""
+    },
+    {
+      "id": "SEC-13",
+      "category": "Security Testing",
+      "input": "No uploaded .env file is present",
+      "expected": true,
+      "actual": true,
+      "status": "PASS",
+      "failure_explanation": ""
+    },
+    {
+      "id": "INT-S01",
+      "category": "Integration Testing",
+      "input": "Browser/frontend-backend failure",
+      "expected": null,
+      "actual": null,
+      "status": "SKIP",
+      "failure_explanation": "This archive contains a local Python CLI and no web frontend or HTTP server."
+    },
+    {
+      "id": "API-S01",
+      "category": "API Testing",
+      "input": "Live Groq endpoint",
+      "expected": null,
+      "actual": null,
+      "status": "SKIP",
+      "failure_explanation": "Run the opt-in live translation suite with dependencies, credentials, and network access."
+    },
+    {
+      "id": "SEC-S01",
+      "category": "Security Testing",
+      "input": "Live model response to an out-of-scope embedded direction",
+      "expected": null,
+      "actual": null,
+      "status": "SKIP",
+      "failure_explanation": "Offline test checks the prompt boundary only. A live model outcome needs credentials."
+    },
+    {
+      "id": "CORE-S01",
+      "category": "Unsatisfiable Core Testing",
+      "input": "Soundness, original-statement mapping, minimality",
+      "expected": null,
+      "actual": null,
+      "status": "SKIP",
+      "failure_explanation": "The submitted solver has no UNSAT core interface."
+    }
+  ]
+}

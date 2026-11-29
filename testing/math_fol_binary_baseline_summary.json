@@ -1,0 +1,594 @@
+{
+  "executed_at": "2026-11-23T22:21:11.265053+05:30",
+  "summary": {
+    "PASS": 135,
+    "FAIL": 12
+  },
+  "verifier_verdicts": {
+    "ENTAILED": 32,
+    "UNKNOWN": 85,
+    "CONTRADICTED": 18,
+    "INCONSISTENT_PREMISES": 4,
+    "KeyError 'x'": 2,
+    "KeyError 'V0'": 3,
+    "KeyError 'y'": 3
+  },
+  "seed": 8512026,
+  "interpretations_per_case": 66,
+  "source_sha256": "888bca17459055617f3afaeac9810096e2fca5b37853a85bd6067bae89460ae9",
+  "failed_cases": [
+    {
+      "id": "FOL-BINARY-042",
+      "category": "Differential Testing",
+      "input": {
+        "premises": [
+          "exists y (forall x (R(x,y)))"
+        ],
+        "conclusion": "forall x (forall y ((R(x,y) -> R(y,x))))"
+      },
+      "expected": {
+        "verdicts_consistent_with_finite_models": [
+          "UNKNOWN"
+        ]
+      },
+      "actual": "ENTAILED",
+      "status": "FAIL",
+      "failure_explanation": "A definitive result conflicts with a finite interpretation or the verifier raised.",
+      "witnesses_by_query_value": {
+        "true": {
+          "domain": [
+            0
+          ],
+          "constants": {
+            "A": 0,
+            "B": 0
+          },
+          "R": [
+            [
+              0,
+              0
+            ]
+          ]
+        },
+        "false": {
+          "domain": [
+            0,
+            1
+          ],
+          "constants": {
+            "A": 0,
+            "B": 0
+          },
+          "R": [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              1
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "id": "FOL-BINARY-076",
+      "category": "Differential Testing",
+      "input": {
+        "premises": [
+          "exists x (exists y (R(x,y)))"
+        ],
+        "conclusion": "forall x (exists y (R(x,y)))"
+      },
+      "expected": {
+        "verdicts_consistent_with_finite_models": [
+          "UNKNOWN"
+        ]
+      },
+      "actual": "ENTAILED",
+      "status": "FAIL",
+      "failure_explanation": "A definitive result conflicts with a finite interpretation or the verifier raised.",
+      "witnesses_by_query_value": {
+        "true": {
+          "domain": [
+            0
+          ],
+          "constants": {
+            "A": 0,
+            "B": 0
+          },
+          "R": [
+            [
+              0,
+              0
+            ]
+          ]
+        },
+        "false": {
+          "domain": [
+            0,
+            1
+          ],
+          "constants": {
+            "A": 0,
+            "B": 0
+          },
+          "R": [
+            [
+              1,
+              1
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "id": "FOL-BINARY-080",
+      "category": "Differential Testing",
+      "input": {
+        "premises": [
+          "exists x (exists y (R(x,y)))"
+        ],
+        "conclusion": "forall x (forall y (R(x,y)))"
+      },
+      "expected": {
+        "verdicts_consistent_with_finite_models": [
+          "UNKNOWN"
+        ]
+      },
+      "actual": "ENTAILED",
+      "status": "FAIL",
+      "failure_explanation": "A definitive result conflicts with a finite interpretation or the verifier raised.",
+      "witnesses_by_query_value": {
+        "true": {
+          "domain": [
+            0
+          ],
+          "constants": {
+            "A": 0,
+            "B": 0
+          },
+          "R": [
+            [
+              0,
+              0
+            ]
+          ]
+        },
+        "false": {
+          "domain": [
+            0,
+            1
+          ],
+          "constants": {
+            "A": 0,
+            "B": 0
+          },
+          "R": [
+            [
+              1,
+              1
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "id": "FOL-BINARY-096",
+      "category": "Differential Testing",
+      "input": {
+        "premises": [
+          "forall x ((R(A,x) -> forall x (R(A,x))))",
+          "((exists V0 (R(V0,A)) & R(B,A)) | ((R(B,B) -> R(B,B)) & exists y (R(B,B))))",
+          "forall x (R(A,B))"
+        ],
+        "conclusion": "(forall x ((R(A,B) <-> R(B,B))) -> ((R(A,B) -> R(B,B)) & exists x (R(x,x))))"
+      },
+      "expected": {
+        "verdicts_consistent_with_finite_models": [
+          "UNKNOWN",
+          "ENTAILED"
+        ]
+      },
+      "actual": "KeyError 'x'",
+      "status": "FAIL",
+      "failure_explanation": "A definitive result conflicts with a finite interpretation or the verifier raised.",
+      "witnesses_by_query_value": {
+        "true": {
+          "domain": [
+            0
+          ],
+          "constants": {
+            "A": 0,
+            "B": 0
+          },
+          "R": [
+            [
+              0,
+              0
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "id": "FOL-BINARY-105",
+      "category": "Differential Testing",
+      "input": {
+        "premises": [
+          "R(B,A)",
+          "forall y (!((R(A,A) & R(y,B))))",
+          "forall V0 (forall V0 (forall x (R(V0,B))))"
+        ],
+        "conclusion": "R(A,B)"
+      },
+      "expected": {
+        "verdicts_consistent_with_finite_models": [
+          "UNKNOWN",
+          "ENTAILED"
+        ]
+      },
+      "actual": "KeyError 'V0'",
+      "status": "FAIL",
+      "failure_explanation": "A definitive result conflicts with a finite interpretation or the verifier raised.",
+      "witnesses_by_query_value": {
+        "true": {
+          "domain": [
+            0,
+            1
+          ],
+          "constants": {
+            "A": 0,
+            "B": 1
+          },
+          "R": [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              1
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "id": "FOL-BINARY-108",
+      "category": "Differential Testing",
+      "input": {
+        "premises": [
+          "forall V0 (exists V0 (R(V0,A)))",
+          "(((R(B,B) | R(B,A)) <-> (R(B,B) -> R(A,A))) & ((R(A,A) -> R(B,A)) & (R(B,B) & R(B,A))))",
+          "R(B,A)"
+        ],
+        "conclusion": "(((R(A,A) | R(B,B)) <-> R(B,A)) & forall V0 (!(R(A,B))))"
+      },
+      "expected": {
+        "verdicts_consistent_with_finite_models": [
+          "UNKNOWN"
+        ]
+      },
+      "actual": "KeyError 'V0'",
+      "status": "FAIL",
+      "failure_explanation": "A definitive result conflicts with a finite interpretation or the verifier raised.",
+      "witnesses_by_query_value": {
+        "false": {
+          "domain": [
+            0
+          ],
+          "constants": {
+            "A": 0,
+            "B": 0
+          },
+          "R": [
+            [
+              0,
+              0
+            ]
+          ]
+        },
+        "true": {
+          "domain": [
+            0,
+            1
+          ],
+          "constants": {
+            "A": 0,
+            "B": 1
+          },
+          "R": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              1
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "id": "FOL-BINARY-120",
+      "category": "Differential Testing",
+      "input": {
+        "premises": [
+          "forall V0 (!(forall V0 (R(V0,V0))))",
+          "(exists x (R(x,B)) & R(B,A))"
+        ],
+        "conclusion": "(R(B,A) <-> exists V0 ((R(V0,B) | R(B,V0))))"
+      },
+      "expected": {
+        "verdicts_consistent_with_finite_models": [
+          "UNKNOWN",
+          "ENTAILED"
+        ]
+      },
+      "actual": "KeyError 'V0'",
+      "status": "FAIL",
+      "failure_explanation": "A definitive result conflicts with a finite interpretation or the verifier raised.",
+      "witnesses_by_query_value": {
+        "true": {
+          "domain": [
+            0,
+            1
+          ],
+          "constants": {
+            "A": 1,
+            "B": 1
+          },
+          "R": [
+            [
+              1,
+              1
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "id": "FOL-BINARY-132",
+      "category": "Differential Testing",
+      "input": {
+        "premises": [
+          "(R(A,A) & !(forall y (R(y,B))))",
+          "((forall V0 (R(B,A)) <-> exists V0 (R(B,V0))) -> (R(A,A) & (R(A,B) | R(A,B))))",
+          "((R(B,A) | R(B,B)) -> R(A,A))"
+        ],
+        "conclusion": "!(!(exists y (R(y,B))))"
+      },
+      "expected": {
+        "verdicts_consistent_with_finite_models": [
+          "UNKNOWN",
+          "ENTAILED"
+        ]
+      },
+      "actual": "CONTRADICTED",
+      "status": "FAIL",
+      "failure_explanation": "A definitive result conflicts with a finite interpretation or the verifier raised.",
+      "witnesses_by_query_value": {
+        "true": {
+          "domain": [
+            0,
+            1
+          ],
+          "constants": {
+            "A": 1,
+            "B": 1
+          },
+          "R": [
+            [
+              1,
+              1
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "id": "FOL-BINARY-137",
+      "category": "Differential Testing",
+      "input": {
+        "premises": [
+          "((R(A,A) <-> (R(B,B) & R(A,B))) -> exists x (R(B,B)))"
+        ],
+        "conclusion": "exists y (exists y (R(A,B)))"
+      },
+      "expected": {
+        "verdicts_consistent_with_finite_models": [
+          "UNKNOWN"
+        ]
+      },
+      "actual": "KeyError 'y'",
+      "status": "FAIL",
+      "failure_explanation": "A definitive result conflicts with a finite interpretation or the verifier raised.",
+      "witnesses_by_query_value": {
+        "true": {
+          "domain": [
+            0
+          ],
+          "constants": {
+            "A": 0,
+            "B": 0
+          },
+          "R": [
+            [
+              0,
+              0
+            ]
+          ]
+        },
+        "false": {
+          "domain": [
+            0,
+            1
+          ],
+          "constants": {
+            "A": 0,
+            "B": 1
+          },
+          "R": [
+            [
+              1,
+              1
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "id": "FOL-BINARY-138",
+      "category": "Differential Testing",
+      "input": {
+        "premises": [
+          "forall x (forall x ((R(x,A) | R(B,B))))",
+          "R(A,A)",
+          "((exists V0 (R(B,V0)) | (R(A,B) -> R(B,B))) | exists x (R(A,A)))"
+        ],
+        "conclusion": "(exists x (R(A,A)) | !(R(B,A)))"
+      },
+      "expected": {
+        "verdicts_consistent_with_finite_models": [
+          "UNKNOWN",
+          "ENTAILED"
+        ]
+      },
+      "actual": "KeyError 'x'",
+      "status": "FAIL",
+      "failure_explanation": "A definitive result conflicts with a finite interpretation or the verifier raised.",
+      "witnesses_by_query_value": {
+        "true": {
+          "domain": [
+            0
+          ],
+          "constants": {
+            "A": 0,
+            "B": 0
+          },
+          "R": [
+            [
+              0,
+              0
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "id": "FOL-BINARY-144",
+      "category": "Differential Testing",
+      "input": {
+        "premises": [
+          "forall y ((forall y (R(A,y)) <-> !(R(y,A))))",
+          "(R(A,B) | (!(R(B,A)) <-> !(R(B,B))))",
+          "R(B,A)"
+        ],
+        "conclusion": "((!(R(A,B)) <-> (R(B,A) & R(B,A))) | ((R(A,B) <-> R(A,B)) <-> forall y (R(A,B))))"
+      },
+      "expected": {
+        "verdicts_consistent_with_finite_models": [
+          "UNKNOWN",
+          "ENTAILED"
+        ]
+      },
+      "actual": "KeyError 'y'",
+      "status": "FAIL",
+      "failure_explanation": "A definitive result conflicts with a finite interpretation or the verifier raised.",
+      "witnesses_by_query_value": {
+        "true": {
+          "domain": [
+            0,
+            1
+          ],
+          "constants": {
+            "A": 1,
+            "B": 1
+          },
+          "R": [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              1
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "id": "FOL-BINARY-147",
+      "category": "Differential Testing",
+      "input": {
+        "premises": [
+          "(R(B,B) & R(B,A))",
+          "((R(B,B) -> R(B,A)) & exists y (forall V0 (R(y,V0))))",
+          "forall y (exists y ((R(B,B) <-> R(B,A))))"
+        ],
+        "conclusion": "!((!(R(A,A)) | (R(A,B) & R(B,A))))"
+      },
+      "expected": {
+        "verdicts_consistent_with_finite_models": [
+          "UNKNOWN"
+        ]
+      },
+      "actual": "KeyError 'y'",
+      "status": "FAIL",
+      "failure_explanation": "A definitive result conflicts with a finite interpretation or the verifier raised.",
+      "witnesses_by_query_value": {
+        "false": {
+          "domain": [
+            0
+          ],
+          "constants": {
+            "A": 0,
+            "B": 0
+          },
+          "R": [
+            [
+              0,
+              0
+            ]
+          ]
+        },
+        "true": {
+          "domain": [
+            0,
+            1
+          ],
+          "constants": {
+            "A": 0,
+            "B": 1
+          },
+          "R": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              1
+            ]
+          ]
+        }
+      }
+    }
+  ]
+}

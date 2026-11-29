@@ -1,0 +1,110 @@
+{
+  "generated_at": "2026-11-28T19:41:57.763040+05:30",
+  "python": "3.12.14",
+  "platform": "macOS-27.0.1-arm64-arm-64bit",
+  "subprocess_python_hash_seed": 137,
+  "categories": {
+    "API Testing": {
+      "executed": 16,
+      "passed": 16,
+      "failed": 0,
+      "skipped": 1
+    },
+    "CNF Testing": {
+      "executed": 1239,
+      "passed": 1239,
+      "failed": 0,
+      "skipped": 0
+    },
+    "Counterexample Testing": {
+      "executed": 2,
+      "passed": 2,
+      "failed": 0,
+      "skipped": 0
+    },
+    "Differential Testing": {
+      "executed": 1476,
+      "passed": 1476,
+      "failed": 0,
+      "skipped": 0
+    },
+    "Entailment Testing": {
+      "executed": 14,
+      "passed": 14,
+      "failed": 0,
+      "skipped": 0
+    },
+    "Integration Testing": {
+      "executed": 15,
+      "passed": 15,
+      "failed": 0,
+      "skipped": 1
+    },
+    "Mathematical Correctness": {
+      "executed": 26,
+      "passed": 26,
+      "failed": 0,
+      "skipped": 0
+    },
+    "Mutation Testing": {
+      "executed": 9,
+      "passed": 9,
+      "failed": 0,
+      "skipped": 0
+    },
+    "Performance Testing": {
+      "executed": 57,
+      "passed": 57,
+      "failed": 0,
+      "skipped": 0
+    },
+    "Property-Based Testing": {
+      "executed": 401,
+      "passed": 401,
+      "failed": 0,
+      "skipped": 0
+    },
+    "Regression Testing": {
+      "executed": 28,
+      "passed": 28,
+      "failed": 0,
+      "skipped": 0
+    },
+    "SAT Testing": {
+      "executed": 7,
+      "passed": 7,
+      "failed": 0,
+      "skipped": 0
+    },
+    "Security Testing": {
+      "executed": 19,
+      "passed": 19,
+      "failed": 0,
+      "skipped": 1
+    },
+    "Translation Testing": {
+      "executed": 127,
+      "passed": 127,
+      "failed": 0,
+      "skipped": 102
+    },
+    "Unit Testing": {
+      "executed": 45,
+      "passed": 45,
+      "failed": 0,
+      "skipped": 0
+    },
+    "Unsatisfiable Core Testing": {
+      "executed": 0,
+      "passed": 0,
+      "failed": 0,
+      "skipped": 1
+    }
+  },
+  "total": {
+    "executed": 3481,
+    "passed": 3481,
+    "failed": 0,
+    "skipped": 106
+  }
+}

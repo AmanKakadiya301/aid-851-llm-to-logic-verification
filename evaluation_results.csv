@@ -1,0 +1,13 @@
+id,category,expected,actual,passed,translation_success,execution_time_seconds,error
+PL01,PL - Basic inference,ENTAILED,ENTAILED,True,True,1.4732,
+PL02,PL - Disjunctive reasoning,ENTAILED,ENTAILED,True,True,1.054,
+PL03,PL - Modus tollens,CONTRADICTED,CONTRADICTED,True,True,1.2965,
+PL04,PL - Insufficient information,UNKNOWN,UNKNOWN,True,True,2.2959,
+PL05,PL - Multi-step inference,ENTAILED,ENTAILED,True,True,1.3246,
+PL06,PL - Contradiction,INCONSISTENT_PREMISES,INCONSISTENT_PREMISES,True,True,0.9676,
+FOL01,FOL - Universal inference,ENTAILED,ENTAILED,True,True,1.1655,
+FOL02,FOL - Universal instantiation,ENTAILED,ENTAILED,True,True,2.3589,
+FOL03,FOL - Existential reasoning,ENTAILED,ENTAILED,True,True,4.9561,
+FOL04,FOL - Insufficient information,UNKNOWN,UNKNOWN,True,True,17.9097,
+FOL05,FOL - Relational reasoning,ENTAILED,ENTAILED,True,True,4.4995,
+FOL06,FOL - Contradictory knowledge,INCONSISTENT_PREMISES,INCONSISTENT_PREMISES,True,True,15.5731,

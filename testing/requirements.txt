@@ -1,0 +1,4 @@
+# Optional independent engines and generated properties used for the recorded audit.
+hypothesis==6.170.17
+python-sat==1.9.dev24
+sympy==1.14.0

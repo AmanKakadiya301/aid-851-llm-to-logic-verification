@@ -1,0 +1,44 @@
+{
+  "scope": "resolution search order and exact literal-set subsumption",
+  "experiments": [
+    {
+      "seed": 20261123,
+      "max_steps": 500,
+      "baseline": {
+        "PASS": 784,
+        "FAIL": 16
+      },
+      "revised": {
+        "PASS": 800
+      },
+      "baseline_file": "baseline-20261123.json",
+      "revised_file": "../results/fol_heldout.json"
+    },
+    {
+      "seed": 20261124,
+      "max_steps": 500,
+      "baseline": {
+        "PASS": 791,
+        "FAIL": 9
+      },
+      "revised": {
+        "PASS": 800
+      },
+      "baseline_file": "baseline-20261124.json",
+      "revised_file": "revised-20261124.json"
+    },
+    {
+      "seed": 20261125,
+      "max_steps": 500,
+      "baseline": {
+        "PASS": 784,
+        "FAIL": 16
+      },
+      "revised": {
+        "PASS": 800
+      },
+      "baseline_file": "baseline-20261125.json",
+      "revised_file": "revised-20261125.json"
+    }
+  ]
+}

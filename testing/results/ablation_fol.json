@@ -1,0 +1,3040 @@
+{
+  "max_resolution_steps_per_check": 500,
+  "corpus": "Quantified unary formulas scored against the independent finite-model oracle.",
+  "baseline": "FIFO and exact duplicate detection. The other verifier logic and limits are common.",
+  "variants": [
+    {
+      "label": "neither",
+      "shorter_clauses_first": false,
+      "exact_literal_set_subsumption": false,
+      "matches": 2359,
+      "cases": 2400,
+      "seeds": [
+        {
+          "seed": 20261123,
+          "cases": 800,
+          "matches": 784,
+          "dataset_sha256": "8bea3d6508836b836a5734a8b935643597ce5a406af9e2794b642d556498160e",
+          "mismatches": [
+            {
+              "id": "FOL-HELD-0074",
+              "category": "Differential",
+              "name": "Held-out deeper quantified unary formulas",
+              "input": {
+                "premises": [
+                  "(!((P(A) | Q(A))) <-> exists V0 ((Q(V0) & Q(A))))"
+                ],
+                "conclusion": "exists y ((forall x ((P(x) | P(y))) & ((Q(y) -> Q(y)) | forall y (Q(y)))))",
+                "max_steps": 500
+              },
+              "expected": {
+                "status": "ENTAILED"
+              },
+              "actual": {
+                "status": "UNKNOWN",
+                "entailed": null,
+                "premises_consistent": null,
+                "checks": {
+                  "consistency": "STEP_LIMIT",
+                  "entailment": "STEP_LIMIT",
+                  "contradiction": "STEP_LIMIT"
+                },
+                "reason": "No refutation was found. Premise check: Resolution step limit reached. Entailment check: Resolution step limit reached. Contradiction check: Resolution step limit reached."
+              },
+              "status": "FAIL",
+              "failure": "The finite-model oracle decides the case; the bounded search ran out of resources.",
+              "evidence": {
+                "true_model": [
+                  [
+                    [
+                      true,
+                      false
+                    ]
+                  ],
+                  [
+                    true,
+                    false
+                  ]
+                ],
+                "false_model": null,
+                "satisfying_type_structures": 8,
+                "seed": 20261123,
+                "structures_checked": 32
+              }
+            },
+            {
+              "id": "FOL-HELD-0094",
+              "category": "Differential",
+              "name": "Held-out deeper quantified unary formulas",
+              "input": {
+                "premises": [
+                  "(!(P(A)) -> forall V0 ((P(V0) <-> P(A))))",
+                  "P(A)",
+                  "forall x (((P(x) <-> Q(x)) <-> exists x (P(x))))"
+                ],
+                "conclusion": "(((exists V0 (P(V0)) <-> Q(A)) <-> ((P(A) -> Q(A)) <-> !(Q(A)))) -> Q(A))",
+                "max_steps": 500
+              },
+              "expected": {
+                "status": "ENTAILED"
+              },
+              "actual": {
+                "status": "UNKNOWN",
+                "entailed": null,
+                "premises_consistent": null,
+                "checks": {
+                  "consistency": "STEP_LIMIT",
+                  "entailment": "STEP_LIMIT",
+                  "contradiction": "STEP_LIMIT"
+                },
+                "reason": "No refutation was found. Premise check: Resolution step limit reached. Entailment check: Resolution step limit reached. Contradiction check: Resolution step limit reached."
+              },
+              "status": "FAIL",
+              "failure": "The finite-model oracle decides the case; the bounded search ran out of resources.",
+              "evidence": {
+                "true_model": [
+                  [
+                    [
+                      true,
+                      true
+                    ]
+                  ],
+                  [
+                    true,
+                    true
+                  ]
+                ],
+                "false_model": null,
+                "satisfying_type_structures": 2,
+                "seed": 20261123,
+                "structures_checked": 32
+              }
+            },
+            {
+              "id": "FOL-HELD-0095",
+              "category": "Differential",
+              "name": "Held-out deeper quantified unary formulas",
+              "input": {
+                "premises": [
+                  "(forall x (!(Q(x))) | (forall x (P(x)) <-> Q(A)))",
+                  "P(A)",
+                  "(Q(A) -> !(forall x (Q(x))))"
+                ],
+                "conclusion": "(((forall x (Q(x)) | (P(A) -> Q(A))) & P(A)) -> (Q(A) | forall V0 (P(V0))))",
+                "max_steps": 500
+              },
+              "expected": {
+                "status": "ENTAILED"
+              },
+              "actual": {
+                "status": "UNKNOWN",
+                "entailed": null,
+                "premises_consistent": null,
+                "checks": {
+                  "consistency": "STEP_LIMIT",
+                  "entailment": "STEP_LIMIT",
+                  "contradiction": "STEP_LIMIT"
+                },
+                "reason": "No refutation was found. Premise check: Resolution step limit reached. Entailment check: Resolution step limit reached. Contradiction check: Resolution step limit reached."
+              },
+              "status": "FAIL",
+              "failure": "The finite-model oracle decides the case; the bounded search ran out of resources.",
+              "evidence": {
+                "true_model": [
+                  [
+                    [
+                      true,
+                      false
+                    ]
+                  ],
+                  [
+                    true,
+                    false
+                  ]
+                ],
+                "false_model": null,
+                "satisfying_type_structures": 8,
+                "seed": 20261123,
+                "structures_checked": 32
+              }
+            },
+            {
+              "id": "FOL-HELD-0314",
+              "category": "Differential",
+              "name": "Held-out deeper quantified unary formulas",
+              "input": {
+                "premises": [
+                  "P(A)",
+                  "Q(A)",
+                  "forall x (Q(x))"
+                ],
+                "conclusion": "forall y (((forall V0 (Q(y)) & !(P(A))) <-> ((P(y) <-> Q(y)) -> (P(y) & Q(A)))))",
+                "max_steps": 500
+              },
+              "expected": {
+                "status": "CONTRADICTED"
+              },
+              "actual": {
+                "status": "UNKNOWN",
+                "entailed": null,
+                "premises_consistent": null,
+                "checks": {
+                  "consistency": "SEARCH_EXHAUSTED",
+                  "entailment": "STEP_LIMIT",
+                  "contradiction": "STEP_LIMIT"
+                },
+                "reason": "No refutation was found. Premise check: No additional clauses were generated. Entailment check: Resolution step limit reached. Contradiction check: Resolution step limit reached."
+              },
+              "status": "FAIL",
+              "failure": "The finite-model oracle decides the case; the bounded search ran out of resources.",
+              "evidence": {
+                "true_model": null,
+                "false_model": [
+                  [
+                    [
+                      true,
+                      true
+                    ]
+                  ],
+                  [
+                    true,
+                    true
+                  ]
+                ],
+                "satisfying_type_structures": 2,
+                "seed": 20261123,
+                "structures_checked": 32
+              }
+            },
+            {
+              "id": "FOL-HELD-0392",
+              "category": "Differential",
+              "name": "Held-out deeper quantified unary formulas",
+              "input": {
+                "premises": [
+                  "P(A)",
+                  "((forall V0 (P(A)) -> Q(A)) -> forall V0 ((Q(V0) & P(V0))))",
+                  "forall x (forall V0 (Q(x)))"
+                ],
+                "conclusion": "forall V0 ((((Q(A) <-> P(A)) <-> Q(A)) & Q(V0)))",
+                "max_steps": 500
+              },
+              "expected": {
+                "status": "ENTAILED"
+              },
+              "actual": {
+                "status": "UNKNOWN",
+                "entailed": null,
+                "premises_consistent": null,
+                "checks": {
+                  "consistency": "SEARCH_EXHAUSTED",
+                  "entailment": "STEP_LIMIT",
+                  "contradiction": "SEARCH_EXHAUSTED"
+                },
+                "reason": "No refutation was found. Premise check: No additional clauses were generated. Entailment check: Resolution step limit reached. Contradiction check: No additional clauses were generated."
+              },
+              "status": "FAIL",
+              "failure": "The finite-model oracle decides the case; the bounded search ran out of resources.",
+              "evidence": {
+                "true_model": [
+                  [
+                    [
+                      true,
+                      true
+                    ]
+                  ],
+                  [
+                    true,
+                    true
+                  ]
+                ],
+                "false_model": null,
+                "satisfying_type_structures": 1,
+                "seed": 20261123,
+                "structures_checked": 32
+              }
+            },
+            {
+              "id": "FOL-HELD-0402",
+              "category": "Differential",
+              "name": "Held-out deeper quantified unary formulas",
+              "input": {
+                "premises": [
+                  "exists V0 ((Q(A) | exists x (Q(x))))"
+                ],
+                "conclusion": "exists y ((((Q(y) <-> P(A)) <-> exists x (Q(A))) | (Q(A) | (P(A) & P(y)))))",
+                "max_steps": 500
+              },
+              "expected": {
+                "status": "ENTAILED"
+              },
+              "actual": {
+                "status": "UNKNOWN",
+                "entailed": null,
+                "premises_consistent": null,
+                "checks": {
+                  "consistency": "SEARCH_EXHAUSTED",
+                  "entailment": "STEP_LIMIT",
+                  "contradiction": "SEARCH_EXHAUSTED"
+                },
+                "reason": "No refutation was found. Premise check: No additional clauses were generated. Entailment check: Resolution step limit reached. Contradiction check: No additional clauses were generated."
+              },
+              "status": "FAIL",
+              "failure": "The finite-model oracle decides the case; the bounded search ran out of resources.",
+              "evidence": {
+                "true_model": [
+                  [
+                    [
+                      false,
+                      true
+                    ]
+                  ],
+                  [
+                    false,
+                    true
+                  ]
+                ],
+                "false_model": null,
+                "satisfying_type_structures": 28,
+                "seed": 20261123,
+                "structures_checked": 32
+              }
+            },
+            {
+              "id": "FOL-HELD-0484",
+              "category": "Differential",
+              "name": "Held-out deeper quantified unary formulas",
+              "input": {
+                "premises": [
+                  "Q(A)",
+                  "(exists y (forall V0 (Q(y))) & forall x ((P(A) -> Q(x))))",
+                  "P(A)"
+                ],
+                "conclusion": "forall x ((((Q(x) | P(x)) & exists V0 (P(A))) <-> (exists V0 (Q(V0)) & (Q(x) & Q(A)))))",
+                "max_steps": 500
+              },
+              "expected": {
+                "status": "ENTAILED"
+              },
+              "actual": {
+                "status": "UNKNOWN",
+                "entailed": null,
+                "premises_consistent": null,
+                "checks": {
+                  "consistency": "SEARCH_EXHAUSTED",
+                  "entailment": "STEP_LIMIT",
+                  "contradiction": "STEP_LIMIT"
+                },
+                "reason": "No refutation was found. Premise check: No additional clauses were generated. Entailment check: Resolution step limit reached. Contradiction check: Resolution step limit reached."
+              },
+              "status": "FAIL",
+              "failure": "The finite-model oracle decides the case; the bounded search ran out of resources.",
+              "evidence": {
+                "true_model": [
+                  [
+                    [
+                      true,
+                      true
+                    ]
+                  ],
+                  [
+                    true,
+                    true
+                  ]
+                ],
+                "false_model": null,
+                "satisfying_type_structures": 2,
+                "seed": 20261123,
+                "structures_checked": 32
+              }
+            },
+            {
+              "id": "FOL-HELD-0605",
+              "category": "Differential",
+              "name": "Held-out deeper quantified unary formulas",
+              "input": {
+                "premises": [
+                  "!(exists V0 ((P(V0) | Q(A))))",
+                  "forall x (((P(A) <-> Q(x)) <-> (P(x) & Q(A))))",
+                  "(((P(A) & Q(A)) -> !(P(A))) & !(P(A)))"
+                ],
+                "conclusion": "(P(A) & (forall V0 ((Q(A) <-> Q(V0))) -> !((P(A) & Q(A)))))",
+                "max_steps": 500
+              },
+              "expected": {
+                "status": "INCONSISTENT_PREMISES"
+              },
+              "actual": {
+                "status": "CONTRADICTED",
+                "entailed": false,
+                "premises_consistent": null,
+                "checks": {
+                  "consistency": "STEP_LIMIT",
+                  "entailment": "STEP_LIMIT",
+                  "contradiction": "REFUTED"
+                },
+                "reason": "The premises and the conclusion yield the empty clause. Its negation follows in classical logic. Premise consistency is undetermined."
+              },
+              "status": "FAIL",
+              "failure": "The bounded premise search missed inconsistency. The query refutation establishes classical entailment in that direction but misses the stronger diagnosis.",
+              "evidence": {
+                "true_model": null,
+                "false_model": null,
+                "satisfying_type_structures": 0,
+                "seed": 20261123,
+                "structures_checked": 32
+              }
+            },
+            {
+              "id": "FOL-HELD-0666",
+              "category": "Differential",
+              "name": "Held-out deeper quantified unary formulas",
+              "input": {
+                "premises": [
+                  "(((P(A) | P(A)) -> !(Q(A))) <-> exists V0 (P(V0)))",
+                  "(forall x ((P(x) & Q(x))) <-> P(A))",
+                  "P(A)"
+                ],
+                "conclusion": "exists y ((Q(y) <-> P(A)))",
+                "max_steps": 500
+              },
+              "expected": {
+                "status": "INCONSISTENT_PREMISES"
+              },
+              "actual": {
+                "status": "UNKNOWN",
+                "entailed": null,
+                "premises_consistent": null,
+                "checks": {
+                  "consistency": "STEP_LIMIT",
+                  "entailment": "STEP_LIMIT",
+                  "contradiction": "STEP_LIMIT"
+                },
+                "reason": "No refutation was found. Premise check: Resolution step limit reached. Entailment check: Resolution step limit reached. Contradiction check: Resolution step limit reached."
+              },
+              "status": "FAIL",
+              "failure": "The finite-model oracle decides the case; the bounded search ran out of resources.",
+              "evidence": {
+                "true_model": null,
+                "false_model": null,
+                "satisfying_type_structures": 0,
+                "seed": 20261123,
+                "structures_checked": 32
+              }
+            },
+            {
+              "id": "FOL-HELD-0692",
+              "category": "Differential",
+              "name": "Held-out deeper quantified unary formulas",
+              "input": {
+                "premises": [
+                  "(P(A) <-> ((P(A) -> Q(A)) | exists x (Q(A))))",
+                  "P(A)"
+                ],
+                "conclusion": "((((Q(A) | P(A)) | Q(A)) <-> (exists V0 (Q(V0)) | P(A))) <-> exists x (((Q(x) | P(A)) -> Q(x))))",
+                "max_steps": 500
+              },
+              "expected": {
+                "status": "ENTAILED"
+              },
+              "actual": {
+                "status": "UNKNOWN",
+                "entailed": null,
+                "premises_consistent": null,
+                "checks": {
+                  "consistency": "SEARCH_EXHAUSTED",
+                  "entailment": "STEP_LIMIT",
+                  "contradiction": "STEP_LIMIT"
+                },
+                "reason": "No refutation was found. Premise check: No additional clauses were generated. Entailment check: Resolution step limit reached. Contradiction check: Resolution step limit reached."
+              },
+              "status": "FAIL",
+              "failure": "The finite-model oracle decides the case; the bounded search ran out of resources.",
+              "evidence": {
+                "true_model": [
+                  [
+                    [
+                      true,
+                      true
+                    ]
+                  ],
+                  [
+                    true,
+                    true
+                  ]
+                ],
+                "false_model": null,
+                "satisfying_type_structures": 8,
+                "seed": 20261123,
+                "structures_checked": 32
+              }
+            },
+            {
+              "id": "FOL-HELD-0705",
+              "category": "Differential",
+              "name": "Held-out deeper quantified unary formulas",
+              "input": {
+                "premises": [
+                  "((forall x (P(A)) <-> P(A)) & forall y (Q(y)))",
+                  "((Q(A) <-> (P(A) -> Q(A))) <-> forall x ((Q(x) | Q(x))))",
+                  "(forall V0 (Q(V0)) -> (exists x (P(x)) & forall x (P(x))))"
+                ],
+                "conclusion": "forall x ((!((Q(A) <-> P(A))) <-> forall x ((Q(x) & Q(A)))))",
+                "max_steps": 500
+              },
+              "expected": {
+                "status": "CONTRADICTED"
+              },
+              "actual": {
+                "status": "UNKNOWN",
+                "entailed": null,
+                "premises_consistent": null,
+                "checks": {
+                  "consistency": "STEP_LIMIT",
+                  "entailment": "STEP_LIMIT",
+                  "contradiction": "STEP_LIMIT"
+                },
+                "reason": "No refutation was found. Premise check: Resolution step limit reached. Entailment check: Resolution step limit reached. Contradiction check: Resolution step limit reached."
+              },
+              "status": "FAIL",
+              "failure": "The finite-model oracle decides the case; the bounded search ran out of resources.",
+              "evidence": {
+                "true_model": null,
+                "false_model": [
+                  [
+                    [
+                      true,
+                      true
+                    ]
+                  ],
+                  [
+                    true,
+                    true
+                  ]
+                ],
+                "satisfying_type_structures": 1,
+                "seed": 20261123,
+                "structures_checked": 32
+              }
+            },
+            {
+              "id": "FOL-HELD-0713",
+              "category": "Differential",
+              "name": "Held-out deeper quantified unary formulas",
+              "input": {
+                "premises": [
+                  "(Q(A) -> P(A))",
+                  "(forall x (Q(x)) | (Q(A) & !(P(A))))"
+                ],
+                "conclusion": "(exists V0 ((!(Q(A)) -> forall x (P(x)))) & (((Q(A) | Q(A)) & (Q(A) -> P(A))) & forall x (exists x (P(x)))))",
+                "max_steps": 500
+              },
+              "expected": {
+                "status": "ENTAILED"
+              },
+              "actual": {
+                "status": "UNKNOWN",
+                "entailed": null,
+                "premises_consistent": null,
+                "checks": {
+                  "consistency": "SEARCH_EXHAUSTED",
+                  "entailment": "STEP_LIMIT",
+                  "contradiction": "SEARCH_EXHAUSTED"
+                },
+                "reason": "No refutation was found. Premise check: No additional clauses were generated. Entailment check: Resolution step limit reached. Contradiction check: No additional clauses were generated."
+              },
+              "status": "FAIL",
+              "failure": "The finite-model oracle decides the case; the bounded search ran out of resources.",
+              "evidence": {
+                "true_model": [
+                  [
+                    [
+                      true,
+                      true
+                    ]
+                  ],
+                  [
+                    true,
+                    true
+                  ]
+                ],
+                "false_model": null,
+                "satisfying_type_structures": 2,
+                "seed": 20261123,
+                "structures_checked": 32
+              }
+            },
+            {
+              "id": "FOL-HELD-0722",
+              "category": "Differential",
+              "name": "Held-out deeper quantified unary formulas",
+              "input": {
+                "premises": [
+                  "(((P(A) <-> Q(A)) | !(P(A))) <-> !((Q(A) & Q(A))))",
+                  "(Q(A) | !(forall V0 (Q(V0))))",
+                  "(P(A) <-> (forall x (P(x)) <-> Q(A)))"
+                ],
+                "conclusion": "!((forall V0 ((Q(V0) <-> Q(A))) | Q(A)))",
+                "max_steps": 500
+              },
+              "expected": {
+                "status": "INCONSISTENT_PREMISES"
+              },
+              "actual": {
+                "status": "UNKNOWN",
+                "entailed": null,
+                "premises_consistent": null,
+                "checks": {
+                  "consistency": "STEP_LIMIT",
+                  "entailment": "STEP_LIMIT",
+                  "contradiction": "STEP_LIMIT"
+                },
+                "reason": "No refutation was found. Premise check: Resolution step limit reached. Entailment check: Resolution step limit reached. Contradiction check: Resolution step limit reached."
+              },
+              "status": "FAIL",
+              "failure": "The finite-model oracle decides the case; the bounded search ran out of resources.",
+              "evidence": {
+                "true_model": null,
+                "false_model": null,
+                "satisfying_type_structures": 0,
+                "seed": 20261123,
+                "structures_checked": 32
+              }
+            },
+            {
+              "id": "FOL-HELD-0775",
+              "category": "Differential",
+              "name": "Held-out deeper quantified unary formulas",
+              "input": {
+                "premises": [
+                  "(((P(A) -> P(A)) | exists y (P(y))) & (P(A) -> (Q(A) -> Q(A))))",
+                  "((P(A) -> P(A)) <-> Q(A))",
+                  "P(A)"
+                ],
+                "conclusion": "exists y ((((Q(A) <-> Q(y)) <-> forall V0 (P(y))) -> ((Q(A) <-> Q(y)) & forall x (P(y)))))",
+                "max_steps": 500
+              },
+              "expected": {
+                "status": "ENTAILED"
+              },
+              "actual": {
+                "status": "UNKNOWN",
+                "entailed": null,
+                "premises_consistent": null,
+                "checks": {
+                  "consistency": "SEARCH_EXHAUSTED",
+                  "entailment": "STEP_LIMIT",
+                  "contradiction": "SEARCH_EXHAUSTED"
+                },
+                "reason": "No refutation was found. Premise check: No additional clauses were generated. Entailment check: Resolution step limit reached. Contradiction check: No additional clauses were generated."
+              },
+              "status": "FAIL",
+              "failure": "The finite-model oracle decides the case; the bounded search ran out of resources.",
+              "evidence": {
+                "true_model": [
+                  [
+                    [
+                      true,
+                      true
+                    ]
+                  ],
+                  [
+                    true,
+                    true
+                  ]
+                ],
+                "false_model": null,
+                "satisfying_type_structures": 8,
+                "seed": 20261123,
+                "structures_checked": 32
+              }
+            },
+            {
+              "id": "FOL-HELD-0779",
+              "category": "Differential",
+              "name": "Held-out deeper quantified unary formulas",
+              "input": {
+                "premises": [
+                  "P(A)"
+                ],
+                "conclusion": "((!((P(A) & P(A))) -> (Q(A) & (Q(A) -> P(A)))) <-> ((exists V0 (P(V0)) | forall x (Q(A))) & exists x ((P(x) | Q(x)))))",
+                "max_steps": 500
+              },
+              "expected": {
+                "status": "ENTAILED"
+              },
+              "actual": {
+                "status": "UNKNOWN",
+                "entailed": null,
+                "premises_consistent": null,
+                "checks": {
+                  "consistency": "SEARCH_EXHAUSTED",
+                  "entailment": "STEP_LIMIT",
+                  "contradiction": "STEP_LIMIT"
+                },
+                "reason": "No refutation was found. Premise check: No additional clauses were generated. Entailment check: Resolution step limit reached. Contradiction check: Resolution step limit reached."
+              },
+              "status": "FAIL",
+              "failure": "The finite-model oracle decides the case; the bounded search ran out of resources.",
+              "evidence": {
+                "true_model": [
+                  [
+                    [
+                      true,
+                      false
+                    ]
+                  ],
+                  [
+                    true,
+                    false
+                  ]
+                ],
+                "false_model": null,
+                "satisfying_type_structures": 16,
+                "seed": 20261123,
+                "structures_checked": 32
+              }
+            },
+            {
+              "id": "FOL-HELD-0783",
+              "category": "Differential",
+              "name": "Held-out deeper quantified unary formulas",
+              "input": {
+                "premises": [
+                  "(((Q(A) <-> Q(A)) <-> (Q(A) <-> Q(A))) | (Q(A) | (Q(A) & P(A))))",
+                  "Q(A)",
+                  "P(A)"
+                ],
+                "conclusion": "((forall x (forall y (Q(y))) | P(A)) & ((!(Q(A)) -> (Q(A) <-> P(A))) <-> (forall V0 (Q(V0)) | (Q(A) & P(A)))))",
+                "max_steps": 500
+              },
+              "expected": {
+                "status": "ENTAILED"
+              },
+              "actual": {
+                "status": "UNKNOWN",
+                "entailed": null,
+                "premises_consistent": null,
+                "checks": {
+                  "consistency": "SEARCH_EXHAUSTED",
+                  "entailment": "STEP_LIMIT",
+                  "contradiction": "STEP_LIMIT"
+                },
+                "reason": "No refutation was found. Premise check: No additional clauses were generated. Entailment check: Resolution step limit reached. Contradiction check: Resolution step limit reached."
+              },
+              "status": "FAIL",
+              "failure": "The finite-model oracle decides the case; the bounded search ran out of resources.",
+              "evidence": {
+                "true_model": [
+                  [
+                    [
+                      true,
+                      true
+                    ]
+                  ],
+                  [
+                    true,
+                    true
+                  ]
+                ],
+                "false_model": null,
+                "satisfying_type_structures": 8,
+                "seed": 20261123,
+                "structures_checked": 32
+              }
+            }
+          ]
+        },
+        {
+          "seed": 20261124,
+          "cases": 800,
+          "matches": 791,
+          "dataset_sha256": "55f3cd9cca9e5fbac7c7565eb980fbb8917c96cd81fdf26eb946204b317279be",
+          "mismatches": [
+            {
+              "id": "FOL-HELD-20261124-0124",
+              "category": "Differential",
+              "name": "Held-out deeper quantified unary formulas",
+              "input": {
+                "premises": [
+                  "forall x (((Q(A) & Q(x)) <-> P(x)))",
+                  "!((exists V0 (P(V0)) <-> forall x (Q(x))))",
+                  "(exists x (exists x (Q(x))) -> (Q(A) | (P(A) -> Q(A))))"
+                ],
+                "conclusion": "(exists V0 (!((Q(A) & P(V0)))) & !(!(forall V0 (Q(V0)))))",
+                "max_steps": 500
+              },
+              "expected": {
+                "status": "CONTRADICTED"
+              },
+              "actual": {
+                "status": "UNKNOWN",
+                "entailed": null,
+                "premises_consistent": null,
+                "checks": {
+                  "consistency": "STEP_LIMIT",
+                  "entailment": "STEP_LIMIT",
+                  "contradiction": "STEP_LIMIT"
+                },
+                "reason": "No refutation was found. Premise check: Resolution step limit reached. Entailment check: Resolution step limit reached. Contradiction check: Resolution step limit reached."
+              },
+              "status": "FAIL",
+              "failure": "The finite-model oracle decides the case; the bounded search ran out of resources.",
+              "evidence": {
+                "true_model": null,
+                "false_model": [
+                  [
+                    [
+                      false,
+                      false
+                    ],
+                    [
+                      true,
+                      true
+                    ]
+                  ],
+                  [
+                    true,
+                    true
+                  ]
+                ],
+                "satisfying_type_structures": 1,
+                "seed": 20261124,
+                "structures_checked": 32
+              }
+            },
+            {
+              "id": "FOL-HELD-20261124-0129",
+              "category": "Differential",
+              "name": "Held-out deeper quantified unary formulas",
+              "input": {
+                "premises": [
+                  "P(A)",
+                  "!(forall x (!(P(x))))",
+                  "forall x (((P(A) & Q(A)) <-> (Q(x) <-> Q(A))))"
+                ],
+                "conclusion": "(P(A) & (P(A) -> ((P(A) <-> Q(A)) & forall x (Q(x)))))",
+                "max_steps": 500
+              },
+              "expected": {
+                "status": "ENTAILED"
+              },
+              "actual": {
+                "status": "UNKNOWN",
+                "entailed": null,
+                "premises_consistent": null,
+                "checks": {
+                  "consistency": "STEP_LIMIT",
+                  "entailment": "STEP_LIMIT",
+                  "contradiction": "STEP_LIMIT"
+                },
+                "reason": "No refutation was found. Premise check: Resolution step limit reached. Entailment check: Resolution step limit reached. Contradiction check: Resolution step limit reached."
+              },
+              "status": "FAIL",
+              "failure": "The finite-model oracle decides the case; the bounded search ran out of resources.",
+              "evidence": {
+                "true_model": [
+                  [
+                    [
+                      true,
+                      true
+                    ]
+                  ],
+                  [
+                    true,
+                    true
+                  ]
+                ],
+                "false_model": null,
+                "satisfying_type_structures": 2,
+                "seed": 20261124,
+                "structures_checked": 32
+              }
+            },
+            {
+              "id": "FOL-HELD-20261124-0299",
+              "category": "Differential",
+              "name": "Held-out deeper quantified unary formulas",
+              "input": {
+                "premises": [
+                  "P(A)",
+                  "!(Q(A))",
+                  "exists V0 ((P(A) & !(Q(A))))"
+                ],
+                "conclusion": "!(forall x (((P(x) & Q(A)) | (Q(x) <-> P(A)))))",
+                "max_steps": 500
+              },
+              "expected": {
+                "status": "ENTAILED"
+              },
+              "actual": {
+                "status": "UNKNOWN",
+                "entailed": null,
+                "premises_consistent": null,
+                "checks": {
+                  "consistency": "SEARCH_EXHAUSTED",
+                  "entailment": "STEP_LIMIT",
+                  "contradiction": "SEARCH_EXHAUSTED"
+                },
+                "reason": "No refutation was found. Premise check: No additional clauses were generated. Entailment check: Resolution step limit reached. Contradiction check: No additional clauses were generated."
+              },
+              "status": "FAIL",
+              "failure": "The finite-model oracle decides the case; the bounded search ran out of resources.",
+              "evidence": {
+                "true_model": [
+                  [
+                    [
+                      true,
+                      false
+                    ]
+                  ],
+                  [
+                    true,
+                    false
+                  ]
+                ],
+                "false_model": null,
+                "satisfying_type_structures": 8,
+                "seed": 20261124,
+                "structures_checked": 32
+              }
+            },
+            {
+              "id": "FOL-HELD-20261124-0330",
+              "category": "Differential",
+              "name": "Held-out deeper quantified unary formulas",
+              "input": {
+                "premises": [
+                  "(exists V0 ((P(A) -> P(V0))) & forall V0 (forall x (P(A))))"
+                ],
+                "conclusion": "exists y (((exists y (Q(y)) | P(A)) <-> (forall V0 (P(V0)) | exists x (P(x)))))",
+                "max_steps": 500
+              },
+              "expected": {
+                "status": "ENTAILED"
+              },
+              "actual": {
+                "status": "UNKNOWN",
+                "entailed": null,
+                "premises_consistent": null,
+                "checks": {
+                  "consistency": "SEARCH_EXHAUSTED",
+                  "entailment": "STEP_LIMIT",
+                  "contradiction": "STEP_LIMIT"
+                },
+                "reason": "No refutation was found. Premise check: No additional clauses were generated. Entailment check: Resolution step limit reached. Contradiction check: Resolution step limit reached."
+              },
+              "status": "FAIL",
+              "failure": "The finite-model oracle decides the case; the bounded search ran out of resources.",
+              "evidence": {
+                "true_model": [
+                  [
+                    [
+                      true,
+                      false
+                    ]
+                  ],
+                  [
+                    true,
+                    false
+                  ]
+                ],
+                "false_model": null,
+                "satisfying_type_structures": 16,
+                "seed": 20261124,
+                "structures_checked": 32
+              }
+            },
+            {
+              "id": "FOL-HELD-20261124-0353",
+              "category": "Differential",
+              "name": "Held-out deeper quantified unary formulas",
+              "input": {
+                "premises": [
+                  "((forall y (Q(y)) -> (Q(A) <-> P(A))) <-> exists V0 (exists x (Q(x))))",
+                  "Q(A)",
+                  "(!(forall V0 (P(A))) <-> ((P(A) <-> P(A)) <-> exists y (Q(A))))"
+                ],
+                "conclusion": "forall x ((((P(A) & Q(A)) & P(x)) & (exists x (P(x)) -> (Q(x) & P(A)))))",
+                "max_steps": 500
+              },
+              "expected": {
+                "status": "CONTRADICTED"
+              },
+              "actual": {
+                "status": "UNKNOWN",
+                "entailed": null,
+                "premises_consistent": null,
+                "checks": {
+                  "consistency": "STEP_LIMIT",
+                  "entailment": "STEP_LIMIT",
+                  "contradiction": "STEP_LIMIT"
+                },
+                "reason": "No refutation was found. Premise check: Resolution step limit reached. Entailment check: Resolution step limit reached. Contradiction check: Resolution step limit reached."
+              },
+              "status": "FAIL",
+              "failure": "The finite-model oracle decides the case; the bounded search ran out of resources.",
+              "evidence": {
+                "true_model": null,
+                "false_model": [
+                  [
+                    [
+                      false,
+                      false
+                    ],
+                    [
+                      false,
+                      true
+                    ]
+                  ],
+                  [
+                    false,
+                    true
+                  ]
+                ],
+                "satisfying_type_structures": 6,
+                "seed": 20261124,
+                "structures_checked": 32
+              }
+            },
+            {
+              "id": "FOL-HELD-20261124-0370",
+              "category": "Differential",
+              "name": "Held-out deeper quantified unary formulas",
+              "input": {
+                "premises": [
+                  "forall V0 ((Q(A) | (Q(A) | P(A))))",
+                  "(!(forall x (Q(x))) -> exists x ((P(x) | Q(x))))"
+                ],
+                "conclusion": "((((P(A) | Q(A)) | forall V0 (P(V0))) & ((P(A) -> Q(A)) | (P(A) & P(A)))) <-> ((!(Q(A)) <-> (Q(A) <-> Q(A))) & (!(P(A)) & exists x (Q(x)))))",
+                "max_steps": 500
+              },
+              "expected": {
+                "status": "CONTRADICTED"
+              },
+              "actual": {
+                "status": "UNKNOWN",
+                "entailed": null,
+                "premises_consistent": null,
+                "checks": {
+                  "consistency": "SEARCH_EXHAUSTED",
+                  "entailment": "SEARCH_EXHAUSTED",
+                  "contradiction": "STEP_LIMIT"
+                },
+                "reason": "No refutation was found. Premise check: No additional clauses were generated. Entailment check: No additional clauses were generated. Contradiction check: Resolution step limit reached."
+              },
+              "status": "FAIL",
+              "failure": "The finite-model oracle decides the case; the bounded search ran out of resources.",
+              "evidence": {
+                "true_model": null,
+                "false_model": [
+                  [
+                    [
+                      false,
+                      true
+                    ]
+                  ],
+                  [
+                    false,
+                    true
+                  ]
+                ],
+                "satisfying_type_structures": 24,
+                "seed": 20261124,
+                "structures_checked": 32
+              }
+            },
+            {
+              "id": "FOL-HELD-20261124-0564",
+              "category": "Differential",
+              "name": "Held-out deeper quantified unary formulas",
+              "input": {
+                "premises": [
+                  "forall x (((P(x) & Q(A)) -> forall x (P(x))))",
+                  "forall V0 (!(forall x (P(x))))",
+                  "((exists V0 (P(V0)) | (P(A) & P(A))) & ((Q(A) & Q(A)) <-> (Q(A) | P(A))))"
+                ],
+                "conclusion": "(((forall x (Q(x)) | P(A)) | !(Q(A))) <-> (forall x (!(Q(x))) & P(A)))",
+                "max_steps": 500
+              },
+              "expected": {
+                "status": "CONTRADICTED"
+              },
+              "actual": {
+                "status": "UNKNOWN",
+                "entailed": null,
+                "premises_consistent": null,
+                "checks": {
+                  "consistency": "STEP_LIMIT",
+                  "entailment": "STEP_LIMIT",
+                  "contradiction": "STEP_LIMIT"
+                },
+                "reason": "No refutation was found. Premise check: Resolution step limit reached. Entailment check: Resolution step limit reached. Contradiction check: Resolution step limit reached."
+              },
+              "status": "FAIL",
+              "failure": "The finite-model oracle decides the case; the bounded search ran out of resources.",
+              "evidence": {
+                "true_model": null,
+                "false_model": [
+                  [
+                    [
+                      false,
+                      false
+                    ],
+                    [
+                      true,
+                      false
+                    ]
+                  ],
+                  [
+                    false,
+                    false
+                  ]
+                ],
+                "satisfying_type_structures": 6,
+                "seed": 20261124,
+                "structures_checked": 32
+              }
+            },
+            {
+              "id": "FOL-HELD-20261124-0604",
+              "category": "Differential",
+              "name": "Held-out deeper quantified unary formulas",
+              "input": {
+                "premises": [
+                  "Q(A)"
+                ],
+                "conclusion": "!((exists y (exists x (Q(x))) & exists x ((P(A) <-> P(x)))))",
+                "max_steps": 500
+              },
+              "expected": {
+                "status": "CONTRADICTED"
+              },
+              "actual": {
+                "status": "UNKNOWN",
+                "entailed": null,
+                "premises_consistent": null,
+                "checks": {
+                  "consistency": "SEARCH_EXHAUSTED",
+                  "entailment": "SEARCH_EXHAUSTED",
+                  "contradiction": "STEP_LIMIT"
+                },
+                "reason": "No refutation was found. Premise check: No additional clauses were generated. Entailment check: No additional clauses were generated. Contradiction check: Resolution step limit reached."
+              },
+              "status": "FAIL",
+              "failure": "The finite-model oracle decides the case; the bounded search ran out of resources.",
+              "evidence": {
+                "true_model": null,
+                "false_model": [
+                  [
+                    [
+                      false,
+                      true
+                    ]
+                  ],
+                  [
+                    false,
+                    true
+                  ]
+                ],
+                "satisfying_type_structures": 16,
+                "seed": 20261124,
+                "structures_checked": 32
+              }
+            },
+            {
+              "id": "FOL-HELD-20261124-0670",
+              "category": "Differential",
+              "name": "Held-out deeper quantified unary formulas",
+              "input": {
+                "premises": [
+                  "forall y (forall x (forall y (Q(x))))",
+                  "P(A)"
+                ],
+                "conclusion": "exists V0 ((exists x ((P(V0) <-> P(x))) & ((Q(V0) -> P(V0)) & P(A))))",
+                "max_steps": 500
+              },
+              "expected": {
+                "status": "ENTAILED"
+              },
+              "actual": {
+                "status": "UNKNOWN",
+                "entailed": null,
+                "premises_consistent": null,
+                "checks": {
+                  "consistency": "SEARCH_EXHAUSTED",
+                  "entailment": "STEP_LIMIT",
+                  "contradiction": "SEARCH_EXHAUSTED"
+                },
+                "reason": "No refutation was found. Premise check: No additional clauses were generated. Entailment check: Resolution step limit reached. Contradiction check: No additional clauses were generated."
+              },
+              "status": "FAIL",
+              "failure": "The finite-model oracle decides the case; the bounded search ran out of resources.",
+              "evidence": {
+                "true_model": [
+                  [
+                    [
+                      true,
+                      true
+                    ]
+                  ],
+                  [
+                    true,
+                    true
+                  ]
+                ],
+                "false_model": null,
+                "satisfying_type_structures": 2,
+                "seed": 20261124,
+                "structures_checked": 32
+              }
+            }
+          ]
+        },
+        {
+          "seed": 20261125,
+          "cases": 800,
+          "matches": 784,
+          "dataset_sha256": "514c918593a79c28f92ac395d3bd75fd9da86567c0cca4890163230eeb30c0f4",
+          "mismatches": [
+            {
+              "id": "FOL-HELD-20261125-0009",
+              "category": "Differential",
+              "name": "Held-out deeper quantified unary formulas",
+              "input": {
+                "premises": [
+                  "((exists V0 (Q(V0)) -> exists V0 (Q(V0))) <-> P(A))"
+                ],
+                "conclusion": "forall V0 ((!((P(V0) <-> Q(V0))) <-> ((Q(A) -> Q(A)) -> (P(V0) & Q(A)))))",
+                "max_steps": 500
+              },
+              "expected": {
+                "status": "CONTRADICTED"
+              },
+              "actual": {
+                "status": "UNKNOWN",
+                "entailed": null,
+                "premises_consistent": null,
+                "checks": {
+                  "consistency": "STEP_LIMIT",
+                  "entailment": "STEP_LIMIT",
+                  "contradiction": "STEP_LIMIT"
+                },
+                "reason": "No refutation was found. Premise check: Resolution step limit reached. Entailment check: Resolution step limit reached. Contradiction check: Resolution step limit reached."
+              },
+              "status": "FAIL",
+              "failure": "The finite-model oracle decides the case; the bounded search ran out of resources.",
+              "evidence": {
+                "true_model": null,
+                "false_model": [
+                  [
+                    [
+                      true,
+                      false
+                    ]
+                  ],
+                  [
+                    true,
+                    false
+                  ]
+                ],
+                "satisfying_type_structures": 16,
+                "seed": 20261125,
+                "structures_checked": 32
+              }
+            },
+            {
+              "id": "FOL-HELD-20261125-0059",
+              "category": "Differential",
+              "name": "Held-out deeper quantified unary formulas",
+              "input": {
+                "premises": [
+                  "forall V0 (((Q(V0) & P(V0)) & (Q(A) <-> Q(V0))))",
+                  "(Q(A) <-> ((P(A) | Q(A)) & exists x (P(A))))",
+                  "exists x (exists y ((Q(y) -> Q(x))))"
+                ],
+                "conclusion": "((((P(A) | Q(A)) -> (P(A) | P(A))) <-> ((P(A) | Q(A)) & (P(A) | Q(A)))) <-> forall x (((P(A) & P(x)) & (Q(A) <-> Q(x)))))",
+                "max_steps": 500
+              },
+              "expected": {
+                "status": "ENTAILED"
+              },
+              "actual": {
+                "status": "UNKNOWN",
+                "entailed": null,
+                "premises_consistent": null,
+                "checks": {
+                  "consistency": "SEARCH_EXHAUSTED",
+                  "entailment": "STEP_LIMIT",
+                  "contradiction": "STEP_LIMIT"
+                },
+                "reason": "No refutation was found. Premise check: No additional clauses were generated. Entailment check: Resolution step limit reached. Contradiction check: Resolution step limit reached."
+              },
+              "status": "FAIL",
+              "failure": "The finite-model oracle decides the case; the bounded search ran out of resources.",
+              "evidence": {
+                "true_model": [
+                  [
+                    [
+                      true,
+                      true
+                    ]
+                  ],
+                  [
+                    true,
+                    true
+                  ]
+                ],
+                "false_model": null,
+                "satisfying_type_structures": 1,
+                "seed": 20261125,
+                "structures_checked": 32
+              }
+            },
+            {
+              "id": "FOL-HELD-20261125-0220",
+              "category": "Differential",
+              "name": "Held-out deeper quantified unary formulas",
+              "input": {
+                "premises": [
+                  "exists V0 ((!(Q(V0)) & P(A)))",
+                  "exists x (((Q(A) | P(A)) <-> !(Q(x))))"
+                ],
+                "conclusion": "(((P(A) -> exists y (Q(A))) & ((Q(A) & P(A)) -> (P(A) & Q(A)))) <-> exists x (((P(x) <-> P(x)) -> (P(x) & Q(A)))))",
+                "max_steps": 500
+              },
+              "expected": {
+                "status": "ENTAILED"
+              },
+              "actual": {
+                "status": "UNKNOWN",
+                "entailed": null,
+                "premises_consistent": null,
+                "checks": {
+                  "consistency": "SEARCH_EXHAUSTED",
+                  "entailment": "STEP_LIMIT",
+                  "contradiction": "STEP_LIMIT"
+                },
+                "reason": "No refutation was found. Premise check: No additional clauses were generated. Entailment check: Resolution step limit reached. Contradiction check: Resolution step limit reached."
+              },
+              "status": "FAIL",
+              "failure": "The finite-model oracle decides the case; the bounded search ran out of resources.",
+              "evidence": {
+                "true_model": [
+                  [
+                    [
+                      true,
+                      false
+                    ]
+                  ],
+                  [
+                    true,
+                    false
+                  ]
+                ],
+                "false_model": null,
+                "satisfying_type_structures": 14,
+                "seed": 20261125,
+                "structures_checked": 32
+              }
+            },
+            {
+              "id": "FOL-HELD-20261125-0239",
+              "category": "Differential",
+              "name": "Held-out deeper quantified unary formulas",
+              "input": {
+                "premises": [
+                  "(((P(A) & P(A)) -> P(A)) <-> exists y ((Q(y) -> Q(A))))"
+                ],
+                "conclusion": "!(exists x (((Q(A) -> Q(A)) & (P(x) <-> P(A)))))",
+                "max_steps": 500
+              },
+              "expected": {
+                "status": "CONTRADICTED"
+              },
+              "actual": {
+                "status": "UNKNOWN",
+                "entailed": null,
+                "premises_consistent": null,
+                "checks": {
+                  "consistency": "SEARCH_EXHAUSTED",
+                  "entailment": "SEARCH_EXHAUSTED",
+                  "contradiction": "STEP_LIMIT"
+                },
+                "reason": "No refutation was found. Premise check: No additional clauses were generated. Entailment check: No additional clauses were generated. Contradiction check: Resolution step limit reached."
+              },
+              "status": "FAIL",
+              "failure": "The finite-model oracle decides the case; the bounded search ran out of resources.",
+              "evidence": {
+                "true_model": null,
+                "false_model": [
+                  [
+                    [
+                      false,
+                      false
+                    ]
+                  ],
+                  [
+                    false,
+                    false
+                  ]
+                ],
+                "satisfying_type_structures": 32,
+                "seed": 20261125,
+                "structures_checked": 32
+              }
+            },
+            {
+              "id": "FOL-HELD-20261125-0277",
+              "category": "Differential",
+              "name": "Held-out deeper quantified unary formulas",
+              "input": {
+                "premises": [
+                  "!(Q(A))",
+                  "(!(exists y (P(y))) <-> (!(Q(A)) <-> exists x (P(x))))"
+                ],
+                "conclusion": "exists x (!(forall V0 ((Q(V0) <-> P(A)))))",
+                "max_steps": 500
+              },
+              "expected": {
+                "status": "INCONSISTENT_PREMISES"
+              },
+              "actual": {
+                "status": "UNKNOWN",
+                "entailed": null,
+                "premises_consistent": null,
+                "checks": {
+                  "consistency": "STEP_LIMIT",
+                  "entailment": "STEP_LIMIT",
+                  "contradiction": "STEP_LIMIT"
+                },
+                "reason": "No refutation was found. Premise check: Resolution step limit reached. Entailment check: Resolution step limit reached. Contradiction check: Resolution step limit reached."
+              },
+              "status": "FAIL",
+              "failure": "The finite-model oracle decides the case; the bounded search ran out of resources.",
+              "evidence": {
+                "true_model": null,
+                "false_model": null,
+                "satisfying_type_structures": 0,
+                "seed": 20261125,
+                "structures_checked": 32
+              }
+            },
+            {
+              "id": "FOL-HELD-20261125-0339",
+              "category": "Differential",
+              "name": "Held-out deeper quantified unary formulas",
+              "input": {
+                "premises": [
+                  "((forall x (Q(x)) | forall x (Q(x))) | (forall y (Q(A)) & (Q(A) <-> P(A))))",
+                  "exists V0 ((exists x (P(x)) & forall V0 (P(V0))))"
+                ],
+                "conclusion": "(Q(A) -> !(((Q(A) & Q(A)) | (P(A) <-> Q(A)))))",
+                "max_steps": 500
+              },
+              "expected": {
+                "status": "CONTRADICTED"
+              },
+              "actual": {
+                "status": "UNKNOWN",
+                "entailed": null,
+                "premises_consistent": null,
+                "checks": {
+                  "consistency": "STEP_LIMIT",
+                  "entailment": "STEP_LIMIT",
+                  "contradiction": "STEP_LIMIT"
+                },
+                "reason": "No refutation was found. Premise check: Resolution step limit reached. Entailment check: Resolution step limit reached. Contradiction check: Resolution step limit reached."
+              },
+              "status": "FAIL",
+              "failure": "The finite-model oracle decides the case; the bounded search ran out of resources.",
+              "evidence": {
+                "true_model": null,
+                "false_model": [
+                  [
+                    [
+                      true,
+                      true
+                    ]
+                  ],
+                  [
+                    true,
+                    true
+                  ]
+                ],
+                "satisfying_type_structures": 2,
+                "seed": 20261125,
+                "structures_checked": 32
+              }
+            },
+            {
+              "id": "FOL-HELD-20261125-0430",
+              "category": "Differential",
+              "name": "Held-out deeper quantified unary formulas",
+              "input": {
+                "premises": [
+                  "(((P(A) & P(A)) -> (Q(A) -> Q(A))) & P(A))"
+                ],
+                "conclusion": "!(((Q(A) | (P(A) & Q(A))) <-> (exists y (P(y)) <-> (Q(A) & P(A)))))",
+                "max_steps": 500
+              },
+              "expected": {
+                "status": "CONTRADICTED"
+              },
+              "actual": {
+                "status": "UNKNOWN",
+                "entailed": null,
+                "premises_consistent": null,
+                "checks": {
+                  "consistency": "SEARCH_EXHAUSTED",
+                  "entailment": "STEP_LIMIT",
+                  "contradiction": "STEP_LIMIT"
+                },
+                "reason": "No refutation was found. Premise check: No additional clauses were generated. Entailment check: Resolution step limit reached. Contradiction check: Resolution step limit reached."
+              },
+              "status": "FAIL",
+              "failure": "The finite-model oracle decides the case; the bounded search ran out of resources.",
+              "evidence": {
+                "true_model": null,
+                "false_model": [
+                  [
+                    [
+                      true,
+                      false
+                    ]
+                  ],
+                  [
+                    true,
+                    false
+                  ]
+                ],
+                "satisfying_type_structures": 16,
+                "seed": 20261125,
+                "structures_checked": 32
+              }
+            },
+            {
+              "id": "FOL-HELD-20261125-0452",
+              "category": "Differential",
+              "name": "Held-out deeper quantified unary formulas",
+              "input": {
+                "premises": [
+                  "Q(A)",
+                  "forall y (((Q(A) <-> P(A)) <-> !(P(y))))"
+                ],
+                "conclusion": "(((exists y (Q(A)) -> P(A)) | forall x ((P(x) | Q(A)))) & (((P(A) & Q(A)) & !(P(A))) & !((Q(A) | P(A)))))",
+                "max_steps": 500
+              },
+              "expected": {
+                "status": "INCONSISTENT_PREMISES"
+              },
+              "actual": {
+                "status": "CONTRADICTED",
+                "entailed": false,
+                "premises_consistent": null,
+                "checks": {
+                  "consistency": "STEP_LIMIT",
+                  "entailment": "STEP_LIMIT",
+                  "contradiction": "REFUTED"
+                },
+                "reason": "The premises and the conclusion yield the empty clause. Its negation follows in classical logic. Premise consistency is undetermined."
+              },
+              "status": "FAIL",
+              "failure": "The bounded premise search missed inconsistency. The query refutation establishes classical entailment in that direction but misses the stronger diagnosis.",
+              "evidence": {
+                "true_model": null,
+                "false_model": null,
+                "satisfying_type_structures": 0,
+                "seed": 20261125,
+                "structures_checked": 32
+              }
+            },
+            {
+              "id": "FOL-HELD-20261125-0511",
+              "category": "Differential",
+              "name": "Held-out deeper quantified unary formulas",
+              "input": {
+                "premises": [
+                  "Q(A)",
+                  "(P(A) | ((P(A) & P(A)) | exists y (P(A))))"
+                ],
+                "conclusion": "((((P(A) <-> Q(A)) -> forall x (P(x))) <-> forall x (forall x (P(x)))) <-> (((P(A) | P(A)) <-> !(P(A))) -> (P(A) <-> exists x (Q(x)))))",
+                "max_steps": 500
+              },
+              "expected": {
+                "status": "ENTAILED"
+              },
+              "actual": {
+                "status": "UNKNOWN",
+                "entailed": null,
+                "premises_consistent": null,
+                "checks": {
+                  "consistency": "SEARCH_EXHAUSTED",
+                  "entailment": "STEP_LIMIT",
+                  "contradiction": "STEP_LIMIT"
+                },
+                "reason": "No refutation was found. Premise check: No additional clauses were generated. Entailment check: Resolution step limit reached. Contradiction check: Resolution step limit reached."
+              },
+              "status": "FAIL",
+              "failure": "The finite-model oracle decides the case; the bounded search ran out of resources.",
+              "evidence": {
+                "true_model": [
+                  [
+                    [
+                      true,
+                      true
+                    ]
+                  ],
+                  [
+                    true,
+                    true
+                  ]
+                ],
+                "false_model": null,
+                "satisfying_type_structures": 8,
+                "seed": 20261125,
+                "structures_checked": 32
+              }
+            },
+            {
+              "id": "FOL-HELD-20261125-0519",
+              "category": "Differential",
+              "name": "Held-out deeper quantified unary formulas",
+              "input": {
+                "premises": [
+                  "((P(A) & (Q(A) <-> P(A))) <-> forall x ((Q(A) <-> Q(x))))",
+                  "(Q(A) & P(A))",
+                  "exists x (((Q(A) | Q(x)) & (P(x) & P(A))))"
+                ],
+                "conclusion": "(!(exists y ((Q(y) <-> P(A)))) <-> (exists x ((Q(A) & P(x))) & exists x (Q(x))))",
+                "max_steps": 500
+              },
+              "expected": {
+                "status": "CONTRADICTED"
+              },
+              "actual": {
+                "status": "UNKNOWN",
+                "entailed": null,
+                "premises_consistent": null,
+                "checks": {
+                  "consistency": "STEP_LIMIT",
+                  "entailment": "STEP_LIMIT",
+                  "contradiction": "STEP_LIMIT"
+                },
+                "reason": "No refutation was found. Premise check: Resolution step limit reached. Entailment check: Resolution step limit reached. Contradiction check: Resolution step limit reached."
+              },
+              "status": "FAIL",
+              "failure": "The finite-model oracle decides the case; the bounded search ran out of resources.",
+              "evidence": {
+                "true_model": null,
+                "false_model": [
+                  [
+                    [
+                      true,
+                      true
+                    ]
+                  ],
+                  [
+                    true,
+                    true
+                  ]
+                ],
+                "satisfying_type_structures": 2,
+                "seed": 20261125,
+                "structures_checked": 32
+              }
+            },
+            {
+              "id": "FOL-HELD-20261125-0589",
+              "category": "Differential",
+              "name": "Held-out deeper quantified unary formulas",
+              "input": {
+                "premises": [
+                  "(Q(A) <-> P(A))",
+                  "(((P(A) <-> P(A)) -> (Q(A) | P(A))) <-> exists V0 (Q(A)))",
+                  "((forall V0 (P(V0)) | forall y (P(A))) <-> Q(A))"
+                ],
+                "conclusion": "(((P(A) <-> (Q(A) & P(A))) -> exists x ((P(x) <-> Q(A)))) | exists V0 (((P(V0) -> P(A)) <-> forall V0 (Q(V0)))))",
+                "max_steps": 500
+              },
+              "expected": {
+                "status": "ENTAILED"
+              },
+              "actual": {
+                "status": "UNKNOWN",
+                "entailed": null,
+                "premises_consistent": null,
+                "checks": {
+                  "consistency": "STEP_LIMIT",
+                  "entailment": "STEP_LIMIT",
+                  "contradiction": "STEP_LIMIT"
+                },
+                "reason": "No refutation was found. Premise check: Resolution step limit reached. Entailment check: Resolution step limit reached. Contradiction check: Resolution step limit reached."
+              },
+              "status": "FAIL",
+              "failure": "The finite-model oracle decides the case; the bounded search ran out of resources.",
+              "evidence": {
+                "true_model": [
+                  [
+                    [
+                      false,
+                      false
+                    ]
+                  ],
+                  [
+                    false,
+                    false
+                  ]
+                ],
+                "false_model": null,
+                "satisfying_type_structures": 16,
+                "seed": 20261125,
+                "structures_checked": 32
+              }
+            },
+            {
+              "id": "FOL-HELD-20261125-0617",
+              "category": "Differential",
+              "name": "Held-out deeper quantified unary formulas",
+              "input": {
+                "premises": [
+                  "(!(forall x (Q(A))) | (Q(A) | exists x (P(A))))",
+                  "exists x (((P(A) <-> Q(A)) <-> (P(x) | Q(x))))",
+                  "!(Q(A))"
+                ],
+                "conclusion": "(forall x ((forall y (P(A)) <-> !(P(x)))) & (((Q(A) | P(A)) | Q(A)) & (P(A) <-> (P(A) | P(A)))))",
+                "max_steps": 500
+              },
+              "expected": {
+                "status": "CONTRADICTED"
+              },
+              "actual": {
+                "status": "UNKNOWN",
+                "entailed": null,
+                "premises_consistent": null,
+                "checks": {
+                  "consistency": "SEARCH_EXHAUSTED",
+                  "entailment": "STEP_LIMIT",
+                  "contradiction": "STEP_LIMIT"
+                },
+                "reason": "No refutation was found. Premise check: No additional clauses were generated. Entailment check: Resolution step limit reached. Contradiction check: Resolution step limit reached."
+              },
+              "status": "FAIL",
+              "failure": "The finite-model oracle decides the case; the bounded search ran out of resources.",
+              "evidence": {
+                "true_model": null,
+                "false_model": [
+                  [
+                    [
+                      false,
+                      false
+                    ],
+                    [
+                      false,
+                      true
+                    ]
+                  ],
+                  [
+                    false,
+                    false
+                  ]
+                ],
+                "satisfying_type_structures": 11,
+                "seed": 20261125,
+                "structures_checked": 32
+              }
+            },
+            {
+              "id": "FOL-HELD-20261125-0625",
+              "category": "Differential",
+              "name": "Held-out deeper quantified unary formulas",
+              "input": {
+                "premises": [
+                  "((P(A) <-> P(A)) <-> (exists x (Q(x)) <-> !(Q(A))))",
+                  "(((Q(A) & P(A)) & !(P(A))) -> forall x ((P(x) <-> Q(A))))"
+                ],
+                "conclusion": "((P(A) | forall V0 ((P(V0) | P(V0)))) -> ((P(A) & exists V0 (Q(A))) -> !(exists y (P(y)))))",
+                "max_steps": 500
+              },
+              "expected": {
+                "status": "ENTAILED"
+              },
+              "actual": {
+                "status": "UNKNOWN",
+                "entailed": null,
+                "premises_consistent": null,
+                "checks": {
+                  "consistency": "STEP_LIMIT",
+                  "entailment": "STEP_LIMIT",
+                  "contradiction": "STEP_LIMIT"
+                },
+                "reason": "No refutation was found. Premise check: Resolution step limit reached. Entailment check: Resolution step limit reached. Contradiction check: Resolution step limit reached."
+              },
+              "status": "FAIL",
+              "failure": "The finite-model oracle decides the case; the bounded search ran out of resources.",
+              "evidence": {
+                "true_model": [
+                  [
+                    [
+                      false,
+                      false
+                    ],
+                    [
+                      false,
+                      true
+                    ]
+                  ],
+                  [
+                    false,
+                    false
+                  ]
+                ],
+                "false_model": null,
+                "satisfying_type_structures": 12,
+                "seed": 20261125,
+                "structures_checked": 32
+              }
+            },
+            {
+              "id": "FOL-HELD-20261125-0665",
+              "category": "Differential",
+              "name": "Held-out deeper quantified unary formulas",
+              "input": {
+                "premises": [
+                  "Q(A)",
+                  "P(A)"
+                ],
+                "conclusion": "exists y ((((P(y) & Q(A)) -> (Q(y) | Q(A))) <-> (!(Q(y)) | exists y (Q(y)))))",
+                "max_steps": 500
+              },
+              "expected": {
+                "status": "ENTAILED"
+              },
+              "actual": {
+                "status": "UNKNOWN",
+                "entailed": null,
+                "premises_consistent": null,
+                "checks": {
+                  "consistency": "SEARCH_EXHAUSTED",
+                  "entailment": "STEP_LIMIT",
+                  "contradiction": "SEARCH_EXHAUSTED"
+                },
+                "reason": "No refutation was found. Premise check: No additional clauses were generated. Entailment check: Resolution step limit reached. Contradiction check: No additional clauses were generated."
+              },
+              "status": "FAIL",
+              "failure": "The finite-model oracle decides the case; the bounded search ran out of resources.",
+              "evidence": {
+                "true_model": [
+                  [
+                    [
+                      true,
+                      true
+                    ]
+                  ],
+                  [
+                    true,
+                    true
+                  ]
+                ],
+                "false_model": null,
+                "satisfying_type_structures": 8,
+                "seed": 20261125,
+                "structures_checked": 32
+              }
+            },
+            {
+              "id": "FOL-HELD-20261125-0727",
+              "category": "Differential",
+              "name": "Held-out deeper quantified unary formulas",
+              "input": {
+                "premises": [
+                  "(P(A) | (!(Q(A)) & forall y (Q(A))))",
+                  "((forall V0 (P(V0)) -> (P(A) <-> P(A))) <-> ((Q(A) | P(A)) | (Q(A) -> Q(A))))"
+                ],
+                "conclusion": "((forall x (exists V0 (Q(x))) | (P(A) | P(A))) <-> ((forall V0 (Q(A)) -> exists y (Q(y))) <-> ((Q(A) <-> Q(A)) <-> (P(A) <-> P(A)))))",
+                "max_steps": 500
+              },
+              "expected": {
+                "status": "ENTAILED"
+              },
+              "actual": {
+                "status": "UNKNOWN",
+                "entailed": null,
+                "premises_consistent": null,
+                "checks": {
+                  "consistency": "SEARCH_EXHAUSTED",
+                  "entailment": "STEP_LIMIT",
+                  "contradiction": "STEP_LIMIT"
+                },
+                "reason": "No refutation was found. Premise check: No additional clauses were generated. Entailment check: Resolution step limit reached. Contradiction check: Resolution step limit reached."
+              },
+              "status": "FAIL",
+              "failure": "The finite-model oracle decides the case; the bounded search ran out of resources.",
+              "evidence": {
+                "true_model": [
+                  [
+                    [
+                      true,
+                      false
+                    ]
+                  ],
+                  [
+                    true,
+                    false
+                  ]
+                ],
+                "false_model": null,
+                "satisfying_type_structures": 16,
+                "seed": 20261125,
+                "structures_checked": 32
+              }
+            },
+            {
+              "id": "FOL-HELD-20261125-0761",
+              "category": "Differential",
+              "name": "Held-out deeper quantified unary formulas",
+              "input": {
+                "premises": [
+                  "(((Q(A) & P(A)) & forall x (Q(x))) <-> Q(A))",
+                  "((forall V0 (P(A)) & !(Q(A))) & forall x ((P(x) | Q(x))))"
+                ],
+                "conclusion": "(forall x (((Q(A) -> Q(A)) <-> (Q(x) -> P(x)))) | ((P(A) <-> forall x (Q(x))) <-> ((P(A) <-> Q(A)) & forall x (Q(x)))))",
+                "max_steps": 500
+              },
+              "expected": {
+                "status": "ENTAILED"
+              },
+              "actual": {
+                "status": "UNKNOWN",
+                "entailed": null,
+                "premises_consistent": null,
+                "checks": {
+                  "consistency": "SEARCH_EXHAUSTED",
+                  "entailment": "STEP_LIMIT",
+                  "contradiction": "STEP_LIMIT"
+                },
+                "reason": "No refutation was found. Premise check: No additional clauses were generated. Entailment check: Resolution step limit reached. Contradiction check: Resolution step limit reached."
+              },
+              "status": "FAIL",
+              "failure": "The finite-model oracle decides the case; the bounded search ran out of resources.",
+              "evidence": {
+                "true_model": [
+                  [
+                    [
+                      true,
+                      false
+                    ]
+                  ],
+                  [
+                    true,
+                    false
+                  ]
+                ],
+                "false_model": null,
+                "satisfying_type_structures": 4,
+                "seed": 20261125,
+                "structures_checked": 32
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "shorter_clauses_only",
+      "shorter_clauses_first": true,
+      "exact_literal_set_subsumption": false,
+      "matches": 2392,
+      "cases": 2400,
+      "seeds": [
+        {
+          "seed": 20261123,
+          "cases": 800,
+          "matches": 797,
+          "dataset_sha256": "8bea3d6508836b836a5734a8b935643597ce5a406af9e2794b642d556498160e",
+          "mismatches": [
+            {
+              "id": "FOL-HELD-0094",
+              "category": "Differential",
+              "name": "Held-out deeper quantified unary formulas",
+              "input": {
+                "premises": [
+                  "(!(P(A)) -> forall V0 ((P(V0) <-> P(A))))",
+                  "P(A)",
+                  "forall x (((P(x) <-> Q(x)) <-> exists x (P(x))))"
+                ],
+                "conclusion": "(((exists V0 (P(V0)) <-> Q(A)) <-> ((P(A) -> Q(A)) <-> !(Q(A)))) -> Q(A))",
+                "max_steps": 500
+              },
+              "expected": {
+                "status": "ENTAILED"
+              },
+              "actual": {
+                "status": "UNKNOWN",
+                "entailed": null,
+                "premises_consistent": null,
+                "checks": {
+                  "consistency": "STEP_LIMIT",
+                  "entailment": "STEP_LIMIT",
+                  "contradiction": "STEP_LIMIT"
+                },
+                "reason": "No refutation was found. Premise check: Resolution step limit reached. Entailment check: Resolution step limit reached. Contradiction check: Resolution step limit reached."
+              },
+              "status": "FAIL",
+              "failure": "The finite-model oracle decides the case; the bounded search ran out of resources.",
+              "evidence": {
+                "true_model": [
+                  [
+                    [
+                      true,
+                      true
+                    ]
+                  ],
+                  [
+                    true,
+                    true
+                  ]
+                ],
+                "false_model": null,
+                "satisfying_type_structures": 2,
+                "seed": 20261123,
+                "structures_checked": 32
+              }
+            },
+            {
+              "id": "FOL-HELD-0484",
+              "category": "Differential",
+              "name": "Held-out deeper quantified unary formulas",
+              "input": {
+                "premises": [
+                  "Q(A)",
+                  "(exists y (forall V0 (Q(y))) & forall x ((P(A) -> Q(x))))",
+                  "P(A)"
+                ],
+                "conclusion": "forall x ((((Q(x) | P(x)) & exists V0 (P(A))) <-> (exists V0 (Q(V0)) & (Q(x) & Q(A)))))",
+                "max_steps": 500
+              },
+              "expected": {
+                "status": "ENTAILED"
+              },
+              "actual": {
+                "status": "UNKNOWN",
+                "entailed": null,
+                "premises_consistent": null,
+                "checks": {
+                  "consistency": "SEARCH_EXHAUSTED",
+                  "entailment": "STEP_LIMIT",
+                  "contradiction": "STEP_LIMIT"
+                },
+                "reason": "No refutation was found. Premise check: No additional clauses were generated. Entailment check: Resolution step limit reached. Contradiction check: Resolution step limit reached."
+              },
+              "status": "FAIL",
+              "failure": "The finite-model oracle decides the case; the bounded search ran out of resources.",
+              "evidence": {
+                "true_model": [
+                  [
+                    [
+                      true,
+                      true
+                    ]
+                  ],
+                  [
+                    true,
+                    true
+                  ]
+                ],
+                "false_model": null,
+                "satisfying_type_structures": 2,
+                "seed": 20261123,
+                "structures_checked": 32
+              }
+            },
+            {
+              "id": "FOL-HELD-0705",
+              "category": "Differential",
+              "name": "Held-out deeper quantified unary formulas",
+              "input": {
+                "premises": [
+                  "((forall x (P(A)) <-> P(A)) & forall y (Q(y)))",
+                  "((Q(A) <-> (P(A) -> Q(A))) <-> forall x ((Q(x) | Q(x))))",
+                  "(forall V0 (Q(V0)) -> (exists x (P(x)) & forall x (P(x))))"
+                ],
+                "conclusion": "forall x ((!((Q(A) <-> P(A))) <-> forall x ((Q(x) & Q(A)))))",
+                "max_steps": 500
+              },
+              "expected": {
+                "status": "CONTRADICTED"
+              },
+              "actual": {
+                "status": "UNKNOWN",
+                "entailed": null,
+                "premises_consistent": null,
+                "checks": {
+                  "consistency": "STEP_LIMIT",
+                  "entailment": "STEP_LIMIT",
+                  "contradiction": "STEP_LIMIT"
+                },
+                "reason": "No refutation was found. Premise check: Resolution step limit reached. Entailment check: Resolution step limit reached. Contradiction check: Resolution step limit reached."
+              },
+              "status": "FAIL",
+              "failure": "The finite-model oracle decides the case; the bounded search ran out of resources.",
+              "evidence": {
+                "true_model": null,
+                "false_model": [
+                  [
+                    [
+                      true,
+                      true
+                    ]
+                  ],
+                  [
+                    true,
+                    true
+                  ]
+                ],
+                "satisfying_type_structures": 1,
+                "seed": 20261123,
+                "structures_checked": 32
+              }
+            }
+          ]
+        },
+        {
+          "seed": 20261124,
+          "cases": 800,
+          "matches": 800,
+          "dataset_sha256": "55f3cd9cca9e5fbac7c7565eb980fbb8917c96cd81fdf26eb946204b317279be",
+          "mismatches": []
+        },
+        {
+          "seed": 20261125,
+          "cases": 800,
+          "matches": 795,
+          "dataset_sha256": "514c918593a79c28f92ac395d3bd75fd9da86567c0cca4890163230eeb30c0f4",
+          "mismatches": [
+            {
+              "id": "FOL-HELD-20261125-0009",
+              "category": "Differential",
+              "name": "Held-out deeper quantified unary formulas",
+              "input": {
+                "premises": [
+                  "((exists V0 (Q(V0)) -> exists V0 (Q(V0))) <-> P(A))"
+                ],
+                "conclusion": "forall V0 ((!((P(V0) <-> Q(V0))) <-> ((Q(A) -> Q(A)) -> (P(V0) & Q(A)))))",
+                "max_steps": 500
+              },
+              "expected": {
+                "status": "CONTRADICTED"
+              },
+              "actual": {
+                "status": "UNKNOWN",
+                "entailed": null,
+                "premises_consistent": null,
+                "checks": {
+                  "consistency": "STEP_LIMIT",
+                  "entailment": "STEP_LIMIT",
+                  "contradiction": "STEP_LIMIT"
+                },
+                "reason": "No refutation was found. Premise check: Resolution step limit reached. Entailment check: Resolution step limit reached. Contradiction check: Resolution step limit reached."
+              },
+              "status": "FAIL",
+              "failure": "The finite-model oracle decides the case; the bounded search ran out of resources.",
+              "evidence": {
+                "true_model": null,
+                "false_model": [
+                  [
+                    [
+                      true,
+                      false
+                    ]
+                  ],
+                  [
+                    true,
+                    false
+                  ]
+                ],
+                "satisfying_type_structures": 16,
+                "seed": 20261125,
+                "structures_checked": 32
+              }
+            },
+            {
+              "id": "FOL-HELD-20261125-0059",
+              "category": "Differential",
+              "name": "Held-out deeper quantified unary formulas",
+              "input": {
+                "premises": [
+                  "forall V0 (((Q(V0) & P(V0)) & (Q(A) <-> Q(V0))))",
+                  "(Q(A) <-> ((P(A) | Q(A)) & exists x (P(A))))",
+                  "exists x (exists y ((Q(y) -> Q(x))))"
+                ],
+                "conclusion": "((((P(A) | Q(A)) -> (P(A) | P(A))) <-> ((P(A) | Q(A)) & (P(A) | Q(A)))) <-> forall x (((P(A) & P(x)) & (Q(A) <-> Q(x)))))",
+                "max_steps": 500
+              },
+              "expected": {
+                "status": "ENTAILED"
+              },
+              "actual": {
+                "status": "UNKNOWN",
+                "entailed": null,
+                "premises_consistent": null,
+                "checks": {
+                  "consistency": "SEARCH_EXHAUSTED",
+                  "entailment": "STEP_LIMIT",
+                  "contradiction": "STEP_LIMIT"
+                },
+                "reason": "No refutation was found. Premise check: No additional clauses were generated. Entailment check: Resolution step limit reached. Contradiction check: Resolution step limit reached."
+              },
+              "status": "FAIL",
+              "failure": "The finite-model oracle decides the case; the bounded search ran out of resources.",
+              "evidence": {
+                "true_model": [
+                  [
+                    [
+                      true,
+                      true
+                    ]
+                  ],
+                  [
+                    true,
+                    true
+                  ]
+                ],
+                "false_model": null,
+                "satisfying_type_structures": 1,
+                "seed": 20261125,
+                "structures_checked": 32
+              }
+            },
+            {
+              "id": "FOL-HELD-20261125-0220",
+              "category": "Differential",
+              "name": "Held-out deeper quantified unary formulas",
+              "input": {
+                "premises": [
+                  "exists V0 ((!(Q(V0)) & P(A)))",
+                  "exists x (((Q(A) | P(A)) <-> !(Q(x))))"
+                ],
+                "conclusion": "(((P(A) -> exists y (Q(A))) & ((Q(A) & P(A)) -> (P(A) & Q(A)))) <-> exists x (((P(x) <-> P(x)) -> (P(x) & Q(A)))))",
+                "max_steps": 500
+              },
+              "expected": {
+                "status": "ENTAILED"
+              },
+              "actual": {
+                "status": "UNKNOWN",
+                "entailed": null,
+                "premises_consistent": null,
+                "checks": {
+                  "consistency": "SEARCH_EXHAUSTED",
+                  "entailment": "STEP_LIMIT",
+                  "contradiction": "STEP_LIMIT"
+                },
+                "reason": "No refutation was found. Premise check: No additional clauses were generated. Entailment check: Resolution step limit reached. Contradiction check: Resolution step limit reached."
+              },
+              "status": "FAIL",
+              "failure": "The finite-model oracle decides the case; the bounded search ran out of resources.",
+              "evidence": {
+                "true_model": [
+                  [
+                    [
+                      true,
+                      false
+                    ]
+                  ],
+                  [
+                    true,
+                    false
+                  ]
+                ],
+                "false_model": null,
+                "satisfying_type_structures": 14,
+                "seed": 20261125,
+                "structures_checked": 32
+              }
+            },
+            {
+              "id": "FOL-HELD-20261125-0511",
+              "category": "Differential",
+              "name": "Held-out deeper quantified unary formulas",
+              "input": {
+                "premises": [
+                  "Q(A)",
+                  "(P(A) | ((P(A) & P(A)) | exists y (P(A))))"
+                ],
+                "conclusion": "((((P(A) <-> Q(A)) -> forall x (P(x))) <-> forall x (forall x (P(x)))) <-> (((P(A) | P(A)) <-> !(P(A))) -> (P(A) <-> exists x (Q(x)))))",
+                "max_steps": 500
+              },
+              "expected": {
+                "status": "ENTAILED"
+              },
+              "actual": {
+                "status": "UNKNOWN",
+                "entailed": null,
+                "premises_consistent": null,
+                "checks": {
+                  "consistency": "SEARCH_EXHAUSTED",
+                  "entailment": "STEP_LIMIT",
+                  "contradiction": "STEP_LIMIT"
+                },
+                "reason": "No refutation was found. Premise check: No additional clauses were generated. Entailment check: Resolution step limit reached. Contradiction check: Resolution step limit reached."
+              },
+              "status": "FAIL",
+              "failure": "The finite-model oracle decides the case; the bounded search ran out of resources.",
+              "evidence": {
+                "true_model": [
+                  [
+                    [
+                      true,
+                      true
+                    ]
+                  ],
+                  [
+                    true,
+                    true
+                  ]
+                ],
+                "false_model": null,
+                "satisfying_type_structures": 8,
+                "seed": 20261125,
+                "structures_checked": 32
+              }
+            },
+            {
+              "id": "FOL-HELD-20261125-0519",
+              "category": "Differential",
+              "name": "Held-out deeper quantified unary formulas",
+              "input": {
+                "premises": [
+                  "((P(A) & (Q(A) <-> P(A))) <-> forall x ((Q(A) <-> Q(x))))",
+                  "(Q(A) & P(A))",
+                  "exists x (((Q(A) | Q(x)) & (P(x) & P(A))))"
+                ],
+                "conclusion": "(!(exists y ((Q(y) <-> P(A)))) <-> (exists x ((Q(A) & P(x))) & exists x (Q(x))))",
+                "max_steps": 500
+              },
+              "expected": {
+                "status": "CONTRADICTED"
+              },
+              "actual": {
+                "status": "UNKNOWN",
+                "entailed": null,
+                "premises_consistent": null,
+                "checks": {
+                  "consistency": "STEP_LIMIT",
+                  "entailment": "STEP_LIMIT",
+                  "contradiction": "STEP_LIMIT"
+                },
+                "reason": "No refutation was found. Premise check: Resolution step limit reached. Entailment check: Resolution step limit reached. Contradiction check: Resolution step limit reached."
+              },
+              "status": "FAIL",
+              "failure": "The finite-model oracle decides the case; the bounded search ran out of resources.",
+              "evidence": {
+                "true_model": null,
+                "false_model": [
+                  [
+                    [
+                      true,
+                      true
+                    ]
+                  ],
+                  [
+                    true,
+                    true
+                  ]
+                ],
+                "satisfying_type_structures": 2,
+                "seed": 20261125,
+                "structures_checked": 32
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "subsumption_only",
+      "shorter_clauses_first": false,
+      "exact_literal_set_subsumption": true,
+      "matches": 2387,
+      "cases": 2400,
+      "seeds": [
+        {
+          "seed": 20261123,
+          "cases": 800,
+          "matches": 796,
+          "dataset_sha256": "8bea3d6508836b836a5734a8b935643597ce5a406af9e2794b642d556498160e",
+          "mismatches": [
+            {
+              "id": "FOL-HELD-0074",
+              "category": "Differential",
+              "name": "Held-out deeper quantified unary formulas",
+              "input": {
+                "premises": [
+                  "(!((P(A) | Q(A))) <-> exists V0 ((Q(V0) & Q(A))))"
+                ],
+                "conclusion": "exists y ((forall x ((P(x) | P(y))) & ((Q(y) -> Q(y)) | forall y (Q(y)))))",
+                "max_steps": 500
+              },
+              "expected": {
+                "status": "ENTAILED"
+              },
+              "actual": {
+                "status": "UNKNOWN",
+                "entailed": null,
+                "premises_consistent": null,
+                "checks": {
+                  "consistency": "SEARCH_EXHAUSTED",
+                  "entailment": "STEP_LIMIT",
+                  "contradiction": "SEARCH_EXHAUSTED"
+                },
+                "reason": "No refutation was found. Premise check: No additional clauses were generated. Entailment check: Resolution step limit reached. Contradiction check: No additional clauses were generated."
+              },
+              "status": "FAIL",
+              "failure": "The finite-model oracle decides the case; the bounded search ran out of resources.",
+              "evidence": {
+                "true_model": [
+                  [
+                    [
+                      true,
+                      false
+                    ]
+                  ],
+                  [
+                    true,
+                    false
+                  ]
+                ],
+                "false_model": null,
+                "satisfying_type_structures": 8,
+                "seed": 20261123,
+                "structures_checked": 32
+              }
+            },
+            {
+              "id": "FOL-HELD-0094",
+              "category": "Differential",
+              "name": "Held-out deeper quantified unary formulas",
+              "input": {
+                "premises": [
+                  "(!(P(A)) -> forall V0 ((P(V0) <-> P(A))))",
+                  "P(A)",
+                  "forall x (((P(x) <-> Q(x)) <-> exists x (P(x))))"
+                ],
+                "conclusion": "(((exists V0 (P(V0)) <-> Q(A)) <-> ((P(A) -> Q(A)) <-> !(Q(A)))) -> Q(A))",
+                "max_steps": 500
+              },
+              "expected": {
+                "status": "ENTAILED"
+              },
+              "actual": {
+                "status": "UNKNOWN",
+                "entailed": null,
+                "premises_consistent": null,
+                "checks": {
+                  "consistency": "STEP_LIMIT",
+                  "entailment": "STEP_LIMIT",
+                  "contradiction": "STEP_LIMIT"
+                },
+                "reason": "No refutation was found. Premise check: Resolution step limit reached. Entailment check: Resolution step limit reached. Contradiction check: Resolution step limit reached."
+              },
+              "status": "FAIL",
+              "failure": "The finite-model oracle decides the case; the bounded search ran out of resources.",
+              "evidence": {
+                "true_model": [
+                  [
+                    [
+                      true,
+                      true
+                    ]
+                  ],
+                  [
+                    true,
+                    true
+                  ]
+                ],
+                "false_model": null,
+                "satisfying_type_structures": 2,
+                "seed": 20261123,
+                "structures_checked": 32
+              }
+            },
+            {
+              "id": "FOL-HELD-0484",
+              "category": "Differential",
+              "name": "Held-out deeper quantified unary formulas",
+              "input": {
+                "premises": [
+                  "Q(A)",
+                  "(exists y (forall V0 (Q(y))) & forall x ((P(A) -> Q(x))))",
+                  "P(A)"
+                ],
+                "conclusion": "forall x ((((Q(x) | P(x)) & exists V0 (P(A))) <-> (exists V0 (Q(V0)) & (Q(x) & Q(A)))))",
+                "max_steps": 500
+              },
+              "expected": {
+                "status": "ENTAILED"
+              },
+              "actual": {
+                "status": "UNKNOWN",
+                "entailed": null,
+                "premises_consistent": null,
+                "checks": {
+                  "consistency": "SEARCH_EXHAUSTED",
+                  "entailment": "STEP_LIMIT",
+                  "contradiction": "STEP_LIMIT"
+                },
+                "reason": "No refutation was found. Premise check: No additional clauses were generated. Entailment check: Resolution step limit reached. Contradiction check: Resolution step limit reached."
+              },
+              "status": "FAIL",
+              "failure": "The finite-model oracle decides the case; the bounded search ran out of resources.",
+              "evidence": {
+                "true_model": [
+                  [
+                    [
+                      true,
+                      true
+                    ]
+                  ],
+                  [
+                    true,
+                    true
+                  ]
+                ],
+                "false_model": null,
+                "satisfying_type_structures": 2,
+                "seed": 20261123,
+                "structures_checked": 32
+              }
+            },
+            {
+              "id": "FOL-HELD-0779",
+              "category": "Differential",
+              "name": "Held-out deeper quantified unary formulas",
+              "input": {
+                "premises": [
+                  "P(A)"
+                ],
+                "conclusion": "((!((P(A) & P(A))) -> (Q(A) & (Q(A) -> P(A)))) <-> ((exists V0 (P(V0)) | forall x (Q(A))) & exists x ((P(x) | Q(x)))))",
+                "max_steps": 500
+              },
+              "expected": {
+                "status": "ENTAILED"
+              },
+              "actual": {
+                "status": "UNKNOWN",
+                "entailed": null,
+                "premises_consistent": null,
+                "checks": {
+                  "consistency": "SEARCH_EXHAUSTED",
+                  "entailment": "STEP_LIMIT",
+                  "contradiction": "SEARCH_EXHAUSTED"
+                },
+                "reason": "No refutation was found. Premise check: No additional clauses were generated. Entailment check: Resolution step limit reached. Contradiction check: No additional clauses were generated."
+              },
+              "status": "FAIL",
+              "failure": "The finite-model oracle decides the case; the bounded search ran out of resources.",
+              "evidence": {
+                "true_model": [
+                  [
+                    [
+                      true,
+                      false
+                    ]
+                  ],
+                  [
+                    true,
+                    false
+                  ]
+                ],
+                "false_model": null,
+                "satisfying_type_structures": 16,
+                "seed": 20261123,
+                "structures_checked": 32
+              }
+            }
+          ]
+        },
+        {
+          "seed": 20261124,
+          "cases": 800,
+          "matches": 798,
+          "dataset_sha256": "55f3cd9cca9e5fbac7c7565eb980fbb8917c96cd81fdf26eb946204b317279be",
+          "mismatches": [
+            {
+              "id": "FOL-HELD-20261124-0124",
+              "category": "Differential",
+              "name": "Held-out deeper quantified unary formulas",
+              "input": {
+                "premises": [
+                  "forall x (((Q(A) & Q(x)) <-> P(x)))",
+                  "!((exists V0 (P(V0)) <-> forall x (Q(x))))",
+                  "(exists x (exists x (Q(x))) -> (Q(A) | (P(A) -> Q(A))))"
+                ],
+                "conclusion": "(exists V0 (!((Q(A) & P(V0)))) & !(!(forall V0 (Q(V0)))))",
+                "max_steps": 500
+              },
+              "expected": {
+                "status": "CONTRADICTED"
+              },
+              "actual": {
+                "status": "UNKNOWN",
+                "entailed": null,
+                "premises_consistent": null,
+                "checks": {
+                  "consistency": "STEP_LIMIT",
+                  "entailment": "STEP_LIMIT",
+                  "contradiction": "STEP_LIMIT"
+                },
+                "reason": "No refutation was found. Premise check: Resolution step limit reached. Entailment check: Resolution step limit reached. Contradiction check: Resolution step limit reached."
+              },
+              "status": "FAIL",
+              "failure": "The finite-model oracle decides the case; the bounded search ran out of resources.",
+              "evidence": {
+                "true_model": null,
+                "false_model": [
+                  [
+                    [
+                      false,
+                      false
+                    ],
+                    [
+                      true,
+                      true
+                    ]
+                  ],
+                  [
+                    true,
+                    true
+                  ]
+                ],
+                "satisfying_type_structures": 1,
+                "seed": 20261124,
+                "structures_checked": 32
+              }
+            },
+            {
+              "id": "FOL-HELD-20261124-0564",
+              "category": "Differential",
+              "name": "Held-out deeper quantified unary formulas",
+              "input": {
+                "premises": [
+                  "forall x (((P(x) & Q(A)) -> forall x (P(x))))",
+                  "forall V0 (!(forall x (P(x))))",
+                  "((exists V0 (P(V0)) | (P(A) & P(A))) & ((Q(A) & Q(A)) <-> (Q(A) | P(A))))"
+                ],
+                "conclusion": "(((forall x (Q(x)) | P(A)) | !(Q(A))) <-> (forall x (!(Q(x))) & P(A)))",
+                "max_steps": 500
+              },
+              "expected": {
+                "status": "CONTRADICTED"
+              },
+              "actual": {
+                "status": "UNKNOWN",
+                "entailed": null,
+                "premises_consistent": null,
+                "checks": {
+                  "consistency": "SEARCH_EXHAUSTED",
+                  "entailment": "STEP_LIMIT",
+                  "contradiction": "STEP_LIMIT"
+                },
+                "reason": "No refutation was found. Premise check: No additional clauses were generated. Entailment check: Resolution step limit reached. Contradiction check: Resolution step limit reached."
+              },
+              "status": "FAIL",
+              "failure": "The finite-model oracle decides the case; the bounded search ran out of resources.",
+              "evidence": {
+                "true_model": null,
+                "false_model": [
+                  [
+                    [
+                      false,
+                      false
+                    ],
+                    [
+                      true,
+                      false
+                    ]
+                  ],
+                  [
+                    false,
+                    false
+                  ]
+                ],
+                "satisfying_type_structures": 6,
+                "seed": 20261124,
+                "structures_checked": 32
+              }
+            }
+          ]
+        },
+        {
+          "seed": 20261125,
+          "cases": 800,
+          "matches": 793,
+          "dataset_sha256": "514c918593a79c28f92ac395d3bd75fd9da86567c0cca4890163230eeb30c0f4",
+          "mismatches": [
+            {
+              "id": "FOL-HELD-20261125-0059",
+              "category": "Differential",
+              "name": "Held-out deeper quantified unary formulas",
+              "input": {
+                "premises": [
+                  "forall V0 (((Q(V0) & P(V0)) & (Q(A) <-> Q(V0))))",
+                  "(Q(A) <-> ((P(A) | Q(A)) & exists x (P(A))))",
+                  "exists x (exists y ((Q(y) -> Q(x))))"
+                ],
+                "conclusion": "((((P(A) | Q(A)) -> (P(A) | P(A))) <-> ((P(A) | Q(A)) & (P(A) | Q(A)))) <-> forall x (((P(A) & P(x)) & (Q(A) <-> Q(x)))))",
+                "max_steps": 500
+              },
+              "expected": {
+                "status": "ENTAILED"
+              },
+              "actual": {
+                "status": "UNKNOWN",
+                "entailed": null,
+                "premises_consistent": null,
+                "checks": {
+                  "consistency": "SEARCH_EXHAUSTED",
+                  "entailment": "STEP_LIMIT",
+                  "contradiction": "SEARCH_EXHAUSTED"
+                },
+                "reason": "No refutation was found. Premise check: No additional clauses were generated. Entailment check: Resolution step limit reached. Contradiction check: No additional clauses were generated."
+              },
+              "status": "FAIL",
+              "failure": "The finite-model oracle decides the case; the bounded search ran out of resources.",
+              "evidence": {
+                "true_model": [
+                  [
+                    [
+                      true,
+                      true
+                    ]
+                  ],
+                  [
+                    true,
+                    true
+                  ]
+                ],
+                "false_model": null,
+                "satisfying_type_structures": 1,
+                "seed": 20261125,
+                "structures_checked": 32
+              }
+            },
+            {
+              "id": "FOL-HELD-20261125-0239",
+              "category": "Differential",
+              "name": "Held-out deeper quantified unary formulas",
+              "input": {
+                "premises": [
+                  "(((P(A) & P(A)) -> P(A)) <-> exists y ((Q(y) -> Q(A))))"
+                ],
+                "conclusion": "!(exists x (((Q(A) -> Q(A)) & (P(x) <-> P(A)))))",
+                "max_steps": 500
+              },
+              "expected": {
+                "status": "CONTRADICTED"
+              },
+              "actual": {
+                "status": "UNKNOWN",
+                "entailed": null,
+                "premises_consistent": null,
+                "checks": {
+                  "consistency": "SEARCH_EXHAUSTED",
+                  "entailment": "SEARCH_EXHAUSTED",
+                  "contradiction": "STEP_LIMIT"
+                },
+                "reason": "No refutation was found. Premise check: No additional clauses were generated. Entailment check: No additional clauses were generated. Contradiction check: Resolution step limit reached."
+              },
+              "status": "FAIL",
+              "failure": "The finite-model oracle decides the case; the bounded search ran out of resources.",
+              "evidence": {
+                "true_model": null,
+                "false_model": [
+                  [
+                    [
+                      false,
+                      false
+                    ]
+                  ],
+                  [
+                    false,
+                    false
+                  ]
+                ],
+                "satisfying_type_structures": 32,
+                "seed": 20261125,
+                "structures_checked": 32
+              }
+            },
+            {
+              "id": "FOL-HELD-20261125-0430",
+              "category": "Differential",
+              "name": "Held-out deeper quantified unary formulas",
+              "input": {
+                "premises": [
+                  "(((P(A) & P(A)) -> (Q(A) -> Q(A))) & P(A))"
+                ],
+                "conclusion": "!(((Q(A) | (P(A) & Q(A))) <-> (exists y (P(y)) <-> (Q(A) & P(A)))))",
+                "max_steps": 500
+              },
+              "expected": {
+                "status": "CONTRADICTED"
+              },
+              "actual": {
+                "status": "UNKNOWN",
+                "entailed": null,
+                "premises_consistent": null,
+                "checks": {
+                  "consistency": "SEARCH_EXHAUSTED",
+                  "entailment": "SEARCH_EXHAUSTED",
+                  "contradiction": "STEP_LIMIT"
+                },
+                "reason": "No refutation was found. Premise check: No additional clauses were generated. Entailment check: No additional clauses were generated. Contradiction check: Resolution step limit reached."
+              },
+              "status": "FAIL",
+              "failure": "The finite-model oracle decides the case; the bounded search ran out of resources.",
+              "evidence": {
+                "true_model": null,
+                "false_model": [
+                  [
+                    [
+                      true,
+                      false
+                    ]
+                  ],
+                  [
+                    true,
+                    false
+                  ]
+                ],
+                "satisfying_type_structures": 16,
+                "seed": 20261125,
+                "structures_checked": 32
+              }
+            },
+            {
+              "id": "FOL-HELD-20261125-0511",
+              "category": "Differential",
+              "name": "Held-out deeper quantified unary formulas",
+              "input": {
+                "premises": [
+                  "Q(A)",
+                  "(P(A) | ((P(A) & P(A)) | exists y (P(A))))"
+                ],
+                "conclusion": "((((P(A) <-> Q(A)) -> forall x (P(x))) <-> forall x (forall x (P(x)))) <-> (((P(A) | P(A)) <-> !(P(A))) -> (P(A) <-> exists x (Q(x)))))",
+                "max_steps": 500
+              },
+              "expected": {
+                "status": "ENTAILED"
+              },
+              "actual": {
+                "status": "UNKNOWN",
+                "entailed": null,
+                "premises_consistent": null,
+                "checks": {
+                  "consistency": "SEARCH_EXHAUSTED",
+                  "entailment": "STEP_LIMIT",
+                  "contradiction": "STEP_LIMIT"
+                },
+                "reason": "No refutation was found. Premise check: No additional clauses were generated. Entailment check: Resolution step limit reached. Contradiction check: Resolution step limit reached."
+              },
+              "status": "FAIL",
+              "failure": "The finite-model oracle decides the case; the bounded search ran out of resources.",
+              "evidence": {
+                "true_model": [
+                  [
+                    [
+                      true,
+                      true
+                    ]
+                  ],
+                  [
+                    true,
+                    true
+                  ]
+                ],
+                "false_model": null,
+                "satisfying_type_structures": 8,
+                "seed": 20261125,
+                "structures_checked": 32
+              }
+            },
+            {
+              "id": "FOL-HELD-20261125-0519",
+              "category": "Differential",
+              "name": "Held-out deeper quantified unary formulas",
+              "input": {
+                "premises": [
+                  "((P(A) & (Q(A) <-> P(A))) <-> forall x ((Q(A) <-> Q(x))))",
+                  "(Q(A) & P(A))",
+                  "exists x (((Q(A) | Q(x)) & (P(x) & P(A))))"
+                ],
+                "conclusion": "(!(exists y ((Q(y) <-> P(A)))) <-> (exists x ((Q(A) & P(x))) & exists x (Q(x))))",
+                "max_steps": 500
+              },
+              "expected": {
+                "status": "CONTRADICTED"
+              },
+              "actual": {
+                "status": "UNKNOWN",
+                "entailed": null,
+                "premises_consistent": null,
+                "checks": {
+                  "consistency": "SEARCH_EXHAUSTED",
+                  "entailment": "STEP_LIMIT",
+                  "contradiction": "STEP_LIMIT"
+                },
+                "reason": "No refutation was found. Premise check: No additional clauses were generated. Entailment check: Resolution step limit reached. Contradiction check: Resolution step limit reached."
+              },
+              "status": "FAIL",
+              "failure": "The finite-model oracle decides the case; the bounded search ran out of resources.",
+              "evidence": {
+                "true_model": null,
+                "false_model": [
+                  [
+                    [
+                      true,
+                      true
+                    ]
+                  ],
+                  [
+                    true,
+                    true
+                  ]
+                ],
+                "satisfying_type_structures": 2,
+                "seed": 20261125,
+                "structures_checked": 32
+              }
+            },
+            {
+              "id": "FOL-HELD-20261125-0727",
+              "category": "Differential",
+              "name": "Held-out deeper quantified unary formulas",
+              "input": {
+                "premises": [
+                  "(P(A) | (!(Q(A)) & forall y (Q(A))))",
+                  "((forall V0 (P(V0)) -> (P(A) <-> P(A))) <-> ((Q(A) | P(A)) | (Q(A) -> Q(A))))"
+                ],
+                "conclusion": "((forall x (exists V0 (Q(x))) | (P(A) | P(A))) <-> ((forall V0 (Q(A)) -> exists y (Q(y))) <-> ((Q(A) <-> Q(A)) <-> (P(A) <-> P(A)))))",
+                "max_steps": 500
+              },
+              "expected": {
+                "status": "ENTAILED"
+              },
+              "actual": {
+                "status": "UNKNOWN",
+                "entailed": null,
+                "premises_consistent": null,
+                "checks": {
+                  "consistency": "SEARCH_EXHAUSTED",
+                  "entailment": "STEP_LIMIT",
+                  "contradiction": "SEARCH_EXHAUSTED"
+                },
+                "reason": "No refutation was found. Premise check: No additional clauses were generated. Entailment check: Resolution step limit reached. Contradiction check: No additional clauses were generated."
+              },
+              "status": "FAIL",
+              "failure": "The finite-model oracle decides the case; the bounded search ran out of resources.",
+              "evidence": {
+                "true_model": [
+                  [
+                    [
+                      true,
+                      false
+                    ]
+                  ],
+                  [
+                    true,
+                    false
+                  ]
+                ],
+                "false_model": null,
+                "satisfying_type_structures": 16,
+                "seed": 20261125,
+                "structures_checked": 32
+              }
+            },
+            {
+              "id": "FOL-HELD-20261125-0761",
+              "category": "Differential",
+              "name": "Held-out deeper quantified unary formulas",
+              "input": {
+                "premises": [
+                  "(((Q(A) & P(A)) & forall x (Q(x))) <-> Q(A))",
+                  "((forall V0 (P(A)) & !(Q(A))) & forall x ((P(x) | Q(x))))"
+                ],
+                "conclusion": "(forall x (((Q(A) -> Q(A)) <-> (Q(x) -> P(x)))) | ((P(A) <-> forall x (Q(x))) <-> ((P(A) <-> Q(A)) & forall x (Q(x)))))",
+                "max_steps": 500
+              },
+              "expected": {
+                "status": "ENTAILED"
+              },
+              "actual": {
+                "status": "UNKNOWN",
+                "entailed": null,
+                "premises_consistent": null,
+                "checks": {
+                  "consistency": "SEARCH_EXHAUSTED",
+                  "entailment": "STEP_LIMIT",
+                  "contradiction": "STEP_LIMIT"
+                },
+                "reason": "No refutation was found. Premise check: No additional clauses were generated. Entailment check: Resolution step limit reached. Contradiction check: Resolution step limit reached."
+              },
+              "status": "FAIL",
+              "failure": "The finite-model oracle decides the case; the bounded search ran out of resources.",
+              "evidence": {
+                "true_model": [
+                  [
+                    [
+                      true,
+                      false
+                    ]
+                  ],
+                  [
+                    true,
+                    false
+                  ]
+                ],
+                "false_model": null,
+                "satisfying_type_structures": 4,
+                "seed": 20261125,
+                "structures_checked": 32
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "both",
+      "shorter_clauses_first": true,
+      "exact_literal_set_subsumption": true,
+      "matches": 2400,
+      "cases": 2400,
+      "seeds": [
+        {
+          "seed": 20261123,
+          "cases": 800,
+          "matches": 800,
+          "dataset_sha256": "8bea3d6508836b836a5734a8b935643597ce5a406af9e2794b642d556498160e",
+          "mismatches": []
+        },
+        {
+          "seed": 20261124,
+          "cases": 800,
+          "matches": 800,
+          "dataset_sha256": "55f3cd9cca9e5fbac7c7565eb980fbb8917c96cd81fdf26eb946204b317279be",
+          "mismatches": []
+        },
+        {
+          "seed": 20261125,
+          "cases": 800,
+          "matches": 800,
+          "dataset_sha256": "514c918593a79c28f92ac395d3bd75fd9da86567c0cca4890163230eeb30c0f4",
+          "mismatches": []
+        }
+      ]
+    }
+  ]
+}

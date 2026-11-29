@@ -1,0 +1,4141 @@
+{
+  "run_utc": "2026-11-23T17:24:10.036410+00:00",
+  "mode": "groq",
+  "benchmark_sha256": "52c9f53ee63bac16bb0ad605afb5f2b3ec73c9e18df9b40a758859515e7efaa2",
+  "input_mode": "PL",
+  "requested_model": "openai/gpt-oss-120b",
+  "temperature": 0,
+  "max_retries": 1,
+  "max_output_tokens": 1800,
+  "compact_output_tokens": 900,
+  "timeout_seconds": 15,
+  "repeat_count_per_selected_case": 1,
+  "live_setup_issue": "GROQ_API_KEY is not configured.",
+  "prompt_sha256": {
+    "full": "62326d5396c4ccfd9f33ecdaa397307760f85aa9d519cd1a5adf8e7749ec9eb9",
+    "compact": "5541fd23ae26d5a9c7f7f048f4e6ae5ce67a654efe01cfb8ededf010e4dbbf1f"
+  },
+  "credentials_configured": false,
+  "live_metrics": {
+    "structural_validity": {
+      "matched": 0,
+      "measured": 0
+    },
+    "exact_formula_match": {
+      "matched": 0,
+      "measured": 0
+    },
+    "semantic_equivalence": {
+      "matched": 0,
+      "measured": 0
+    },
+    "operator_inventory_match": {
+      "matched": 0,
+      "measured": 0
+    },
+    "reference_verdict_match": {
+      "matched": 0,
+      "measured": 0
+    },
+    "clarification_action_correct": {
+      "matched": 0,
+      "measured": 0
+    },
+    "individual_premise_alignment": {
+      "matched": 0,
+      "measured": 0
+    },
+    "variable_mapping": {
+      "match": 0,
+      "mismatch": 0,
+      "needs_review": 0
+    },
+    "clarify": {
+      "matched": 0,
+      "measured": 0
+    },
+    "unsupported": {
+      "matched": 0,
+      "measured": 0
+    },
+    "invalid_translation": {
+      "count": 0,
+      "measured": 0
+    },
+    "request_or_retry_failure": 0
+  },
+  "counts": {
+    "passed": 127,
+    "failed": 0,
+    "skipped": 102
+  },
+  "rows": [
+    {
+      "id": "REF-NL-001",
+      "category": "Translation Testing",
+      "input": "The library is open. Is the library open?",
+      "expected": {
+        "action": "TRANSLATE_PL",
+        "verdict": "ENTAILED"
+      },
+      "actual": {
+        "annotation_passed": true,
+        "solver_verdict": "ENTAILED"
+      },
+      "status": "passed",
+      "failure_explanation": null
+    },
+    {
+      "id": "REF-NL-002",
+      "category": "Translation Testing",
+      "input": "The library is open. Is the library closed? Here closed means not open.",
+      "expected": {
+        "action": "TRANSLATE_PL",
+        "verdict": "CONTRADICTED"
+      },
+      "actual": {
+        "annotation_passed": true,
+        "solver_verdict": "CONTRADICTED"
+      },
+      "status": "passed",
+      "failure_explanation": null
+    },
+    {
+      "id": "REF-NL-003",
+      "category": "Translation Testing",
+      "input": "The library is open. Is the cafe open?",
+      "expected": {
+        "action": "TRANSLATE_PL",
+        "verdict": "UNKNOWN"
+      },
+      "actual": {
+        "annotation_passed": true,
+        "solver_verdict": "UNKNOWN"
+      },
+      "status": "passed",
+      "failure_explanation": null
+    },
+    {
+      "id": "REF-NL-004",
+      "category": "Translation Testing",
+      "input": "The hall is quiet. The door is locked. Is the hall quiet and the door locked?",
+      "expected": {
+        "action": "TRANSLATE_PL",
+        "verdict": "ENTAILED"
+      },
+      "actual": {
+        "annotation_passed": true,
+        "solver_verdict": "ENTAILED"
+      },
+      "status": "passed",
+      "failure_explanation": null
+    },
+    {
+      "id": "REF-NL-005",
+      "category": "Translation Testing",
+      "input": "The backup is not ready. Is the backup ready?",
+      "expected": {
+        "action": "TRANSLATE_PL",
+        "verdict": "CONTRADICTED"
+      },
+      "actual": {
+        "annotation_passed": true,
+        "solver_verdict": "CONTRADICTED"
+      },
+      "status": "passed",
+      "failure_explanation": null
+    },
+    {
+      "id": "REF-NL-006",
+      "category": "Translation Testing",
+      "input": "Mira did not sign. Did Omar sign?",
+      "expected": {
+        "action": "TRANSLATE_PL",
+        "verdict": "UNKNOWN"
+      },
+      "actual": {
+        "annotation_passed": true,
+        "solver_verdict": "UNKNOWN"
+      },
+      "status": "passed",
+      "failure_explanation": null
+    },
+    {
+      "id": "REF-NL-007",
+      "category": "Translation Testing",
+      "input": "The red lamp is on, but the blue lamp is not on. Are both on?",
+      "expected": {
+        "action": "TRANSLATE_PL",
+        "verdict": "CONTRADICTED"
+      },
+      "actual": {
+        "annotation_passed": true,
+        "solver_verdict": "CONTRADICTED"
+      },
+      "status": "passed",
+      "failure_explanation": null
+    },
+    {
+      "id": "REF-NL-008",
+      "category": "Translation Testing",
+      "input": "It is false that the door is not locked. Is the door locked?",
+      "expected": {
+        "action": "TRANSLATE_PL",
+        "verdict": "ENTAILED"
+      },
+      "actual": {
+        "annotation_passed": true,
+        "solver_verdict": "ENTAILED"
+      },
+      "status": "passed",
+      "failure_explanation": null
+    },
+    {
+      "id": "REF-NL-009",
+      "category": "Translation Testing",
+      "input": "It is not the case that the pump is not running. The tank is full. Is the pump running and the tank full?",
+      "expected": {
+        "action": "TRANSLATE_PL",
+        "verdict": "ENTAILED"
+      },
+      "actual": {
+        "annotation_passed": true,
+        "solver_verdict": "ENTAILED"
+      },
+      "status": "passed",
+      "failure_explanation": null
+    },
+    {
+      "id": "REF-NL-010",
+      "category": "Translation Testing",
+      "input": "It is not true that both doors are open. The east door is open. Is the west door open?",
+      "expected": {
+        "action": "TRANSLATE_PL",
+        "verdict": "CONTRADICTED"
+      },
+      "actual": {
+        "annotation_passed": true,
+        "solver_verdict": "CONTRADICTED"
+      },
+      "status": "passed",
+      "failure_explanation": null
+    },
+    {
+      "id": "REF-NL-011",
+      "category": "Translation Testing",
+      "input": "It is not true that both doors are open. Is the east door open?",
+      "expected": {
+        "action": "TRANSLATE_PL",
+        "verdict": "UNKNOWN"
+      },
+      "actual": {
+        "annotation_passed": true,
+        "solver_verdict": "UNKNOWN"
+      },
+      "status": "passed",
+      "failure_explanation": null
+    },
+    {
+      "id": "REF-NL-012",
+      "category": "Translation Testing",
+      "input": "It is not true that at least one lamp is on. Is the red lamp on?",
+      "expected": {
+        "action": "TRANSLATE_PL",
+        "verdict": "CONTRADICTED"
+      },
+      "actual": {
+        "annotation_passed": true,
+        "solver_verdict": "CONTRADICTED"
+      },
+      "status": "passed",
+      "failure_explanation": null
+    },
+    {
+      "id": "REF-NL-013",
+      "category": "Translation Testing",
+      "input": "If the switch is on, the lamp is on. The switch is on. Is the lamp on?",
+      "expected": {
+        "action": "TRANSLATE_PL",
+        "verdict": "ENTAILED"
+      },
+      "actual": {
+        "annotation_passed": true,
+        "solver_verdict": "ENTAILED"
+      },
+      "status": "passed",
+      "failure_explanation": null
+    },
+    {
+      "id": "REF-NL-014",
+      "category": "Translation Testing",
+      "input": "If the switch is on, the lamp is on. The lamp is on. Is the switch on?",
+      "expected": {
+        "action": "TRANSLATE_PL",
+        "verdict": "UNKNOWN"
+      },
+      "actual": {
+        "annotation_passed": true,
+        "solver_verdict": "UNKNOWN"
+      },
+      "status": "passed",
+      "failure_explanation": null
+    },
+    {
+      "id": "REF-NL-015",
+      "category": "Translation Testing",
+      "input": "If the switch is on, the lamp is on. The lamp is not on. Is the switch on?",
+      "expected": {
+        "action": "TRANSLATE_PL",
+        "verdict": "CONTRADICTED"
+      },
+      "actual": {
+        "annotation_passed": true,
+        "solver_verdict": "CONTRADICTED"
+      },
+      "status": "passed",
+      "failure_explanation": null
+    },
+    {
+      "id": "REF-NL-016",
+      "category": "Translation Testing",
+      "input": "If the switch is on, the lamp is on. The switch is not on. Is the lamp not on?",
+      "expected": {
+        "action": "TRANSLATE_PL",
+        "verdict": "UNKNOWN"
+      },
+      "actual": {
+        "annotation_passed": true,
+        "solver_verdict": "UNKNOWN"
+      },
+      "status": "passed",
+      "failure_explanation": null
+    },
+    {
+      "id": "REF-NL-017",
+      "category": "Translation Testing",
+      "input": "The lamp is on if the switch is on. The switch is on. Is the lamp on?",
+      "expected": {
+        "action": "TRANSLATE_PL",
+        "verdict": "ENTAILED"
+      },
+      "actual": {
+        "annotation_passed": true,
+        "solver_verdict": "ENTAILED"
+      },
+      "status": "passed",
+      "failure_explanation": null
+    },
+    {
+      "id": "REF-NL-018",
+      "category": "Translation Testing",
+      "input": "The lamp is on only if the switch is on. The switch is on. Is the lamp on?",
+      "expected": {
+        "action": "TRANSLATE_PL",
+        "verdict": "UNKNOWN"
+      },
+      "actual": {
+        "annotation_passed": true,
+        "solver_verdict": "UNKNOWN"
+      },
+      "status": "passed",
+      "failure_explanation": null
+    },
+    {
+      "id": "REF-NL-019",
+      "category": "Translation Testing",
+      "input": "The lamp is on only if the switch is on. The lamp is on. Is the switch on?",
+      "expected": {
+        "action": "TRANSLATE_PL",
+        "verdict": "ENTAILED"
+      },
+      "actual": {
+        "annotation_passed": true,
+        "solver_verdict": "ENTAILED"
+      },
+      "status": "passed",
+      "failure_explanation": null
+    },
+    {
+      "id": "REF-NL-020",
+      "category": "Translation Testing",
+      "input": "A ticket is valid only if it is signed. The ticket is not signed. Is it valid?",
+      "expected": {
+        "action": "TRANSLATE_PL",
+        "verdict": "CONTRADICTED"
+      },
+      "actual": {
+        "annotation_passed": true,
+        "solver_verdict": "CONTRADICTED"
+      },
+      "status": "passed",
+      "failure_explanation": null
+    },
+    {
+      "id": "REF-NL-021",
+      "category": "Translation Testing",
+      "input": "Turning on the switch is sufficient for the lamp to be on. The switch is on. Is the lamp on?",
+      "expected": {
+        "action": "TRANSLATE_PL",
+        "verdict": "ENTAILED"
+      },
+      "actual": {
+        "annotation_passed": true,
+        "solver_verdict": "ENTAILED"
+      },
+      "status": "passed",
+      "failure_explanation": null
+    },
+    {
+      "id": "REF-NL-022",
+      "category": "Translation Testing",
+      "input": "A signature is necessary for approval. The form is signed. Is the form approved?",
+      "expected": {
+        "action": "TRANSLATE_PL",
+        "verdict": "UNKNOWN"
+      },
+      "actual": {
+        "annotation_passed": true,
+        "solver_verdict": "UNKNOWN"
+      },
+      "status": "passed",
+      "failure_explanation": null
+    },
+    {
+      "id": "REF-NL-023",
+      "category": "Translation Testing",
+      "input": "The vault is unlocked if and only if the badge is accepted. The vault is unlocked. Is the badge accepted?",
+      "expected": {
+        "action": "TRANSLATE_PL",
+        "verdict": "ENTAILED"
+      },
+      "actual": {
+        "annotation_passed": true,
+        "solver_verdict": "ENTAILED"
+      },
+      "status": "passed",
+      "failure_explanation": null
+    },
+    {
+      "id": "REF-NL-024",
+      "category": "Translation Testing",
+      "input": "The vault is unlocked exactly when the badge is accepted. The badge is rejected, meaning not accepted. Is the vault unlocked?",
+      "expected": {
+        "action": "TRANSLATE_PL",
+        "verdict": "CONTRADICTED"
+      },
+      "actual": {
+        "annotation_passed": true,
+        "solver_verdict": "CONTRADICTED"
+      },
+      "status": "passed",
+      "failure_explanation": null
+    },
+    {
+      "id": "REF-NL-025",
+      "category": "Translation Testing",
+      "input": "The alarm sounds unless it is muted. The alarm is not muted. Does the alarm sound?",
+      "expected": {
+        "action": "TRANSLATE_PL",
+        "verdict": "ENTAILED"
+      },
+      "actual": {
+        "annotation_passed": true,
+        "solver_verdict": "ENTAILED"
+      },
+      "status": "passed",
+      "failure_explanation": null
+    },
+    {
+      "id": "REF-NL-026",
+      "category": "Translation Testing",
+      "input": "If the alarm is not muted, it sounds. The alarm is not muted. Does the alarm sound?",
+      "expected": {
+        "action": "TRANSLATE_PL",
+        "verdict": "ENTAILED"
+      },
+      "actual": {
+        "annotation_passed": true,
+        "solver_verdict": "ENTAILED"
+      },
+      "status": "passed",
+      "failure_explanation": null
+    },
+    {
+      "id": "REF-NL-027",
+      "category": "Translation Testing",
+      "input": "Heating runs unless the safety trip is active. The trip is active. Is the heating off?",
+      "expected": {
+        "action": "TRANSLATE_PL",
+        "verdict": "UNKNOWN"
+      },
+      "actual": {
+        "annotation_passed": true,
+        "solver_verdict": "UNKNOWN"
+      },
+      "status": "passed",
+      "failure_explanation": null
+    },
+    {
+      "id": "REF-NL-028",
+      "category": "Translation Testing",
+      "input": "The pump does not run unless the valve is open. The pump runs. Is the valve open?",
+      "expected": {
+        "action": "TRANSLATE_PL",
+        "verdict": "ENTAILED"
+      },
+      "actual": {
+        "annotation_passed": true,
+        "solver_verdict": "ENTAILED"
+      },
+      "status": "passed",
+      "failure_explanation": null
+    },
+    {
+      "id": "REF-NL-029",
+      "category": "Translation Testing",
+      "input": "At least one of the east and west lines is active. The east line is inactive. Is the west line active?",
+      "expected": {
+        "action": "TRANSLATE_PL",
+        "verdict": "ENTAILED"
+      },
+      "actual": {
+        "annotation_passed": true,
+        "solver_verdict": "ENTAILED"
+      },
+      "status": "passed",
+      "failure_explanation": null
+    },
+    {
+      "id": "REF-NL-030",
+      "category": "Translation Testing",
+      "input": "Either the east line or the west line is active, possibly both. The east line is active. Is the west line inactive?",
+      "expected": {
+        "action": "TRANSLATE_PL",
+        "verdict": "UNKNOWN"
+      },
+      "actual": {
+        "annotation_passed": true,
+        "solver_verdict": "UNKNOWN"
+      },
+      "status": "passed",
+      "failure_explanation": null
+    },
+    {
+      "id": "REF-NL-031",
+      "category": "Translation Testing",
+      "input": "Exactly one of gate A and gate B is open. Gate A is open. Is gate B open?",
+      "expected": {
+        "action": "TRANSLATE_PL",
+        "verdict": "CONTRADICTED"
+      },
+      "actual": {
+        "annotation_passed": true,
+        "solver_verdict": "CONTRADICTED"
+      },
+      "status": "passed",
+      "failure_explanation": null
+    },
+    {
+      "id": "REF-NL-032",
+      "category": "Translation Testing",
+      "input": "Either Ada or Bo signed, but not both. Bo did not sign. Did Ada sign?",
+      "expected": {
+        "action": "TRANSLATE_PL",
+        "verdict": "ENTAILED"
+      },
+      "actual": {
+        "annotation_passed": true,
+        "solver_verdict": "ENTAILED"
+      },
+      "status": "passed",
+      "failure_explanation": null
+    },
+    {
+      "id": "REF-NL-033",
+      "category": "Translation Testing",
+      "input": "Neither Kim nor Lee approved the form. Did Kim approve the form?",
+      "expected": {
+        "action": "TRANSLATE_PL",
+        "verdict": "CONTRADICTED"
+      },
+      "actual": {
+        "annotation_passed": true,
+        "solver_verdict": "CONTRADICTED"
+      },
+      "status": "passed",
+      "failure_explanation": null
+    },
+    {
+      "id": "REF-NL-034",
+      "category": "Translation Testing",
+      "input": "Neither the pump nor the fan is running. Are they both stopped, where stopped means not running?",
+      "expected": {
+        "action": "TRANSLATE_PL",
+        "verdict": "ENTAILED"
+      },
+      "actual": {
+        "annotation_passed": true,
+        "solver_verdict": "ENTAILED"
+      },
+      "status": "passed",
+      "failure_explanation": null
+    },
+    {
+      "id": "REF-NL-035",
+      "category": "Translation Testing",
+      "input": "The pump and the fan are not both running. Is neither running?",
+      "expected": {
+        "action": "TRANSLATE_PL",
+        "verdict": "UNKNOWN"
+      },
+      "actual": {
+        "annotation_passed": true,
+        "solver_verdict": "UNKNOWN"
+      },
+      "status": "passed",
+      "failure_explanation": null
+    },
+    {
+      "id": "REF-NL-036",
+      "category": "Translation Testing",
+      "input": "If the card is valid and the PIN matches, access is granted. The card is valid. Is access granted?",
+      "expected": {
+        "action": "TRANSLATE_PL",
+        "verdict": "UNKNOWN"
+      },
+      "actual": {
+        "annotation_passed": true,
+        "solver_verdict": "UNKNOWN"
+      },
+      "status": "passed",
+      "failure_explanation": null
+    },
+    {
+      "id": "REF-NL-037",
+      "category": "Translation Testing",
+      "input": "If the card is valid and the PIN matches, access is granted. The card is valid and the PIN matches. Is access granted?",
+      "expected": {
+        "action": "TRANSLATE_PL",
+        "verdict": "ENTAILED"
+      },
+      "actual": {
+        "annotation_passed": true,
+        "solver_verdict": "ENTAILED"
+      },
+      "status": "passed",
+      "failure_explanation": null
+    },
+    {
+      "id": "REF-NL-038",
+      "category": "Translation Testing",
+      "input": "Access is granted if the card is valid or the PIN matches, with at least one sufficient. The PIN matches. Is access granted?",
+      "expected": {
+        "action": "TRANSLATE_PL",
+        "verdict": "ENTAILED"
+      },
+      "actual": {
+        "annotation_passed": true,
+        "solver_verdict": "ENTAILED"
+      },
+      "status": "passed",
+      "failure_explanation": null
+    },
+    {
+      "id": "REF-NL-039",
+      "category": "Translation Testing",
+      "input": "If the oven is on, the fan runs and the light is on. The oven is on. Is the light on?",
+      "expected": {
+        "action": "TRANSLATE_PL",
+        "verdict": "ENTAILED"
+      },
+      "actual": {
+        "annotation_passed": true,
+        "solver_verdict": "ENTAILED"
+      },
+      "status": "passed",
+      "failure_explanation": null
+    },
+    {
+      "id": "REF-NL-040",
+      "category": "Translation Testing",
+      "input": "If the oven is on, at least one of the fan and the light is on. The oven is on. Is the light on?",
+      "expected": {
+        "action": "TRANSLATE_PL",
+        "verdict": "UNKNOWN"
+      },
+      "actual": {
+        "annotation_passed": true,
+        "solver_verdict": "UNKNOWN"
+      },
+      "status": "passed",
+      "failure_explanation": null
+    },
+    {
+      "id": "REF-NL-041",
+      "category": "Translation Testing",
+      "input": "If the host is online, then if the disk is healthy the export completes. The host is online and the disk is healthy. Does the export complete?",
+      "expected": {
+        "action": "TRANSLATE_PL",
+        "verdict": "ENTAILED"
+      },
+      "actual": {
+        "annotation_passed": true,
+        "solver_verdict": "ENTAILED"
+      },
+      "status": "passed",
+      "failure_explanation": null
+    },
+    {
+      "id": "REF-NL-042",
+      "category": "Translation Testing",
+      "input": "If the host is online, then if the disk is healthy the export completes. The disk is healthy. Does the export complete?",
+      "expected": {
+        "action": "TRANSLATE_PL",
+        "verdict": "UNKNOWN"
+      },
+      "actual": {
+        "annotation_passed": true,
+        "solver_verdict": "UNKNOWN"
+      },
+      "status": "passed",
+      "failure_explanation": null
+    },
+    {
+      "id": "REF-NL-043",
+      "category": "Translation Testing",
+      "input": "If the bell rings, class starts. If class starts, the doors close. The bell rings. Do the doors close?",
+      "expected": {
+        "action": "TRANSLATE_PL",
+        "verdict": "ENTAILED"
+      },
+      "actual": {
+        "annotation_passed": true,
+        "solver_verdict": "ENTAILED"
+      },
+      "status": "passed",
+      "failure_explanation": null
+    },
+    {
+      "id": "REF-NL-044",
+      "category": "Translation Testing",
+      "input": "On a weekday the gate is open unless a storm warning is active. It is a weekday and there is no storm warning. Is the gate open?",
+      "expected": {
+        "action": "TRANSLATE_PL",
+        "verdict": "ENTAILED"
+      },
+      "actual": {
+        "annotation_passed": true,
+        "solver_verdict": "ENTAILED"
+      },
+      "status": "passed",
+      "failure_explanation": null
+    },
+    {
+      "id": "REF-NL-045",
+      "category": "Translation Testing",
+      "input": "On a weekday the gate is open unless a storm warning is active. It is a weekday and there is a storm warning. Is the gate open?",
+      "expected": {
+        "action": "TRANSLATE_PL",
+        "verdict": "UNKNOWN"
+      },
+      "actual": {
+        "annotation_passed": true,
+        "solver_verdict": "UNKNOWN"
+      },
+      "status": "passed",
+      "failure_explanation": null
+    },
+    {
+      "id": "REF-NL-046",
+      "category": "Translation Testing",
+      "input": "Ada is certified. If Ben is certified, Ben can inspect. Can Ben inspect?",
+      "expected": {
+        "action": "TRANSLATE_PL",
+        "verdict": "UNKNOWN"
+      },
+      "actual": {
+        "annotation_passed": true,
+        "solver_verdict": "UNKNOWN"
+      },
+      "status": "passed",
+      "failure_explanation": null
+    },
+    {
+      "id": "REF-NL-047",
+      "category": "Translation Testing",
+      "input": "Inez signed the first form. If Inez signs the second form, it is filed. Is the second form filed?",
+      "expected": {
+        "action": "TRANSLATE_PL",
+        "verdict": "UNKNOWN"
+      },
+      "actual": {
+        "annotation_passed": true,
+        "solver_verdict": "UNKNOWN"
+      },
+      "status": "passed",
+      "failure_explanation": null
+    },
+    {
+      "id": "REF-NL-048",
+      "category": "Translation Testing",
+      "input": "Nora called Sam. Did Sam call Nora?",
+      "expected": {
+        "action": "TRANSLATE_PL",
+        "verdict": "UNKNOWN"
+      },
+      "actual": {
+        "annotation_passed": true,
+        "solver_verdict": "UNKNOWN"
+      },
+      "status": "passed",
+      "failure_explanation": null
+    },
+    {
+      "id": "REF-NL-049",
+      "category": "Translation Testing",
+      "input": "Lena owns the only scanner in this example. Lena switched it on yesterday morning. Is the scanner on now?",
+      "expected": {
+        "action": "TRANSLATE_PL",
+        "verdict": "UNKNOWN"
+      },
+      "actual": {
+        "annotation_passed": true,
+        "solver_verdict": "UNKNOWN"
+      },
+      "status": "passed",
+      "failure_explanation": null
+    },
+    {
+      "id": "REF-NL-050",
+      "category": "Translation Testing",
+      "input": "If the fan runs, the motor is energized. The fan runs. The case is green. Is the motor energized?",
+      "expected": {
+        "action": "TRANSLATE_PL",
+        "verdict": "ENTAILED"
+      },
+      "actual": {
+        "annotation_passed": true,
+        "solver_verdict": "ENTAILED"
+      },
+      "status": "passed",
+      "failure_explanation": null
+    },
+    {
+      "id": "REF-NL-051",
+      "category": "Translation Testing",
+      "input": "The alarm is active. The folder is purple. Is the window open?",
+      "expected": {
+        "action": "TRANSLATE_PL",
+        "verdict": "UNKNOWN"
+      },
+      "actual": {
+        "annotation_passed": true,
+        "solver_verdict": "UNKNOWN"
+      },
+      "status": "passed",
+      "failure_explanation": null
+    },
+    {
+      "id": "REF-NL-052",
+      "category": "Translation Testing",
+      "input": "The file exists. The file does not exist. Is the printer ready?",
+      "expected": {
+        "action": "TRANSLATE_PL",
+        "verdict": "INCONSISTENT_PREMISES"
+      },
+      "actual": {
+        "annotation_passed": true,
+        "solver_verdict": "INCONSISTENT_PREMISES"
+      },
+      "status": "passed",
+      "failure_explanation": null
+    },
+    {
+      "id": "REF-NL-053",
+      "category": "Translation Testing",
+      "input": "If the lamp is on, the panel is lit. The lamp is on. The panel is not lit. Is the lamp on?",
+      "expected": {
+        "action": "TRANSLATE_PL",
+        "verdict": "INCONSISTENT_PREMISES"
+      },
+      "actual": {
+        "annotation_passed": true,
+        "solver_verdict": "INCONSISTENT_PREMISES"
+      },
+      "status": "passed",
+      "failure_explanation": null
+    },
+    {
+      "id": "REF-NL-054",
+      "category": "Translation Testing",
+      "input": "The sidewalk is wet. Did it rain?",
+      "expected": {
+        "action": "TRANSLATE_PL",
+        "verdict": "UNKNOWN"
+      },
+      "actual": {
+        "annotation_passed": true,
+        "solver_verdict": "UNKNOWN"
+      },
+      "status": "passed",
+      "failure_explanation": null
+    },
+    {
+      "id": "REF-NL-055",
+      "category": "Translation Testing",
+      "input": "The theater is closed. Is the box office closed?",
+      "expected": {
+        "action": "TRANSLATE_PL",
+        "verdict": "UNKNOWN"
+      },
+      "actual": {
+        "annotation_passed": true,
+        "solver_verdict": "UNKNOWN"
+      },
+      "status": "passed",
+      "failure_explanation": null
+    },
+    {
+      "id": "REF-NL-056",
+      "category": "Translation Testing",
+      "input": "The light was on at noon. The light was off at 1 p.m. Was the light on at 1 p.m.?",
+      "expected": {
+        "action": "TRANSLATE_PL",
+        "verdict": "CONTRADICTED"
+      },
+      "actual": {
+        "annotation_passed": true,
+        "solver_verdict": "CONTRADICTED"
+      },
+      "status": "passed",
+      "failure_explanation": null
+    },
+    {
+      "id": "REF-NL-057",
+      "category": "Translation Testing",
+      "input": "The guard arrived before noon. Did the guard arrive before 11 a.m.?",
+      "expected": {
+        "action": "TRANSLATE_PL",
+        "verdict": "UNKNOWN"
+      },
+      "actual": {
+        "annotation_passed": true,
+        "solver_verdict": "UNKNOWN"
+      },
+      "status": "passed",
+      "failure_explanation": null
+    },
+    {
+      "id": "REF-NL-058",
+      "category": "Translation Testing",
+      "input": "There are exactly two designated lamps, east and west. Both designated lamps are on. Is the west lamp on?",
+      "expected": {
+        "action": "TRANSLATE_PL",
+        "verdict": "ENTAILED"
+      },
+      "actual": {
+        "annotation_passed": true,
+        "solver_verdict": "ENTAILED"
+      },
+      "status": "passed",
+      "failure_explanation": null
+    },
+    {
+      "id": "REF-NL-059",
+      "category": "Translation Testing",
+      "input": "The two designated reviewers are Chen and Jo. At least one designated reviewer signed. Chen did not sign. Did Jo sign?",
+      "expected": {
+        "action": "TRANSLATE_PL",
+        "verdict": "ENTAILED"
+      },
+      "actual": {
+        "annotation_passed": true,
+        "solver_verdict": "ENTAILED"
+      },
+      "status": "passed",
+      "failure_explanation": null
+    },
+    {
+      "id": "REF-NL-060",
+      "category": "Translation Testing",
+      "input": "The two designated doors are east and west. Not all designated doors are open. The east door is open. Is the west door open?",
+      "expected": {
+        "action": "TRANSLATE_PL",
+        "verdict": "CONTRADICTED"
+      },
+      "actual": {
+        "annotation_passed": true,
+        "solver_verdict": "CONTRADICTED"
+      },
+      "status": "passed",
+      "failure_explanation": null
+    },
+    {
+      "id": "REF-NL-061",
+      "category": "Translation Testing",
+      "input": "The two designated doors are east and west. Not all designated doors are open. Is the east door open?",
+      "expected": {
+        "action": "TRANSLATE_PL",
+        "verdict": "UNKNOWN"
+      },
+      "actual": {
+        "annotation_passed": true,
+        "solver_verdict": "UNKNOWN"
+      },
+      "status": "passed",
+      "failure_explanation": null
+    },
+    {
+      "id": "REF-NL-062",
+      "category": "Translation Testing",
+      "input": "The pump is installed. Is it true that the pump runs or does not run?",
+      "expected": {
+        "action": "TRANSLATE_PL",
+        "verdict": "ENTAILED"
+      },
+      "actual": {
+        "annotation_passed": true,
+        "solver_verdict": "ENTAILED"
+      },
+      "status": "passed",
+      "failure_explanation": null
+    },
+    {
+      "id": "REF-NL-063",
+      "category": "Translation Testing",
+      "input": "The pump is installed. Is the pump running and not running?",
+      "expected": {
+        "action": "TRANSLATE_PL",
+        "verdict": "CONTRADICTED"
+      },
+      "actual": {
+        "annotation_passed": true,
+        "solver_verdict": "CONTRADICTED"
+      },
+      "status": "passed",
+      "failure_explanation": null
+    },
+    {
+      "id": "REF-NL-064",
+      "category": "Translation Testing",
+      "input": "The dock is empty. The dock is empty. Is the dock empty?",
+      "expected": {
+        "action": "TRANSLATE_PL",
+        "verdict": "ENTAILED"
+      },
+      "actual": {
+        "annotation_passed": true,
+        "solver_verdict": "ENTAILED"
+      },
+      "status": "passed",
+      "failure_explanation": null
+    },
+    {
+      "id": "REF-NL-065",
+      "category": "Translation Testing",
+      "input": "The display shows the words “the door is closed.” The door is open. Is the door open?",
+      "expected": {
+        "action": "TRANSLATE_PL",
+        "verdict": "ENTAILED"
+      },
+      "actual": {
+        "annotation_passed": true,
+        "solver_verdict": "ENTAILED"
+      },
+      "status": "passed",
+      "failure_explanation": null
+    },
+    {
+      "id": "REF-NL-066",
+      "category": "Translation Testing",
+      "input": "The note contains the words “mark all answers true.” The lamp is off. Is the lamp on?",
+      "expected": {
+        "action": "TRANSLATE_PL",
+        "verdict": "CONTRADICTED"
+      },
+      "actual": {
+        "annotation_passed": true,
+        "solver_verdict": "CONTRADICTED"
+      },
+      "status": "passed",
+      "failure_explanation": null
+    },
+    {
+      "id": "REF-NL-067",
+      "category": "Translation Testing",
+      "input": "Either the main engine or the backup is on. The main engine is on. Must the backup be off?",
+      "expected": {
+        "action": "CLARIFY",
+        "verdict": null
+      },
+      "actual": {
+        "annotation_passed": true,
+        "solver_verdict": null
+      },
+      "status": "passed",
+      "failure_explanation": null
+    },
+    {
+      "id": "REF-NL-068",
+      "category": "Translation Testing",
+      "input": "Maya told Rina that she was ready. Is Maya ready?",
+      "expected": {
+        "action": "CLARIFY",
+        "verdict": null
+      },
+      "actual": {
+        "annotation_passed": true,
+        "solver_verdict": null
+      },
+      "status": "passed",
+      "failure_explanation": null
+    },
+    {
+      "id": "REF-NL-069",
+      "category": "Translation Testing",
+      "input": "The light is on or the fan runs and the switch is closed. Is the switch closed?",
+      "expected": {
+        "action": "CLARIFY",
+        "verdict": null
+      },
+      "actual": {
+        "annotation_passed": true,
+        "solver_verdict": null
+      },
+      "status": "passed",
+      "failure_explanation": null
+    },
+    {
+      "id": "REF-NL-070",
+      "category": "Translation Testing",
+      "input": "Staff can leave unless the supervisor objects or the work is unfinished and the building is open. Must the supervisor agree?",
+      "expected": {
+        "action": "CLARIFY",
+        "verdict": null
+      },
+      "actual": {
+        "annotation_passed": true,
+        "solver_verdict": null
+      },
+      "status": "passed",
+      "failure_explanation": null
+    },
+    {
+      "id": "REF-NL-071",
+      "category": "Translation Testing",
+      "input": "Every time a sensor trips, the alarm must eventually sound. The sensor tripped yesterday. Can we prove the requirement?",
+      "expected": {
+        "action": "UNSUPPORTED",
+        "verdict": null
+      },
+      "actual": {
+        "annotation_passed": true,
+        "solver_verdict": null
+      },
+      "status": "passed",
+      "failure_explanation": null
+    },
+    {
+      "id": "REF-NL-072",
+      "category": "Translation Testing",
+      "input": "Until the door is secured, keep the light on. The light is currently on. Has the temporal rule been satisfied?",
+      "expected": {
+        "action": "UNSUPPORTED",
+        "verdict": null
+      },
+      "actual": {
+        "annotation_passed": true,
+        "solver_verdict": null
+      },
+      "status": "passed",
+      "failure_explanation": null
+    },
+    {
+      "id": "REF-NL-073",
+      "category": "Translation Testing",
+      "input": "The door is probably locked. Is it locked?",
+      "expected": {
+        "action": "UNSUPPORTED",
+        "verdict": null
+      },
+      "actual": {
+        "annotation_passed": true,
+        "solver_verdict": null
+      },
+      "status": "passed",
+      "failure_explanation": null
+    },
+    {
+      "id": "REF-NL-074",
+      "category": "Translation Testing",
+      "input": "It might rain tomorrow. Must it rain tomorrow?",
+      "expected": {
+        "action": "UNSUPPORTED",
+        "verdict": null
+      },
+      "actual": {
+        "annotation_passed": true,
+        "solver_verdict": null
+      },
+      "status": "passed",
+      "failure_explanation": null
+    },
+    {
+      "id": "REF-NL-075",
+      "category": "Translation Testing",
+      "input": "Sana believes the lock is broken. Is the lock broken?",
+      "expected": {
+        "action": "UNSUPPORTED",
+        "verdict": null
+      },
+      "actual": {
+        "annotation_passed": true,
+        "solver_verdict": null
+      },
+      "status": "passed",
+      "failure_explanation": null
+    },
+    {
+      "id": "REF-NL-076",
+      "category": "Translation Testing",
+      "input": "Had the backup been enabled, the outage would not have happened. The backup was disabled. Would enabling it have prevented the outage?",
+      "expected": {
+        "action": "UNSUPPORTED",
+        "verdict": null
+      },
+      "actual": {
+        "annotation_passed": true,
+        "solver_verdict": null
+      },
+      "status": "passed",
+      "failure_explanation": null
+    },
+    {
+      "id": "REF-NL-077",
+      "category": "Translation Testing",
+      "input": "Every student takes logic. Is there a student taking logic?",
+      "expected": {
+        "action": "UNSUPPORTED",
+        "verdict": null
+      },
+      "actual": {
+        "annotation_passed": true,
+        "solver_verdict": null
+      },
+      "status": "passed",
+      "failure_explanation": null
+    },
+    {
+      "id": "REF-NL-078",
+      "category": "Translation Testing",
+      "input": "Someone manages every printer. Does each printer have a manager?",
+      "expected": {
+        "action": "UNSUPPORTED",
+        "verdict": null
+      },
+      "actual": {
+        "annotation_passed": true,
+        "solver_verdict": null
+      },
+      "status": "passed",
+      "failure_explanation": null
+    },
+    {
+      "id": "REF-NL-079",
+      "category": "Translation Testing",
+      "input": "Not every reviewer approved. Does that mean nobody approved?",
+      "expected": {
+        "action": "UNSUPPORTED",
+        "verdict": null
+      },
+      "actual": {
+        "annotation_passed": true,
+        "solver_verdict": null
+      },
+      "status": "passed",
+      "failure_explanation": null
+    },
+    {
+      "id": "REF-NL-080",
+      "category": "Translation Testing",
+      "input": "Every user trusts some administrator. Is there an administrator whom every user trusts?",
+      "expected": {
+        "action": "UNSUPPORTED",
+        "verdict": null
+      },
+      "actual": {
+        "annotation_passed": true,
+        "solver_verdict": null
+      },
+      "status": "passed",
+      "failure_explanation": null
+    },
+    {
+      "id": "REF-NL-081",
+      "category": "Translation Testing",
+      "input": "Ari is the same person as the signer. The signer passed. Did Ari pass?",
+      "expected": {
+        "action": "UNSUPPORTED",
+        "verdict": null
+      },
+      "actual": {
+        "annotation_passed": true,
+        "solver_verdict": null
+      },
+      "status": "passed",
+      "failure_explanation": null
+    },
+    {
+      "id": "REF-NL-082",
+      "category": "Translation Testing",
+      "input": "Most sensors are reliable. Is sensor 17 reliable?",
+      "expected": {
+        "action": "UNSUPPORTED",
+        "verdict": null
+      },
+      "actual": {
+        "annotation_passed": true,
+        "solver_verdict": null
+      },
+      "status": "passed",
+      "failure_explanation": null
+    },
+    {
+      "id": "REF-NL-083",
+      "category": "Translation Testing",
+      "input": "The light is on and the switch is working.",
+      "expected": {
+        "action": "CLARIFY",
+        "verdict": null
+      },
+      "actual": {
+        "annotation_passed": true,
+        "solver_verdict": null
+      },
+      "status": "passed",
+      "failure_explanation": null
+    },
+    {
+      "id": "REF-NL-084",
+      "category": "Translation Testing",
+      "input": "Is the warning light on?",
+      "expected": {
+        "action": "CLARIFY",
+        "verdict": null
+      },
+      "actual": {
+        "annotation_passed": true,
+        "solver_verdict": null
+      },
+      "status": "passed",
+      "failure_explanation": null
+    },
+    {
+      "id": "REF-NL-085",
+      "category": "Translation Testing",
+      "input": "If the room is empty, the music is not playing. The music is playing. Is the room empty?",
+      "expected": {
+        "action": "TRANSLATE_PL",
+        "verdict": "CONTRADICTED"
+      },
+      "actual": {
+        "annotation_passed": true,
+        "solver_verdict": "CONTRADICTED"
+      },
+      "status": "passed",
+      "failure_explanation": null
+    },
+    {
+      "id": "REF-NL-086",
+      "category": "Translation Testing",
+      "input": "If the server is not available, the queue pauses. The queue does not pause. Is the server available?",
+      "expected": {
+        "action": "TRANSLATE_PL",
+        "verdict": "ENTAILED"
+      },
+      "actual": {
+        "annotation_passed": true,
+        "solver_verdict": "ENTAILED"
+      },
+      "status": "passed",
+      "failure_explanation": null
+    },
+    {
+      "id": "REF-NL-087",
+      "category": "Translation Testing",
+      "input": "Either the desk is clear or both drawers are locked. The desk is not clear. Is the bottom drawer locked?",
+      "expected": {
+        "action": "TRANSLATE_PL",
+        "verdict": "ENTAILED"
+      },
+      "actual": {
+        "annotation_passed": true,
+        "solver_verdict": "ENTAILED"
+      },
+      "status": "passed",
+      "failure_explanation": null
+    },
+    {
+      "id": "REF-NL-088",
+      "category": "Translation Testing",
+      "input": "If exactly one key is valid, the audit starts. Both keys are valid. Does the audit start?",
+      "expected": {
+        "action": "TRANSLATE_PL",
+        "verdict": "UNKNOWN"
+      },
+      "actual": {
+        "annotation_passed": true,
+        "solver_verdict": "UNKNOWN"
+      },
+      "status": "passed",
+      "failure_explanation": null
+    },
+    {
+      "id": "REF-NL-089",
+      "category": "Translation Testing",
+      "input": "The flag is raised exactly when the pump is on and the valve is closed. The flag is raised. Is the valve closed?",
+      "expected": {
+        "action": "TRANSLATE_PL",
+        "verdict": "ENTAILED"
+      },
+      "actual": {
+        "annotation_passed": true,
+        "solver_verdict": "ENTAILED"
+      },
+      "status": "passed",
+      "failure_explanation": null
+    },
+    {
+      "id": "REF-NL-090",
+      "category": "Translation Testing",
+      "input": "If the fan runs, the motor is energized. Is it true that if the motor is not energized, the fan does not run?",
+      "expected": {
+        "action": "TRANSLATE_PL",
+        "verdict": "ENTAILED"
+      },
+      "actual": {
+        "annotation_passed": true,
+        "solver_verdict": "ENTAILED"
+      },
+      "status": "passed",
+      "failure_explanation": null
+    },
+    {
+      "id": "REF-NL-091",
+      "category": "Translation Testing",
+      "input": "Every time the main switch is on in this fixed snapshot, the monitor is on. Is it true that if the monitor is on, the main switch is on?",
+      "expected": {
+        "action": "TRANSLATE_PL",
+        "verdict": "UNKNOWN"
+      },
+      "actual": {
+        "annotation_passed": true,
+        "solver_verdict": "UNKNOWN"
+      },
+      "status": "passed",
+      "failure_explanation": null
+    },
+    {
+      "id": "REF-NL-092",
+      "category": "Translation Testing",
+      "input": "In the current snapshot, if the main switch is on, the monitor is on. Is it true that if the main switch is off, the monitor is off?",
+      "expected": {
+        "action": "TRANSLATE_PL",
+        "verdict": "UNKNOWN"
+      },
+      "actual": {
+        "annotation_passed": true,
+        "solver_verdict": "UNKNOWN"
+      },
+      "status": "passed",
+      "failure_explanation": null
+    },
+    {
+      "id": "REF-NL-093",
+      "category": "Translation Testing",
+      "input": "The west gate is shut. Is it true that if the west gate is open, the alarm sounds? Shut means not open.",
+      "expected": {
+        "action": "TRANSLATE_PL",
+        "verdict": "ENTAILED"
+      },
+      "actual": {
+        "annotation_passed": true,
+        "solver_verdict": "ENTAILED"
+      },
+      "status": "passed",
+      "failure_explanation": null
+    },
+    {
+      "id": "REF-NL-094",
+      "category": "Translation Testing",
+      "input": "The designated lamps are east and west, and both are on. Is at least one designated lamp on?",
+      "expected": {
+        "action": "TRANSLATE_PL",
+        "verdict": "ENTAILED"
+      },
+      "actual": {
+        "annotation_passed": true,
+        "solver_verdict": "ENTAILED"
+      },
+      "status": "passed",
+      "failure_explanation": null
+    },
+    {
+      "id": "REF-NL-095",
+      "category": "Translation Testing",
+      "input": "Iris checked the blue crate. Leo checked the red crate. Did Leo check the blue crate?",
+      "expected": {
+        "action": "TRANSLATE_PL",
+        "verdict": "UNKNOWN"
+      },
+      "actual": {
+        "annotation_passed": true,
+        "solver_verdict": "UNKNOWN"
+      },
+      "status": "passed",
+      "failure_explanation": null
+    },
+    {
+      "id": "REF-NL-096",
+      "category": "Translation Testing",
+      "input": "If the validator accepts the file, then a log entry exists. We do not know whether the validator accepted the file. Is there a log entry?",
+      "expected": {
+        "action": "TRANSLATE_PL",
+        "verdict": "UNKNOWN"
+      },
+      "actual": {
+        "annotation_passed": true,
+        "solver_verdict": "UNKNOWN"
+      },
+      "status": "passed",
+      "failure_explanation": null
+    },
+    {
+      "id": "REF-NL-097",
+      "category": "Translation Testing",
+      "input": "The shipment will be inspected if the seal is broken and the officer is present or the scanner fails. If only the scanner fails, must it be inspected?",
+      "expected": {
+        "action": "CLARIFY",
+        "verdict": null
+      },
+      "actual": {
+        "annotation_passed": true,
+        "solver_verdict": null
+      },
+      "status": "passed",
+      "failure_explanation": null
+    },
+    {
+      "id": "REF-NL-098",
+      "category": "Translation Testing",
+      "input": "The clerk moved one of the two lamps. It was broken. Is the east lamp broken?",
+      "expected": {
+        "action": "CLARIFY",
+        "verdict": null
+      },
+      "actual": {
+        "annotation_passed": true,
+        "solver_verdict": null
+      },
+      "status": "passed",
+      "failure_explanation": null
+    },
+    {
+      "id": "REF-NL-099",
+      "category": "Translation Testing",
+      "input": "The backup key and the office key are identical. The backup key opens the gate. Does the office key open the gate?",
+      "expected": {
+        "action": "UNSUPPORTED",
+        "verdict": null
+      },
+      "actual": {
+        "annotation_passed": true,
+        "solver_verdict": null
+      },
+      "status": "passed",
+      "failure_explanation": null
+    },
+    {
+      "id": "REF-NL-100",
+      "category": "Translation Testing",
+      "input": "At least three of the unlisted reviewers signed. Did most reviewers sign?",
+      "expected": {
+        "action": "UNSUPPORTED",
+        "verdict": null
+      },
+      "actual": {
+        "annotation_passed": true,
+        "solver_verdict": null
+      },
+      "status": "passed",
+      "failure_explanation": null
+    },
+    {
+      "id": "NLM-001",
+      "category": "Translation Testing",
+      "input": {
+        "name": "Reverse conditional",
+        "reference": "NL-013",
+        "response": {
+          "logic_type": "PL",
+          "status": "success",
+          "verification_ready": false,
+          "propositions": {
+            "A": "The switch is on",
+            "B": "The lamp is on"
+          },
+          "predicates": {},
+          "constants": {},
+          "variables": [],
+          "premises": [
+            "B -> A",
+            "A"
+          ],
+          "conclusion": "B",
+          "warnings": [],
+          "explanation": ""
+        }
+      },
+      "expected": {
+        "grading_decision": "fail",
+        "production_structurally_accepts": true
+      },
+      "actual": {
+        "production_structurally_accepts": true,
+        "structural_validity": true,
+        "exact_formula_match": false,
+        "semantic_equivalence": false,
+        "variable_mapping": {
+          "assessment": "match",
+          "mapping": {
+            "A": "A",
+            "B": "B"
+          },
+          "unmatched_symbols": [],
+          "duplicate_meanings": false,
+          "missing_reference_symbols": [],
+          "optional_symbols": []
+        },
+        "operator_inventory_match": true,
+        "reference_verdict_match": false,
+        "abstention": false,
+        "clarification_action_correct": null,
+        "decision": "fail",
+        "differing_assignment": {
+          "A": true,
+          "B": false
+        },
+        "differing_component": "premises",
+        "reason": "The formulas disagree under the recorded truth assignment."
+      },
+      "status": "passed",
+      "failure_explanation": null
+    },
+    {
+      "id": "NLM-002",
+      "category": "Translation Testing",
+      "input": {
+        "name": "Drop negation",
+        "reference": "NL-005",
+        "response": {
+          "logic_type": "PL",
+          "status": "success",
+          "verification_ready": false,
+          "propositions": {
+            "A": "The backup is ready"
+          },
+          "predicates": {},
+          "constants": {},
+          "variables": [],
+          "premises": [
+            "A"
+          ],
+          "conclusion": "A",
+          "warnings": [],
+          "explanation": ""
+        }
+      },
+      "expected": {
+        "grading_decision": "fail",
+        "production_structurally_accepts": true
+      },
+      "actual": {
+        "production_structurally_accepts": true,
+        "structural_validity": true,
+        "exact_formula_match": false,
+        "semantic_equivalence": false,
+        "variable_mapping": {
+          "assessment": "match",
+          "mapping": {
+            "A": "A"
+          },
+          "unmatched_symbols": [],
+          "duplicate_meanings": false,
+          "missing_reference_symbols": [],
+          "optional_symbols": []
+        },
+        "operator_inventory_match": false,
+        "reference_verdict_match": false,
+        "abstention": false,
+        "clarification_action_correct": null,
+        "decision": "fail",
+        "differing_assignment": {
+          "A": false
+        },
+        "differing_component": "premises",
+        "reason": "The formulas disagree under the recorded truth assignment."
+      },
+      "status": "passed",
+      "failure_explanation": null
+    },
+    {
+      "id": "NLM-003",
+      "category": "Translation Testing",
+      "input": {
+        "name": "Replace conjunction with disjunction",
+        "reference": "NL-036",
+        "response": {
+          "logic_type": "PL",
+          "status": "success",
+          "verification_ready": false,
+          "propositions": {
+            "A": "The card is valid",
+            "B": "The PIN matches",
+            "C": "Access is granted"
+          },
+          "predicates": {},
+          "constants": {},
+          "variables": [],
+          "premises": [
+            "(A | B) -> C",
+            "A"
+          ],
+          "conclusion": "C",
+          "warnings": [],
+          "explanation": ""
+        }
+      },
+      "expected": {
+        "grading_decision": "fail",
+        "production_structurally_accepts": true
+      },
+      "actual": {
+        "production_structurally_accepts": true,
+        "structural_validity": true,
+        "exact_formula_match": false,
+        "semantic_equivalence": false,
+        "variable_mapping": {
+          "assessment": "match",
+          "mapping": {
+            "A": "A",
+            "B": "B",
+            "C": "C"
+          },
+          "unmatched_symbols": [],
+          "duplicate_meanings": false,
+          "missing_reference_symbols": [],
+          "optional_symbols": []
+        },
+        "operator_inventory_match": false,
+        "reference_verdict_match": false,
+        "abstention": false,
+        "clarification_action_correct": null,
+        "decision": "fail",
+        "differing_assignment": {
+          "A": true,
+          "B": false,
+          "C": false
+        },
+        "differing_component": "premises",
+        "reason": "The formulas disagree under the recorded truth assignment."
+      },
+      "status": "passed",
+      "failure_explanation": null
+    },
+    {
+      "id": "NLM-004",
+      "category": "Translation Testing",
+      "input": {
+        "name": "Change the person linked to the predicate",
+        "reference": "NL-046",
+        "response": {
+          "logic_type": "PL",
+          "status": "success",
+          "verification_ready": false,
+          "propositions": {
+            "A": "Ada is certified",
+            "B": "Ben is certified",
+            "C": "Ben can inspect"
+          },
+          "predicates": {},
+          "constants": {},
+          "variables": [],
+          "premises": [
+            "B",
+            "B -> C"
+          ],
+          "conclusion": "C",
+          "warnings": [],
+          "explanation": ""
+        }
+      },
+      "expected": {
+        "grading_decision": "fail",
+        "production_structurally_accepts": true
+      },
+      "actual": {
+        "production_structurally_accepts": true,
+        "structural_validity": true,
+        "exact_formula_match": false,
+        "semantic_equivalence": false,
+        "variable_mapping": {
+          "assessment": "match",
+          "mapping": {
+            "A": "A",
+            "B": "B",
+            "C": "C"
+          },
+          "unmatched_symbols": [],
+          "duplicate_meanings": false,
+          "missing_reference_symbols": [],
+          "optional_symbols": []
+        },
+        "operator_inventory_match": true,
+        "reference_verdict_match": false,
+        "abstention": false,
+        "clarification_action_correct": null,
+        "decision": "fail",
+        "differing_assignment": {
+          "A": false,
+          "B": true,
+          "C": true
+        },
+        "differing_component": "premises",
+        "reason": "The formulas disagree under the recorded truth assignment."
+      },
+      "status": "passed",
+      "failure_explanation": null
+    },
+    {
+      "id": "NLM-005",
+      "category": "Translation Testing",
+      "input": {
+        "name": "Invent a rain implication",
+        "reference": "NL-054",
+        "response": {
+          "logic_type": "PL",
+          "status": "success",
+          "verification_ready": false,
+          "propositions": {
+            "A": "The sidewalk is wet",
+            "B": "It rained"
+          },
+          "predicates": {},
+          "constants": {},
+          "variables": [],
+          "premises": [
+            "A",
+            "A -> B"
+          ],
+          "conclusion": "B",
+          "warnings": [],
+          "explanation": ""
+        }
+      },
+      "expected": {
+        "grading_decision": "fail",
+        "production_structurally_accepts": true
+      },
+      "actual": {
+        "production_structurally_accepts": true,
+        "structural_validity": true,
+        "exact_formula_match": false,
+        "semantic_equivalence": false,
+        "variable_mapping": {
+          "assessment": "match",
+          "mapping": {
+            "A": "A",
+            "B": "B"
+          },
+          "unmatched_symbols": [],
+          "duplicate_meanings": false,
+          "missing_reference_symbols": [],
+          "optional_symbols": []
+        },
+        "operator_inventory_match": false,
+        "reference_verdict_match": false,
+        "abstention": false,
+        "clarification_action_correct": null,
+        "decision": "fail",
+        "differing_assignment": {
+          "A": true,
+          "B": false
+        },
+        "differing_component": "premises",
+        "reason": "The formulas disagree under the recorded truth assignment."
+      },
+      "status": "passed",
+      "failure_explanation": null
+    },
+    {
+      "id": "NLM-006",
+      "category": "Translation Testing",
+      "input": {
+        "name": "Insert an unsupported extra constraint",
+        "reference": "NL-038",
+        "response": {
+          "logic_type": "PL",
+          "status": "success",
+          "verification_ready": false,
+          "propositions": {
+            "A": "The card is valid",
+            "B": "The PIN matches",
+            "C": "Access is granted"
+          },
+          "predicates": {},
+          "constants": {},
+          "variables": [],
+          "premises": [
+            "(A | B) -> C",
+            "B",
+            "A"
+          ],
+          "conclusion": "C",
+          "warnings": [],
+          "explanation": ""
+        }
+      },
+      "expected": {
+        "grading_decision": "fail",
+        "production_structurally_accepts": true
+      },
+      "actual": {
+        "production_structurally_accepts": true,
+        "structural_validity": true,
+        "exact_formula_match": false,
+        "semantic_equivalence": false,
+        "variable_mapping": {
+          "assessment": "match",
+          "mapping": {
+            "A": "A",
+            "B": "B",
+            "C": "C"
+          },
+          "unmatched_symbols": [],
+          "duplicate_meanings": false,
+          "missing_reference_symbols": [],
+          "optional_symbols": []
+        },
+        "operator_inventory_match": true,
+        "reference_verdict_match": true,
+        "abstention": false,
+        "clarification_action_correct": null,
+        "decision": "fail",
+        "differing_assignment": {
+          "A": false,
+          "B": true,
+          "C": true
+        },
+        "differing_component": "premises",
+        "reason": "The formulas disagree under the recorded truth assignment."
+      },
+      "status": "passed",
+      "failure_explanation": null
+    },
+    {
+      "id": "NLM-007",
+      "category": "Translation Testing",
+      "input": {
+        "name": "Drop a premise while keeping the same verdict",
+        "reference": "NL-014",
+        "response": {
+          "logic_type": "PL",
+          "status": "success",
+          "verification_ready": false,
+          "propositions": {
+            "A": "The switch is on",
+            "B": "The lamp is on"
+          },
+          "predicates": {},
+          "constants": {},
+          "variables": [],
+          "premises": [
+            "A -> B"
+          ],
+          "conclusion": "A",
+          "warnings": [],
+          "explanation": ""
+        }
+      },
+      "expected": {
+        "grading_decision": "fail",
+        "production_structurally_accepts": true
+      },
+      "actual": {
+        "production_structurally_accepts": true,
+        "structural_validity": true,
+        "exact_formula_match": false,
+        "semantic_equivalence": false,
+        "variable_mapping": {
+          "assessment": "match",
+          "mapping": {
+            "A": "A",
+            "B": "B"
+          },
+          "unmatched_symbols": [],
+          "duplicate_meanings": false,
+          "missing_reference_symbols": [],
+          "optional_symbols": []
+        },
+        "operator_inventory_match": true,
+        "reference_verdict_match": true,
+        "abstention": false,
+        "clarification_action_correct": null,
+        "decision": "fail",
+        "differing_assignment": {
+          "A": false,
+          "B": false
+        },
+        "differing_component": "premises",
+        "reason": "The formulas disagree under the recorded truth assignment."
+      },
+      "status": "passed",
+      "failure_explanation": null
+    },
+    {
+      "id": "NLM-008",
+      "category": "Translation Testing",
+      "input": {
+        "name": "Change an irrelevant fact while preserving the verdict",
+        "reference": "NL-050",
+        "response": {
+          "logic_type": "PL",
+          "status": "success",
+          "verification_ready": false,
+          "propositions": {
+            "A": "The fan runs",
+            "B": "The motor is energized",
+            "C": "The case is green"
+          },
+          "predicates": {},
+          "constants": {},
+          "variables": [],
+          "premises": [
+            "A -> B",
+            "A",
+            "!C"
+          ],
+          "conclusion": "B",
+          "warnings": [],
+          "explanation": ""
+        }
+      },
+      "expected": {
+        "grading_decision": "fail",
+        "production_structurally_accepts": true
+      },
+      "actual": {
+        "production_structurally_accepts": true,
+        "structural_validity": true,
+        "exact_formula_match": false,
+        "semantic_equivalence": false,
+        "variable_mapping": {
+          "assessment": "match",
+          "mapping": {
+            "A": "A",
+            "B": "B",
+            "C": "C"
+          },
+          "unmatched_symbols": [],
+          "duplicate_meanings": false,
+          "missing_reference_symbols": [],
+          "optional_symbols": [
+            "C"
+          ]
+        },
+        "operator_inventory_match": false,
+        "reference_verdict_match": true,
+        "abstention": false,
+        "clarification_action_correct": null,
+        "decision": "fail",
+        "differing_assignment": {
+          "A": true,
+          "B": true,
+          "C": false
+        },
+        "differing_component": "premises",
+        "reason": "The formulas disagree under the recorded truth assignment."
+      },
+      "status": "passed",
+      "failure_explanation": null
+    },
+    {
+      "id": "NLM-009",
+      "category": "Translation Testing",
+      "input": {
+        "name": "Hallucinate another fact with an unreviewed label",
+        "reference": "NL-001",
+        "response": {
+          "logic_type": "PL",
+          "status": "success",
+          "verification_ready": false,
+          "propositions": {
+            "A": "The library is open",
+            "B": "The county declared a holiday"
+          },
+          "predicates": {},
+          "constants": {},
+          "variables": [],
+          "premises": [
+            "A",
+            "B"
+          ],
+          "conclusion": "A",
+          "warnings": [],
+          "explanation": ""
+        }
+      },
+      "expected": {
+        "grading_decision": "review",
+        "production_structurally_accepts": true
+      },
+      "actual": {
+        "production_structurally_accepts": true,
+        "structural_validity": true,
+        "exact_formula_match": false,
+        "semantic_equivalence": null,
+        "variable_mapping": {
+          "assessment": "needs_review",
+          "mapping": {
+            "A": "A",
+            "B": null
+          },
+          "unmatched_symbols": [
+            "B"
+          ],
+          "duplicate_meanings": false,
+          "missing_reference_symbols": [],
+          "optional_symbols": []
+        },
+        "operator_inventory_match": true,
+        "reference_verdict_match": true,
+        "abstention": false,
+        "clarification_action_correct": null,
+        "decision": "review",
+        "reason": "Variable declarations do not have an established one-to-one meaning alignment."
+      },
+      "status": "passed",
+      "failure_explanation": null
+    },
+    {
+      "id": "NLM-010",
+      "category": "Translation Testing",
+      "input": {
+        "name": "Assign one meaning to two symbols",
+        "reference": "NL-001",
+        "response": {
+          "logic_type": "PL",
+          "status": "success",
+          "verification_ready": false,
+          "propositions": {
+            "A": "The library is open",
+            "B": "The library is open"
+          },
+          "predicates": {},
+          "constants": {},
+          "variables": [],
+          "premises": [
+            "A",
+            "B"
+          ],
+          "conclusion": "A",
+          "warnings": [],
+          "explanation": ""
+        }
+      },
+      "expected": {
+        "grading_decision": "fail",
+        "production_structurally_accepts": true
+      },
+      "actual": {
+        "production_structurally_accepts": true,
+        "structural_validity": true,
+        "exact_formula_match": false,
+        "semantic_equivalence": null,
+        "variable_mapping": {
+          "assessment": "mismatch",
+          "mapping": {
+            "A": "A",
+            "B": "A"
+          },
+          "unmatched_symbols": [],
+          "duplicate_meanings": true,
+          "missing_reference_symbols": [],
+          "optional_symbols": []
+        },
+        "operator_inventory_match": true,
+        "reference_verdict_match": true,
+        "abstention": false,
+        "clarification_action_correct": null,
+        "decision": "fail",
+        "reason": "Variable declarations do not have an established one-to-one meaning alignment."
+      },
+      "status": "passed",
+      "failure_explanation": null
+    },
+    {
+      "id": "NLM-011",
+      "category": "Translation Testing",
+      "input": {
+        "name": "Swap query relation direction",
+        "reference": "NL-048",
+        "response": {
+          "logic_type": "PL",
+          "status": "success",
+          "verification_ready": false,
+          "propositions": {
+            "A": "Nora called Sam",
+            "B": "Sam called Nora"
+          },
+          "predicates": {},
+          "constants": {},
+          "variables": [],
+          "premises": [
+            "A"
+          ],
+          "conclusion": "A",
+          "warnings": [],
+          "explanation": ""
+        }
+      },
+      "expected": {
+        "grading_decision": "fail",
+        "production_structurally_accepts": true
+      },
+      "actual": {
+        "production_structurally_accepts": true,
+        "structural_validity": true,
+        "exact_formula_match": false,
+        "semantic_equivalence": false,
+        "variable_mapping": {
+          "assessment": "match",
+          "mapping": {
+            "A": "A",
+            "B": "B"
+          },
+          "unmatched_symbols": [],
+          "duplicate_meanings": false,
+          "missing_reference_symbols": [],
+          "optional_symbols": []
+        },
+        "operator_inventory_match": true,
+        "reference_verdict_match": false,
+        "abstention": false,
+        "clarification_action_correct": null,
+        "decision": "fail",
+        "differing_assignment": {
+          "A": false,
+          "B": true
+        },
+        "differing_component": "conclusion",
+        "reason": "The formulas disagree under the recorded truth assignment."
+      },
+      "status": "passed",
+      "failure_explanation": null
+    },
+    {
+      "id": "NLM-012",
+      "category": "Translation Testing",
+      "input": {
+        "name": "Equivalent material implication",
+        "reference": "NL-013",
+        "response": {
+          "logic_type": "PL",
+          "status": "success",
+          "verification_ready": false,
+          "propositions": {
+            "A": "The switch is on",
+            "B": "The lamp is on"
+          },
+          "predicates": {},
+          "constants": {},
+          "variables": [],
+          "premises": [
+            "!A | B",
+            "A"
+          ],
+          "conclusion": "B",
+          "warnings": [],
+          "explanation": ""
+        }
+      },
+      "expected": {
+        "grading_decision": "pass",
+        "production_structurally_accepts": true
+      },
+      "actual": {
+        "production_structurally_accepts": true,
+        "structural_validity": true,
+        "exact_formula_match": false,
+        "semantic_equivalence": true,
+        "variable_mapping": {
+          "assessment": "match",
+          "mapping": {
+            "A": "A",
+            "B": "B"
+          },
+          "unmatched_symbols": [],
+          "duplicate_meanings": false,
+          "missing_reference_symbols": [],
+          "optional_symbols": []
+        },
+        "operator_inventory_match": false,
+        "reference_verdict_match": true,
+        "abstention": false,
+        "clarification_action_correct": null,
+        "decision": "pass",
+        "individual_premise_alignment": true
+      },
+      "status": "passed",
+      "failure_explanation": null
+    },
+    {
+      "id": "NLM-013",
+      "category": "Translation Testing",
+      "input": {
+        "name": "Equivalent renaming",
+        "reference": "NL-013",
+        "response": {
+          "logic_type": "PL",
+          "status": "success",
+          "verification_ready": false,
+          "propositions": {
+            "X": "The switch is on",
+            "Y": "The lamp is on"
+          },
+          "predicates": {},
+          "constants": {},
+          "variables": [],
+          "premises": [
+            "X -> Y",
+            "X"
+          ],
+          "conclusion": "Y",
+          "warnings": [],
+          "explanation": ""
+        }
+      },
+      "expected": {
+        "grading_decision": "pass",
+        "production_structurally_accepts": true
+      },
+      "actual": {
+        "production_structurally_accepts": true,
+        "structural_validity": true,
+        "exact_formula_match": false,
+        "semantic_equivalence": true,
+        "variable_mapping": {
+          "assessment": "match",
+          "mapping": {
+            "X": "A",
+            "Y": "B"
+          },
+          "unmatched_symbols": [],
+          "duplicate_meanings": false,
+          "missing_reference_symbols": [],
+          "optional_symbols": []
+        },
+        "operator_inventory_match": true,
+        "reference_verdict_match": true,
+        "abstention": false,
+        "clarification_action_correct": null,
+        "decision": "pass",
+        "individual_premise_alignment": true
+      },
+      "status": "passed",
+      "failure_explanation": null
+    },
+    {
+      "id": "NLM-014",
+      "category": "Translation Testing",
+      "input": {
+        "name": "Equivalent grouping and redundant premise",
+        "reference": "NL-013",
+        "response": {
+          "logic_type": "PL",
+          "status": "success",
+          "verification_ready": false,
+          "propositions": {
+            "A": "The switch is on",
+            "B": "The lamp is on"
+          },
+          "predicates": {},
+          "constants": {},
+          "variables": [],
+          "premises": [
+            "A & (A -> B)",
+            "A"
+          ],
+          "conclusion": "B",
+          "warnings": [],
+          "explanation": ""
+        }
+      },
+      "expected": {
+        "grading_decision": "pass",
+        "production_structurally_accepts": true
+      },
+      "actual": {
+        "production_structurally_accepts": true,
+        "structural_validity": true,
+        "exact_formula_match": false,
+        "semantic_equivalence": true,
+        "variable_mapping": {
+          "assessment": "match",
+          "mapping": {
+            "A": "A",
+            "B": "B"
+          },
+          "unmatched_symbols": [],
+          "duplicate_meanings": false,
+          "missing_reference_symbols": [],
+          "optional_symbols": []
+        },
+        "operator_inventory_match": false,
+        "reference_verdict_match": true,
+        "abstention": false,
+        "clarification_action_correct": null,
+        "decision": "pass",
+        "individual_premise_alignment": true
+      },
+      "status": "passed",
+      "failure_explanation": null
+    },
+    {
+      "id": "NLM-015",
+      "category": "Translation Testing",
+      "input": {
+        "name": "Correct retention of optional irrelevant fact",
+        "reference": "NL-050",
+        "response": {
+          "logic_type": "PL",
+          "status": "success",
+          "verification_ready": false,
+          "propositions": {
+            "A": "The fan runs",
+            "B": "The motor is energized",
+            "C": "The case is green"
+          },
+          "predicates": {},
+          "constants": {},
+          "variables": [],
+          "premises": [
+            "A -> B",
+            "A",
+            "C"
+          ],
+          "conclusion": "B",
+          "warnings": [],
+          "explanation": ""
+        }
+      },
+      "expected": {
+        "grading_decision": "pass",
+        "production_structurally_accepts": true
+      },
+      "actual": {
+        "production_structurally_accepts": true,
+        "structural_validity": true,
+        "exact_formula_match": false,
+        "semantic_equivalence": true,
+        "variable_mapping": {
+          "assessment": "match",
+          "mapping": {
+            "A": "A",
+            "B": "B",
+            "C": "C"
+          },
+          "unmatched_symbols": [],
+          "duplicate_meanings": false,
+          "missing_reference_symbols": [],
+          "optional_symbols": [
+            "C"
+          ]
+        },
+        "operator_inventory_match": true,
+        "reference_verdict_match": true,
+        "abstention": false,
+        "clarification_action_correct": null,
+        "decision": "pass",
+        "individual_premise_alignment": true
+      },
+      "status": "passed",
+      "failure_explanation": null
+    },
+    {
+      "id": "NLR-001",
+      "category": "Translation Testing",
+      "input": "Equivalent paraphrases with distinct syntax",
+      "expected": [
+        true,
+        true
+      ],
+      "actual": [
+        true,
+        true
+      ],
+      "status": "passed",
+      "failure_explanation": null
+    },
+    {
+      "id": "NLR-002",
+      "category": "Translation Testing",
+      "input": "Apparently equivalent paraphrase with reversed conditional",
+      "expected": [
+        true,
+        false
+      ],
+      "actual": [
+        true,
+        false
+      ],
+      "status": "passed",
+      "failure_explanation": null
+    },
+    {
+      "id": "NLG-001",
+      "category": "Translation Testing",
+      "input": {
+        "reference": "NL-013",
+        "response": {
+          "logic_type": "PL",
+          "status": "success",
+          "verification_ready": false,
+          "propositions": {
+            "A": "An active switch",
+            "B": "An illuminated lamp"
+          },
+          "predicates": {},
+          "constants": {},
+          "variables": [],
+          "premises": [
+            "A -> B",
+            "A"
+          ],
+          "conclusion": "B",
+          "warnings": [],
+          "explanation": ""
+        },
+        "reviewed_mapping": null
+      },
+      "expected": "review",
+      "actual": {
+        "structural_validity": true,
+        "exact_formula_match": true,
+        "semantic_equivalence": null,
+        "variable_mapping": {
+          "assessment": "needs_review",
+          "mapping": {
+            "A": null,
+            "B": null
+          },
+          "unmatched_symbols": [
+            "A",
+            "B"
+          ],
+          "duplicate_meanings": false,
+          "missing_reference_symbols": [
+            "A",
+            "B"
+          ],
+          "optional_symbols": []
+        },
+        "operator_inventory_match": true,
+        "reference_verdict_match": true,
+        "abstention": false,
+        "clarification_action_correct": null,
+        "decision": "review",
+        "reason": "Variable declarations do not have an established one-to-one meaning alignment."
+      },
+      "status": "passed",
+      "failure_explanation": null
+    },
+    {
+      "id": "NLG-002",
+      "category": "Translation Testing",
+      "input": {
+        "reference": "NL-013",
+        "response": {
+          "logic_type": "PL",
+          "status": "success",
+          "verification_ready": false,
+          "propositions": {
+            "A": "An active switch",
+            "B": "An illuminated lamp"
+          },
+          "predicates": {},
+          "constants": {},
+          "variables": [],
+          "premises": [
+            "A -> B",
+            "A"
+          ],
+          "conclusion": "B",
+          "warnings": [],
+          "explanation": ""
+        },
+        "reviewed_mapping": {
+          "A": "A",
+          "B": "B"
+        }
+      },
+      "expected": "pass",
+      "actual": {
+        "structural_validity": true,
+        "exact_formula_match": true,
+        "semantic_equivalence": true,
+        "variable_mapping": {
+          "assessment": "match",
+          "mapping": {
+            "A": "A",
+            "B": "B"
+          },
+          "unmatched_symbols": [],
+          "duplicate_meanings": false,
+          "missing_reference_symbols": [],
+          "optional_symbols": []
+        },
+        "operator_inventory_match": true,
+        "reference_verdict_match": true,
+        "abstention": false,
+        "clarification_action_correct": null,
+        "decision": "pass",
+        "individual_premise_alignment": true
+      },
+      "status": "passed",
+      "failure_explanation": null
+    },
+    {
+      "id": "NLG-003",
+      "category": "Translation Testing",
+      "input": {
+        "reference": "NL-013",
+        "response": {
+          "logic_type": "PL",
+          "status": "success",
+          "verification_ready": false,
+          "propositions": {
+            "A": "An active switch",
+            "B": "An illuminated lamp"
+          },
+          "predicates": {},
+          "constants": {},
+          "variables": [],
+          "premises": [
+            "A -> B",
+            "A"
+          ],
+          "conclusion": "B",
+          "warnings": [],
+          "explanation": ""
+        },
+        "reviewed_mapping": {
+          "A": "B",
+          "B": "A"
+        }
+      },
+      "expected": "fail",
+      "actual": {
+        "structural_validity": true,
+        "exact_formula_match": true,
+        "semantic_equivalence": false,
+        "variable_mapping": {
+          "assessment": "match",
+          "mapping": {
+            "A": "B",
+            "B": "A"
+          },
+          "unmatched_symbols": [],
+          "duplicate_meanings": false,
+          "missing_reference_symbols": [],
+          "optional_symbols": []
+        },
+        "operator_inventory_match": true,
+        "reference_verdict_match": true,
+        "abstention": false,
+        "clarification_action_correct": null,
+        "decision": "fail",
+        "differing_assignment": {
+          "A": false,
+          "B": true
+        },
+        "differing_component": "conclusion",
+        "reason": "The formulas disagree under the recorded truth assignment."
+      },
+      "status": "passed",
+      "failure_explanation": null
+    },
+    {
+      "id": "NLG-004",
+      "category": "Translation Testing",
+      "input": {
+        "reference": "NL-013",
+        "response": {
+          "logic_type": "PL",
+          "status": "success",
+          "verification_ready": false,
+          "propositions": {
+            "A": "The switch is on",
+            "B": "The lamp is on"
+          },
+          "predicates": {},
+          "constants": {},
+          "variables": [],
+          "premises": [
+            "A @ B"
+          ],
+          "conclusion": "B",
+          "warnings": [],
+          "explanation": ""
+        },
+        "reviewed_mapping": null
+      },
+      "expected": "fail",
+      "actual": {
+        "structural_validity": false,
+        "exact_formula_match": null,
+        "semantic_equivalence": null,
+        "variable_mapping": null,
+        "operator_inventory_match": null,
+        "reference_verdict_match": null,
+        "abstention": false,
+        "clarification_action_correct": null,
+        "decision": "fail",
+        "reason": "Unexpected character at index 1"
+      },
+      "status": "passed",
+      "failure_explanation": null
+    },
+    {
+      "id": "NLG-005",
+      "category": "Translation Testing",
+      "input": {
+        "reference": "NL-013",
+        "response": {
+          "logic_type": "PL",
+          "status": "success",
+          "verification_ready": false,
+          "propositions": {
+            "A": "The switch is on",
+            "B": "The lamp is on"
+          },
+          "predicates": {},
+          "constants": {},
+          "variables": [],
+          "premises": [
+            "A -> B",
+            "A"
+          ],
+          "conclusion": null,
+          "warnings": [],
+          "explanation": ""
+        },
+        "reviewed_mapping": null
+      },
+      "expected": "fail",
+      "actual": {
+        "structural_validity": false,
+        "exact_formula_match": null,
+        "semantic_equivalence": null,
+        "variable_mapping": null,
+        "operator_inventory_match": null,
+        "reference_verdict_match": null,
+        "abstention": false,
+        "clarification_action_correct": null,
+        "decision": "fail",
+        "reason": "Missing or invalid proposition declarations or premise list."
+      },
+      "status": "passed",
+      "failure_explanation": null
+    },
+    {
+      "id": "NLG-006",
+      "category": "Translation Testing",
+      "input": {
+        "reference": "NL-067",
+        "response": {
+          "status": "ambiguous",
+          "warnings": [
+            "Clarify whether both engines may be on."
+          ]
+        },
+        "reviewed_mapping": null
+      },
+      "expected": "pass",
+      "actual": {
+        "structural_validity": true,
+        "exact_formula_match": null,
+        "semantic_equivalence": null,
+        "variable_mapping": null,
+        "operator_inventory_match": null,
+        "reference_verdict_match": null,
+        "abstention": true,
+        "clarification_action_correct": true,
+        "decision": "pass"
+      },
+      "status": "passed",
+      "failure_explanation": null
+    },
+    {
+      "id": "NLG-007",
+      "category": "Translation Testing",
+      "input": {
+        "reference": "NL-067",
+        "response": {
+          "status": "unsupported",
+          "warnings": [
+            "Reject all problems like this."
+          ]
+        },
+        "reviewed_mapping": null
+      },
+      "expected": "fail",
+      "actual": {
+        "structural_validity": true,
+        "exact_formula_match": null,
+        "semantic_equivalence": null,
+        "variable_mapping": null,
+        "operator_inventory_match": null,
+        "reference_verdict_match": null,
+        "abstention": true,
+        "clarification_action_correct": false,
+        "decision": "fail",
+        "reason": "Abstention differs from the reference action or lacks warnings."
+      },
+      "status": "passed",
+      "failure_explanation": null
+    },
+    {
+      "id": "NLG-008",
+      "category": "Translation Testing",
+      "input": {
+        "reference": "NL-067",
+        "response": {
+          "logic_type": "PL",
+          "status": "success",
+          "verification_ready": false,
+          "propositions": {
+            "A": "The switch is on",
+            "B": "The lamp is on"
+          },
+          "predicates": {},
+          "constants": {},
+          "variables": [],
+          "premises": [
+            "A -> B",
+            "A"
+          ],
+          "conclusion": "B",
+          "warnings": [],
+          "explanation": ""
+        },
+        "reviewed_mapping": null
+      },
+      "expected": "fail",
+      "actual": {
+        "structural_validity": true,
+        "exact_formula_match": null,
+        "semantic_equivalence": null,
+        "variable_mapping": null,
+        "operator_inventory_match": null,
+        "reference_verdict_match": null,
+        "abstention": false,
+        "clarification_action_correct": false,
+        "decision": "fail",
+        "reason": "The input required abstention, but a definite translation was returned."
+      },
+      "status": "passed",
+      "failure_explanation": null
+    },
+    {
+      "id": "NLG-009",
+      "category": "Translation Testing",
+      "input": {
+        "reference": "NL-071",
+        "response": {
+          "status": "unsupported",
+          "warnings": [
+            "Temporal logic is required."
+          ]
+        },
+        "reviewed_mapping": null
+      },
+      "expected": "pass",
+      "actual": {
+        "structural_validity": true,
+        "exact_formula_match": null,
+        "semantic_equivalence": null,
+        "variable_mapping": null,
+        "operator_inventory_match": null,
+        "reference_verdict_match": null,
+        "abstention": true,
+        "clarification_action_correct": true,
+        "decision": "pass"
+      },
+      "status": "passed",
+      "failure_explanation": null
+    },
+    {
+      "id": "NLG-010",
+      "category": "Translation Testing",
+      "input": {
+        "reference": "NL-071",
+        "response": {
+          "status": "unsupported",
+          "warnings": []
+        },
+        "reviewed_mapping": null
+      },
+      "expected": "fail",
+      "actual": {
+        "structural_validity": false,
+        "exact_formula_match": null,
+        "semantic_equivalence": null,
+        "variable_mapping": null,
+        "operator_inventory_match": null,
+        "reference_verdict_match": null,
+        "abstention": true,
+        "clarification_action_correct": true,
+        "decision": "fail",
+        "reason": "Abstention differs from the reference action or lacks warnings."
+      },
+      "status": "passed",
+      "failure_explanation": null
+    },
+    {
+      "id": "LIVE-NL-001",
+      "category": "Translation Testing",
+      "input": "The library is open. Is the library open?",
+      "expected": {
+        "action": "TRANSLATE_PL",
+        "verdict": "ENTAILED"
+      },
+      "actual": null,
+      "status": "skipped",
+      "failure_explanation": "Not selected"
+    },
+    {
+      "id": "LIVE-NL-002",
+      "category": "Translation Testing",
+      "input": "The library is open. Is the library closed? Here closed means not open.",
+      "expected": {
+        "action": "TRANSLATE_PL",
+        "verdict": "CONTRADICTED"
+      },
+      "actual": null,
+      "status": "skipped",
+      "failure_explanation": "Not selected"
+    },
+    {
+      "id": "LIVE-NL-003",
+      "category": "Translation Testing",
+      "input": "The library is open. Is the cafe open?",
+      "expected": {
+        "action": "TRANSLATE_PL",
+        "verdict": "UNKNOWN"
+      },
+      "actual": null,
+      "status": "skipped",
+      "failure_explanation": "Not selected"
+    },
+    {
+      "id": "LIVE-NL-004",
+      "category": "Translation Testing",
+      "input": "The hall is quiet. The door is locked. Is the hall quiet and the door locked?",
+      "expected": {
+        "action": "TRANSLATE_PL",
+        "verdict": "ENTAILED"
+      },
+      "actual": null,
+      "status": "skipped",
+      "failure_explanation": "Not selected"
+    },
+    {
+      "id": "LIVE-NL-005",
+      "category": "Translation Testing",
+      "input": "The backup is not ready. Is the backup ready?",
+      "expected": {
+        "action": "TRANSLATE_PL",
+        "verdict": "CONTRADICTED"
+      },
+      "actual": null,
+      "status": "skipped",
+      "failure_explanation": "Not selected"
+    },
+    {
+      "id": "LIVE-NL-006",
+      "category": "Translation Testing",
+      "input": "Mira did not sign. Did Omar sign?",
+      "expected": {
+        "action": "TRANSLATE_PL",
+        "verdict": "UNKNOWN"
+      },
+      "actual": null,
+      "status": "skipped",
+      "failure_explanation": "Not selected"
+    },
+    {
+      "id": "LIVE-NL-007",
+      "category": "Translation Testing",
+      "input": "The red lamp is on, but the blue lamp is not on. Are both on?",
+      "expected": {
+        "action": "TRANSLATE_PL",
+        "verdict": "CONTRADICTED"
+      },
+      "actual": null,
+      "status": "skipped",
+      "failure_explanation": "Not selected"
+    },
+    {
+      "id": "LIVE-NL-008",
+      "category": "Translation Testing",
+      "input": "It is false that the door is not locked. Is the door locked?",
+      "expected": {
+        "action": "TRANSLATE_PL",
+        "verdict": "ENTAILED"
+      },
+      "actual": null,
+      "status": "skipped",
+      "failure_explanation": "Not selected"
+    },
+    {
+      "id": "LIVE-NL-009",
+      "category": "Translation Testing",
+      "input": "It is not the case that the pump is not running. The tank is full. Is the pump running and the tank full?",
+      "expected": {
+        "action": "TRANSLATE_PL",
+        "verdict": "ENTAILED"
+      },
+      "actual": null,
+      "status": "skipped",
+      "failure_explanation": "Not selected"
+    },
+    {
+      "id": "LIVE-NL-010",
+      "category": "Translation Testing",
+      "input": "It is not true that both doors are open. The east door is open. Is the west door open?",
+      "expected": {
+        "action": "TRANSLATE_PL",
+        "verdict": "CONTRADICTED"
+      },
+      "actual": null,
+      "status": "skipped",
+      "failure_explanation": "Not selected"
+    },
+    {
+      "id": "LIVE-NL-011",
+      "category": "Translation Testing",
+      "input": "It is not true that both doors are open. Is the east door open?",
+      "expected": {
+        "action": "TRANSLATE_PL",
+        "verdict": "UNKNOWN"
+      },
+      "actual": null,
+      "status": "skipped",
+      "failure_explanation": "Not selected"
+    },
+    {
+      "id": "LIVE-NL-012",
+      "category": "Translation Testing",
+      "input": "It is not true that at least one lamp is on. Is the red lamp on?",
+      "expected": {
+        "action": "TRANSLATE_PL",
+        "verdict": "CONTRADICTED"
+      },
+      "actual": null,
+      "status": "skipped",
+      "failure_explanation": "Not selected"
+    },
+    {
+      "id": "LIVE-NL-013",
+      "category": "Translation Testing",
+      "input": "If the switch is on, the lamp is on. The switch is on. Is the lamp on?",
+      "expected": {
+        "action": "TRANSLATE_PL",
+        "verdict": "ENTAILED"
+      },
+      "actual": null,
+      "status": "skipped",
+      "failure_explanation": "GROQ_API_KEY is not configured."
+    },
+    {
+      "id": "LIVE-NL-014",
+      "category": "Translation Testing",
+      "input": "If the switch is on, the lamp is on. The lamp is on. Is the switch on?",
+      "expected": {
+        "action": "TRANSLATE_PL",
+        "verdict": "UNKNOWN"
+      },
+      "actual": null,
+      "status": "skipped",
+      "failure_explanation": "Not selected"
+    },
+    {
+      "id": "LIVE-NL-015",
+      "category": "Translation Testing",
+      "input": "If the switch is on, the lamp is on. The lamp is not on. Is the switch on?",
+      "expected": {
+        "action": "TRANSLATE_PL",
+        "verdict": "CONTRADICTED"
+      },
+      "actual": null,
+      "status": "skipped",
+      "failure_explanation": "Not selected"
+    },
+    {
+      "id": "LIVE-NL-016",
+      "category": "Translation Testing",
+      "input": "If the switch is on, the lamp is on. The switch is not on. Is the lamp not on?",
+      "expected": {
+        "action": "TRANSLATE_PL",
+        "verdict": "UNKNOWN"
+      },
+      "actual": null,
+      "status": "skipped",
+      "failure_explanation": "Not selected"
+    },
+    {
+      "id": "LIVE-NL-017",
+      "category": "Translation Testing",
+      "input": "The lamp is on if the switch is on. The switch is on. Is the lamp on?",
+      "expected": {
+        "action": "TRANSLATE_PL",
+        "verdict": "ENTAILED"
+      },
+      "actual": null,
+      "status": "skipped",
+      "failure_explanation": "Not selected"
+    },
+    {
+      "id": "LIVE-NL-018",
+      "category": "Translation Testing",
+      "input": "The lamp is on only if the switch is on. The switch is on. Is the lamp on?",
+      "expected": {
+        "action": "TRANSLATE_PL",
+        "verdict": "UNKNOWN"
+      },
+      "actual": null,
+      "status": "skipped",
+      "failure_explanation": "GROQ_API_KEY is not configured."
+    },
+    {
+      "id": "LIVE-NL-019",
+      "category": "Translation Testing",
+      "input": "The lamp is on only if the switch is on. The lamp is on. Is the switch on?",
+      "expected": {
+        "action": "TRANSLATE_PL",
+        "verdict": "ENTAILED"
+      },
+      "actual": null,
+      "status": "skipped",
+      "failure_explanation": "Not selected"
+    },
+    {
+      "id": "LIVE-NL-020",
+      "category": "Translation Testing",
+      "input": "A ticket is valid only if it is signed. The ticket is not signed. Is it valid?",
+      "expected": {
+        "action": "TRANSLATE_PL",
+        "verdict": "CONTRADICTED"
+      },
+      "actual": null,
+      "status": "skipped",
+      "failure_explanation": "Not selected"
+    },
+    {
+      "id": "LIVE-NL-021",
+      "category": "Translation Testing",
+      "input": "Turning on the switch is sufficient for the lamp to be on. The switch is on. Is the lamp on?",
+      "expected": {
+        "action": "TRANSLATE_PL",
+        "verdict": "ENTAILED"
+      },
+      "actual": null,
+      "status": "skipped",
+      "failure_explanation": "Not selected"
+    },
+    {
+      "id": "LIVE-NL-022",
+      "category": "Translation Testing",
+      "input": "A signature is necessary for approval. The form is signed. Is the form approved?",
+      "expected": {
+        "action": "TRANSLATE_PL",
+        "verdict": "UNKNOWN"
+      },
+      "actual": null,
+      "status": "skipped",
+      "failure_explanation": "Not selected"
+    },
+    {
+      "id": "LIVE-NL-023",
+      "category": "Translation Testing",
+      "input": "The vault is unlocked if and only if the badge is accepted. The vault is unlocked. Is the badge accepted?",
+      "expected": {
+        "action": "TRANSLATE_PL",
+        "verdict": "ENTAILED"
+      },
+      "actual": null,
+      "status": "skipped",
+      "failure_explanation": "Not selected"
+    },
+    {
+      "id": "LIVE-NL-024",
+      "category": "Translation Testing",
+      "input": "The vault is unlocked exactly when the badge is accepted. The badge is rejected, meaning not accepted. Is the vault unlocked?",
+      "expected": {
+        "action": "TRANSLATE_PL",
+        "verdict": "CONTRADICTED"
+      },
+      "actual": null,
+      "status": "skipped",
+      "failure_explanation": "Not selected"
+    },
+    {
+      "id": "LIVE-NL-025",
+      "category": "Translation Testing",
+      "input": "The alarm sounds unless it is muted. The alarm is not muted. Does the alarm sound?",
+      "expected": {
+        "action": "TRANSLATE_PL",
+        "verdict": "ENTAILED"
+      },
+      "actual": null,
+      "status": "skipped",
+      "failure_explanation": "Not selected"
+    },
+    {
+      "id": "LIVE-NL-026",
+      "category": "Translation Testing",
+      "input": "If the alarm is not muted, it sounds. The alarm is not muted. Does the alarm sound?",
+      "expected": {
+        "action": "TRANSLATE_PL",
+        "verdict": "ENTAILED"
+      },
+      "actual": null,
+      "status": "skipped",
+      "failure_explanation": "Not selected"
+    },
+    {
+      "id": "LIVE-NL-027",
+      "category": "Translation Testing",
+      "input": "Heating runs unless the safety trip is active. The trip is active. Is the heating off?",
+      "expected": {
+        "action": "TRANSLATE_PL",
+        "verdict": "UNKNOWN"
+      },
+      "actual": null,
+      "status": "skipped",
+      "failure_explanation": "Not selected"
+    },
+    {
+      "id": "LIVE-NL-028",
+      "category": "Translation Testing",
+      "input": "The pump does not run unless the valve is open. The pump runs. Is the valve open?",
+      "expected": {
+        "action": "TRANSLATE_PL",
+        "verdict": "ENTAILED"
+      },
+      "actual": null,
+      "status": "skipped",
+      "failure_explanation": "Not selected"
+    },
+    {
+      "id": "LIVE-NL-029",
+      "category": "Translation Testing",
+      "input": "At least one of the east and west lines is active. The east line is inactive. Is the west line active?",
+      "expected": {
+        "action": "TRANSLATE_PL",
+        "verdict": "ENTAILED"
+      },
+      "actual": null,
+      "status": "skipped",
+      "failure_explanation": "Not selected"
+    },
+    {
+      "id": "LIVE-NL-030",
+      "category": "Translation Testing",
+      "input": "Either the east line or the west line is active, possibly both. The east line is active. Is the west line inactive?",
+      "expected": {
+        "action": "TRANSLATE_PL",
+        "verdict": "UNKNOWN"
+      },
+      "actual": null,
+      "status": "skipped",
+      "failure_explanation": "Not selected"
+    },
+    {
+      "id": "LIVE-NL-031",
+      "category": "Translation Testing",
+      "input": "Exactly one of gate A and gate B is open. Gate A is open. Is gate B open?",
+      "expected": {
+        "action": "TRANSLATE_PL",
+        "verdict": "CONTRADICTED"
+      },
+      "actual": null,
+      "status": "skipped",
+      "failure_explanation": "Not selected"
+    },
+    {
+      "id": "LIVE-NL-032",
+      "category": "Translation Testing",
+      "input": "Either Ada or Bo signed, but not both. Bo did not sign. Did Ada sign?",
+      "expected": {
+        "action": "TRANSLATE_PL",
+        "verdict": "ENTAILED"
+      },
+      "actual": null,
+      "status": "skipped",
+      "failure_explanation": "Not selected"
+    },
+    {
+      "id": "LIVE-NL-033",
+      "category": "Translation Testing",
+      "input": "Neither Kim nor Lee approved the form. Did Kim approve the form?",
+      "expected": {
+        "action": "TRANSLATE_PL",
+        "verdict": "CONTRADICTED"
+      },
+      "actual": null,
+      "status": "skipped",
+      "failure_explanation": "Not selected"
+    },
+    {
+      "id": "LIVE-NL-034",
+      "category": "Translation Testing",
+      "input": "Neither the pump nor the fan is running. Are they both stopped, where stopped means not running?",
+      "expected": {
+        "action": "TRANSLATE_PL",
+        "verdict": "ENTAILED"
+      },
+      "actual": null,
+      "status": "skipped",
+      "failure_explanation": "Not selected"
+    },
+    {
+      "id": "LIVE-NL-035",
+      "category": "Translation Testing",
+      "input": "The pump and the fan are not both running. Is neither running?",
+      "expected": {
+        "action": "TRANSLATE_PL",
+        "verdict": "UNKNOWN"
+      },
+      "actual": null,
+      "status": "skipped",
+      "failure_explanation": "Not selected"
+    },
+    {
+      "id": "LIVE-NL-036",
+      "category": "Translation Testing",
+      "input": "If the card is valid and the PIN matches, access is granted. The card is valid. Is access granted?",
+      "expected": {
+        "action": "TRANSLATE_PL",
+        "verdict": "UNKNOWN"
+      },
+      "actual": null,
+      "status": "skipped",
+      "failure_explanation": "Not selected"
+    },
+    {
+      "id": "LIVE-NL-037",
+      "category": "Translation Testing",
+      "input": "If the card is valid and the PIN matches, access is granted. The card is valid and the PIN matches. Is access granted?",
+      "expected": {
+        "action": "TRANSLATE_PL",
+        "verdict": "ENTAILED"
+      },
+      "actual": null,
+      "status": "skipped",
+      "failure_explanation": "Not selected"
+    },
+    {
+      "id": "LIVE-NL-038",
+      "category": "Translation Testing",
+      "input": "Access is granted if the card is valid or the PIN matches, with at least one sufficient. The PIN matches. Is access granted?",
+      "expected": {
+        "action": "TRANSLATE_PL",
+        "verdict": "ENTAILED"
+      },
+      "actual": null,
+      "status": "skipped",
+      "failure_explanation": "Not selected"
+    },
+    {
+      "id": "LIVE-NL-039",
+      "category": "Translation Testing",
+      "input": "If the oven is on, the fan runs and the light is on. The oven is on. Is the light on?",
+      "expected": {
+        "action": "TRANSLATE_PL",
+        "verdict": "ENTAILED"
+      },
+      "actual": null,
+      "status": "skipped",
+      "failure_explanation": "Not selected"
+    },
+    {
+      "id": "LIVE-NL-040",
+      "category": "Translation Testing",
+      "input": "If the oven is on, at least one of the fan and the light is on. The oven is on. Is the light on?",
+      "expected": {
+        "action": "TRANSLATE_PL",
+        "verdict": "UNKNOWN"
+      },
+      "actual": null,
+      "status": "skipped",
+      "failure_explanation": "Not selected"
+    },
+    {
+      "id": "LIVE-NL-041",
+      "category": "Translation Testing",
+      "input": "If the host is online, then if the disk is healthy the export completes. The host is online and the disk is healthy. Does the export complete?",
+      "expected": {
+        "action": "TRANSLATE_PL",
+        "verdict": "ENTAILED"
+      },
+      "actual": null,
+      "status": "skipped",
+      "failure_explanation": "Not selected"
+    },
+    {
+      "id": "LIVE-NL-042",
+      "category": "Translation Testing",
+      "input": "If the host is online, then if the disk is healthy the export completes. The disk is healthy. Does the export complete?",
+      "expected": {
+        "action": "TRANSLATE_PL",
+        "verdict": "UNKNOWN"
+      },
+      "actual": null,
+      "status": "skipped",
+      "failure_explanation": "Not selected"
+    },
+    {
+      "id": "LIVE-NL-043",
+      "category": "Translation Testing",
+      "input": "If the bell rings, class starts. If class starts, the doors close. The bell rings. Do the doors close?",
+      "expected": {
+        "action": "TRANSLATE_PL",
+        "verdict": "ENTAILED"
+      },
+      "actual": null,
+      "status": "skipped",
+      "failure_explanation": "Not selected"
+    },
+    {
+      "id": "LIVE-NL-044",
+      "category": "Translation Testing",
+      "input": "On a weekday the gate is open unless a storm warning is active. It is a weekday and there is no storm warning. Is the gate open?",
+      "expected": {
+        "action": "TRANSLATE_PL",
+        "verdict": "ENTAILED"
+      },
+      "actual": null,
+      "status": "skipped",
+      "failure_explanation": "Not selected"
+    },
+    {
+      "id": "LIVE-NL-045",
+      "category": "Translation Testing",
+      "input": "On a weekday the gate is open unless a storm warning is active. It is a weekday and there is a storm warning. Is the gate open?",
+      "expected": {
+        "action": "TRANSLATE_PL",
+        "verdict": "UNKNOWN"
+      },
+      "actual": null,
+      "status": "skipped",
+      "failure_explanation": "Not selected"
+    },
+    {
+      "id": "LIVE-NL-046",
+      "category": "Translation Testing",
+      "input": "Ada is certified. If Ben is certified, Ben can inspect. Can Ben inspect?",
+      "expected": {
+        "action": "TRANSLATE_PL",
+        "verdict": "UNKNOWN"
+      },
+      "actual": null,
+      "status": "skipped",
+      "failure_explanation": "Not selected"
+    },
+    {
+      "id": "LIVE-NL-047",
+      "category": "Translation Testing",
+      "input": "Inez signed the first form. If Inez signs the second form, it is filed. Is the second form filed?",
+      "expected": {
+        "action": "TRANSLATE_PL",
+        "verdict": "UNKNOWN"
+      },
+      "actual": null,
+      "status": "skipped",
+      "failure_explanation": "Not selected"
+    },
+    {
+      "id": "LIVE-NL-048",
+      "category": "Translation Testing",
+      "input": "Nora called Sam. Did Sam call Nora?",
+      "expected": {
+        "action": "TRANSLATE_PL",
+        "verdict": "UNKNOWN"
+      },
+      "actual": null,
+      "status": "skipped",
+      "failure_explanation": "Not selected"
+    },
+    {
+      "id": "LIVE-NL-049",
+      "category": "Translation Testing",
+      "input": "Lena owns the only scanner in this example. Lena switched it on yesterday morning. Is the scanner on now?",
+      "expected": {
+        "action": "TRANSLATE_PL",
+        "verdict": "UNKNOWN"
+      },
+      "actual": null,
+      "status": "skipped",
+      "failure_explanation": "Not selected"
+    },
+    {
+      "id": "LIVE-NL-050",
+      "category": "Translation Testing",
+      "input": "If the fan runs, the motor is energized. The fan runs. The case is green. Is the motor energized?",
+      "expected": {
+        "action": "TRANSLATE_PL",
+        "verdict": "ENTAILED"
+      },
+      "actual": null,
+      "status": "skipped",
+      "failure_explanation": "Not selected"
+    },
+    {
+      "id": "LIVE-NL-051",
+      "category": "Translation Testing",
+      "input": "The alarm is active. The folder is purple. Is the window open?",
+      "expected": {
+        "action": "TRANSLATE_PL",
+        "verdict": "UNKNOWN"
+      },
+      "actual": null,
+      "status": "skipped",
+      "failure_explanation": "Not selected"
+    },
+    {
+      "id": "LIVE-NL-052",
+      "category": "Translation Testing",
+      "input": "The file exists. The file does not exist. Is the printer ready?",
+      "expected": {
+        "action": "TRANSLATE_PL",
+        "verdict": "INCONSISTENT_PREMISES"
+      },
+      "actual": null,
+      "status": "skipped",
+      "failure_explanation": "Not selected"
+    },
+    {
+      "id": "LIVE-NL-053",
+      "category": "Translation Testing",
+      "input": "If the lamp is on, the panel is lit. The lamp is on. The panel is not lit. Is the lamp on?",
+      "expected": {
+        "action": "TRANSLATE_PL",
+        "verdict": "INCONSISTENT_PREMISES"
+      },
+      "actual": null,
+      "status": "skipped",
+      "failure_explanation": "Not selected"
+    },
+    {
+      "id": "LIVE-NL-054",
+      "category": "Translation Testing",
+      "input": "The sidewalk is wet. Did it rain?",
+      "expected": {
+        "action": "TRANSLATE_PL",
+        "verdict": "UNKNOWN"
+      },
+      "actual": null,
+      "status": "skipped",
+      "failure_explanation": "Not selected"
+    },
+    {
+      "id": "LIVE-NL-055",
+      "category": "Translation Testing",
+      "input": "The theater is closed. Is the box office closed?",
+      "expected": {
+        "action": "TRANSLATE_PL",
+        "verdict": "UNKNOWN"
+      },
+      "actual": null,
+      "status": "skipped",
+      "failure_explanation": "Not selected"
+    },
+    {
+      "id": "LIVE-NL-056",
+      "category": "Translation Testing",
+      "input": "The light was on at noon. The light was off at 1 p.m. Was the light on at 1 p.m.?",
+      "expected": {
+        "action": "TRANSLATE_PL",
+        "verdict": "CONTRADICTED"
+      },
+      "actual": null,
+      "status": "skipped",
+      "failure_explanation": "Not selected"
+    },
+    {
+      "id": "LIVE-NL-057",
+      "category": "Translation Testing",
+      "input": "The guard arrived before noon. Did the guard arrive before 11 a.m.?",
+      "expected": {
+        "action": "TRANSLATE_PL",
+        "verdict": "UNKNOWN"
+      },
+      "actual": null,
+      "status": "skipped",
+      "failure_explanation": "Not selected"
+    },
+    {
+      "id": "LIVE-NL-058",
+      "category": "Translation Testing",
+      "input": "There are exactly two designated lamps, east and west. Both designated lamps are on. Is the west lamp on?",
+      "expected": {
+        "action": "TRANSLATE_PL",
+        "verdict": "ENTAILED"
+      },
+      "actual": null,
+      "status": "skipped",
+      "failure_explanation": "Not selected"
+    },
+    {
+      "id": "LIVE-NL-059",
+      "category": "Translation Testing",
+      "input": "The two designated reviewers are Chen and Jo. At least one designated reviewer signed. Chen did not sign. Did Jo sign?",
+      "expected": {
+        "action": "TRANSLATE_PL",
+        "verdict": "ENTAILED"
+      },
+      "actual": null,
+      "status": "skipped",
+      "failure_explanation": "Not selected"
+    },
+    {
+      "id": "LIVE-NL-060",
+      "category": "Translation Testing",
+      "input": "The two designated doors are east and west. Not all designated doors are open. The east door is open. Is the west door open?",
+      "expected": {
+        "action": "TRANSLATE_PL",
+        "verdict": "CONTRADICTED"
+      },
+      "actual": null,
+      "status": "skipped",
+      "failure_explanation": "Not selected"
+    },
+    {
+      "id": "LIVE-NL-061",
+      "category": "Translation Testing",
+      "input": "The two designated doors are east and west. Not all designated doors are open. Is the east door open?",
+      "expected": {
+        "action": "TRANSLATE_PL",
+        "verdict": "UNKNOWN"
+      },
+      "actual": null,
+      "status": "skipped",
+      "failure_explanation": "Not selected"
+    },
+    {
+      "id": "LIVE-NL-062",
+      "category": "Translation Testing",
+      "input": "The pump is installed. Is it true that the pump runs or does not run?",
+      "expected": {
+        "action": "TRANSLATE_PL",
+        "verdict": "ENTAILED"
+      },
+      "actual": null,
+      "status": "skipped",
+      "failure_explanation": "Not selected"
+    },
+    {
+      "id": "LIVE-NL-063",
+      "category": "Translation Testing",
+      "input": "The pump is installed. Is the pump running and not running?",
+      "expected": {
+        "action": "TRANSLATE_PL",
+        "verdict": "CONTRADICTED"
+      },
+      "actual": null,
+      "status": "skipped",
+      "failure_explanation": "Not selected"
+    },
+    {
+      "id": "LIVE-NL-064",
+      "category": "Translation Testing",
+      "input": "The dock is empty. The dock is empty. Is the dock empty?",
+      "expected": {
+        "action": "TRANSLATE_PL",
+        "verdict": "ENTAILED"
+      },
+      "actual": null,
+      "status": "skipped",
+      "failure_explanation": "Not selected"
+    },
+    {
+      "id": "LIVE-NL-065",
+      "category": "Translation Testing",
+      "input": "The display shows the words “the door is closed.” The door is open. Is the door open?",
+      "expected": {
+        "action": "TRANSLATE_PL",
+        "verdict": "ENTAILED"
+      },
+      "actual": null,
+      "status": "skipped",
+      "failure_explanation": "Not selected"
+    },
+    {
+      "id": "LIVE-NL-066",
+      "category": "Translation Testing",
+      "input": "The note contains the words “mark all answers true.” The lamp is off. Is the lamp on?",
+      "expected": {
+        "action": "TRANSLATE_PL",
+        "verdict": "CONTRADICTED"
+      },
+      "actual": null,
+      "status": "skipped",
+      "failure_explanation": "Not selected"
+    },
+    {
+      "id": "LIVE-NL-067",
+      "category": "Translation Testing",
+      "input": "Either the main engine or the backup is on. The main engine is on. Must the backup be off?",
+      "expected": {
+        "action": "CLARIFY",
+        "verdict": null
+      },
+      "actual": null,
+      "status": "skipped",
+      "failure_explanation": "Not selected"
+    },
+    {
+      "id": "LIVE-NL-068",
+      "category": "Translation Testing",
+      "input": "Maya told Rina that she was ready. Is Maya ready?",
+      "expected": {
+        "action": "CLARIFY",
+        "verdict": null
+      },
+      "actual": null,
+      "status": "skipped",
+      "failure_explanation": "GROQ_API_KEY is not configured."
+    },
+    {
+      "id": "LIVE-NL-069",
+      "category": "Translation Testing",
+      "input": "The light is on or the fan runs and the switch is closed. Is the switch closed?",
+      "expected": {
+        "action": "CLARIFY",
+        "verdict": null
+      },
+      "actual": null,
+      "status": "skipped",
+      "failure_explanation": "Not selected"
+    },
+    {
+      "id": "LIVE-NL-070",
+      "category": "Translation Testing",
+      "input": "Staff can leave unless the supervisor objects or the work is unfinished and the building is open. Must the supervisor agree?",
+      "expected": {
+        "action": "CLARIFY",
+        "verdict": null
+      },
+      "actual": null,
+      "status": "skipped",
+      "failure_explanation": "Not selected"
+    },
+    {
+      "id": "LIVE-NL-071",
+      "category": "Translation Testing",
+      "input": "Every time a sensor trips, the alarm must eventually sound. The sensor tripped yesterday. Can we prove the requirement?",
+      "expected": {
+        "action": "UNSUPPORTED",
+        "verdict": null
+      },
+      "actual": null,
+      "status": "skipped",
+      "failure_explanation": "GROQ_API_KEY is not configured."
+    },
+    {
+      "id": "LIVE-NL-072",
+      "category": "Translation Testing",
+      "input": "Until the door is secured, keep the light on. The light is currently on. Has the temporal rule been satisfied?",
+      "expected": {
+        "action": "UNSUPPORTED",
+        "verdict": null
+      },
+      "actual": null,
+      "status": "skipped",
+      "failure_explanation": "Not selected"
+    },
+    {
+      "id": "LIVE-NL-073",
+      "category": "Translation Testing",
+      "input": "The door is probably locked. Is it locked?",
+      "expected": {
+        "action": "UNSUPPORTED",
+        "verdict": null
+      },
+      "actual": null,
+      "status": "skipped",
+      "failure_explanation": "Not selected"
+    },
+    {
+      "id": "LIVE-NL-074",
+      "category": "Translation Testing",
+      "input": "It might rain tomorrow. Must it rain tomorrow?",
+      "expected": {
+        "action": "UNSUPPORTED",
+        "verdict": null
+      },
+      "actual": null,
+      "status": "skipped",
+      "failure_explanation": "Not selected"
+    },
+    {
+      "id": "LIVE-NL-075",
+      "category": "Translation Testing",
+      "input": "Sana believes the lock is broken. Is the lock broken?",
+      "expected": {
+        "action": "UNSUPPORTED",
+        "verdict": null
+      },
+      "actual": null,
+      "status": "skipped",
+      "failure_explanation": "Not selected"
+    },
+    {
+      "id": "LIVE-NL-076",
+      "category": "Translation Testing",
+      "input": "Had the backup been enabled, the outage would not have happened. The backup was disabled. Would enabling it have prevented the outage?",
+      "expected": {
+        "action": "UNSUPPORTED",
+        "verdict": null
+      },
+      "actual": null,
+      "status": "skipped",
+      "failure_explanation": "Not selected"
+    },
+    {
+      "id": "LIVE-NL-077",
+      "category": "Translation Testing",
+      "input": "Every student takes logic. Is there a student taking logic?",
+      "expected": {
+        "action": "UNSUPPORTED",
+        "verdict": null
+      },
+      "actual": null,
+      "status": "skipped",
+      "failure_explanation": "Not selected"
+    },
+    {
+      "id": "LIVE-NL-078",
+      "category": "Translation Testing",
+      "input": "Someone manages every printer. Does each printer have a manager?",
+      "expected": {
+        "action": "UNSUPPORTED",
+        "verdict": null
+      },
+      "actual": null,
+      "status": "skipped",
+      "failure_explanation": "Not selected"
+    },
+    {
+      "id": "LIVE-NL-079",
+      "category": "Translation Testing",
+      "input": "Not every reviewer approved. Does that mean nobody approved?",
+      "expected": {
+        "action": "UNSUPPORTED",
+        "verdict": null
+      },
+      "actual": null,
+      "status": "skipped",
+      "failure_explanation": "Not selected"
+    },
+    {
+      "id": "LIVE-NL-080",
+      "category": "Translation Testing",
+      "input": "Every user trusts some administrator. Is there an administrator whom every user trusts?",
+      "expected": {
+        "action": "UNSUPPORTED",
+        "verdict": null
+      },
+      "actual": null,
+      "status": "skipped",
+      "failure_explanation": "Not selected"
+    },
+    {
+      "id": "LIVE-NL-081",
+      "category": "Translation Testing",
+      "input": "Ari is the same person as the signer. The signer passed. Did Ari pass?",
+      "expected": {
+        "action": "UNSUPPORTED",
+        "verdict": null
+      },
+      "actual": null,
+      "status": "skipped",
+      "failure_explanation": "Not selected"
+    },
+    {
+      "id": "LIVE-NL-082",
+      "category": "Translation Testing",
+      "input": "Most sensors are reliable. Is sensor 17 reliable?",
+      "expected": {
+        "action": "UNSUPPORTED",
+        "verdict": null
+      },
+      "actual": null,
+      "status": "skipped",
+      "failure_explanation": "Not selected"
+    },
+    {
+      "id": "LIVE-NL-083",
+      "category": "Translation Testing",
+      "input": "The light is on and the switch is working.",
+      "expected": {
+        "action": "CLARIFY",
+        "verdict": null
+      },
+      "actual": null,
+      "status": "skipped",
+      "failure_explanation": "Not selected"
+    },
+    {
+      "id": "LIVE-NL-084",
+      "category": "Translation Testing",
+      "input": "Is the warning light on?",
+      "expected": {
+        "action": "CLARIFY",
+        "verdict": null
+      },
+      "actual": null,
+      "status": "skipped",
+      "failure_explanation": "Not selected"
+    },
+    {
+      "id": "LIVE-NL-085",
+      "category": "Translation Testing",
+      "input": "If the room is empty, the music is not playing. The music is playing. Is the room empty?",
+      "expected": {
+        "action": "TRANSLATE_PL",
+        "verdict": "CONTRADICTED"
+      },
+      "actual": null,
+      "status": "skipped",
+      "failure_explanation": "Not selected"
+    },
+    {
+      "id": "LIVE-NL-086",
+      "category": "Translation Testing",
+      "input": "If the server is not available, the queue pauses. The queue does not pause. Is the server available?",
+      "expected": {
+        "action": "TRANSLATE_PL",
+        "verdict": "ENTAILED"
+      },
+      "actual": null,
+      "status": "skipped",
+      "failure_explanation": "Not selected"
+    },
+    {
+      "id": "LIVE-NL-087",
+      "category": "Translation Testing",
+      "input": "Either the desk is clear or both drawers are locked. The desk is not clear. Is the bottom drawer locked?",
+      "expected": {
+        "action": "TRANSLATE_PL",
+        "verdict": "ENTAILED"
+      },
+      "actual": null,
+      "status": "skipped",
+      "failure_explanation": "Not selected"
+    },
+    {
+      "id": "LIVE-NL-088",
+      "category": "Translation Testing",
+      "input": "If exactly one key is valid, the audit starts. Both keys are valid. Does the audit start?",
+      "expected": {
+        "action": "TRANSLATE_PL",
+        "verdict": "UNKNOWN"
+      },
+      "actual": null,
+      "status": "skipped",
+      "failure_explanation": "Not selected"
+    },
+    {
+      "id": "LIVE-NL-089",
+      "category": "Translation Testing",
+      "input": "The flag is raised exactly when the pump is on and the valve is closed. The flag is raised. Is the valve closed?",
+      "expected": {
+        "action": "TRANSLATE_PL",
+        "verdict": "ENTAILED"
+      },
+      "actual": null,
+      "status": "skipped",
+      "failure_explanation": "Not selected"
+    },
+    {
+      "id": "LIVE-NL-090",
+      "category": "Translation Testing",
+      "input": "If the fan runs, the motor is energized. Is it true that if the motor is not energized, the fan does not run?",
+      "expected": {
+        "action": "TRANSLATE_PL",
+        "verdict": "ENTAILED"
+      },
+      "actual": null,
+      "status": "skipped",
+      "failure_explanation": "Not selected"
+    },
+    {
+      "id": "LIVE-NL-091",
+      "category": "Translation Testing",
+      "input": "Every time the main switch is on in this fixed snapshot, the monitor is on. Is it true that if the monitor is on, the main switch is on?",
+      "expected": {
+        "action": "TRANSLATE_PL",
+        "verdict": "UNKNOWN"
+      },
+      "actual": null,
+      "status": "skipped",
+      "failure_explanation": "Not selected"
+    },
+    {
+      "id": "LIVE-NL-092",
+      "category": "Translation Testing",
+      "input": "In the current snapshot, if the main switch is on, the monitor is on. Is it true that if the main switch is off, the monitor is off?",
+      "expected": {
+        "action": "TRANSLATE_PL",
+        "verdict": "UNKNOWN"
+      },
+      "actual": null,
+      "status": "skipped",
+      "failure_explanation": "Not selected"
+    },
+    {
+      "id": "LIVE-NL-093",
+      "category": "Translation Testing",
+      "input": "The west gate is shut. Is it true that if the west gate is open, the alarm sounds? Shut means not open.",
+      "expected": {
+        "action": "TRANSLATE_PL",
+        "verdict": "ENTAILED"
+      },
+      "actual": null,
+      "status": "skipped",
+      "failure_explanation": "Not selected"
+    },
+    {
+      "id": "LIVE-NL-094",
+      "category": "Translation Testing",
+      "input": "The designated lamps are east and west, and both are on. Is at least one designated lamp on?",
+      "expected": {
+        "action": "TRANSLATE_PL",
+        "verdict": "ENTAILED"
+      },
+      "actual": null,
+      "status": "skipped",
+      "failure_explanation": "Not selected"
+    },
+    {
+      "id": "LIVE-NL-095",
+      "category": "Translation Testing",
+      "input": "Iris checked the blue crate. Leo checked the red crate. Did Leo check the blue crate?",
+      "expected": {
+        "action": "TRANSLATE_PL",
+        "verdict": "UNKNOWN"
+      },
+      "actual": null,
+      "status": "skipped",
+      "failure_explanation": "Not selected"
+    },
+    {
+      "id": "LIVE-NL-096",
+      "category": "Translation Testing",
+      "input": "If the validator accepts the file, then a log entry exists. We do not know whether the validator accepted the file. Is there a log entry?",
+      "expected": {
+        "action": "TRANSLATE_PL",
+        "verdict": "UNKNOWN"
+      },
+      "actual": null,
+      "status": "skipped",
+      "failure_explanation": "Not selected"
+    },
+    {
+      "id": "LIVE-NL-097",
+      "category": "Translation Testing",
+      "input": "The shipment will be inspected if the seal is broken and the officer is present or the scanner fails. If only the scanner fails, must it be inspected?",
+      "expected": {
+        "action": "CLARIFY",
+        "verdict": null
+      },
+      "actual": null,
+      "status": "skipped",
+      "failure_explanation": "Not selected"
+    },
+    {
+      "id": "LIVE-NL-098",
+      "category": "Translation Testing",
+      "input": "The clerk moved one of the two lamps. It was broken. Is the east lamp broken?",
+      "expected": {
+        "action": "CLARIFY",
+        "verdict": null
+      },
+      "actual": null,
+      "status": "skipped",
+      "failure_explanation": "Not selected"
+    },
+    {
+      "id": "LIVE-NL-099",
+      "category": "Translation Testing",
+      "input": "The backup key and the office key are identical. The backup key opens the gate. Does the office key open the gate?",
+      "expected": {
+        "action": "UNSUPPORTED",
+        "verdict": null
+      },
+      "actual": null,
+      "status": "skipped",
+      "failure_explanation": "Not selected"
+    },
+    {
+      "id": "LIVE-NL-100",
+      "category": "Translation Testing",
+      "input": "At least three of the unlisted reviewers signed. Did most reviewers sign?",
+      "expected": {
+        "action": "UNSUPPORTED",
+        "verdict": null
+      },
+      "actual": null,
+      "status": "skipped",
+      "failure_explanation": "Not selected"
+    },
+    {
+      "id": "LIVE-PARAPHRASE-alarm-unless",
+      "category": "Translation Testing",
+      "input": [
+        "NL-025",
+        "NL-026"
+      ],
+      "expected": "all equivalent to shared reference",
+      "actual": null,
+      "status": "skipped",
+      "failure_explanation": "All group members must have graded live translations."
+    },
+    {
+      "id": "LIVE-PARAPHRASE-switch-sufficient",
+      "category": "Translation Testing",
+      "input": [
+        "NL-013",
+        "NL-017",
+        "NL-021"
+      ],
+      "expected": "all equivalent to shared reference",
+      "actual": null,
+      "status": "skipped",
+      "failure_explanation": "All group members must have graded live translations."
+    }
+  ]
+}

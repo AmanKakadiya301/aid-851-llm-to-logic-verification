@@ -1,0 +1,11 @@
+test_approved_draft_retains_review_provenance (__main__.PracticalWorkflowTests) ... ok
+test_cli_allows_correction_after_declining_the_draft (__main__.PracticalWorkflowTests) ... ok
+test_invalid_formula_produces_no_verdict (__main__.PracticalWorkflowTests) ... ok
+test_novel_offline_problems_skip_provider (__main__.PracticalWorkflowTests) ... ok
+test_provider_failure_to_manual_cli (__main__.PracticalWorkflowTests) ... ok
+test_review_cancels_instead_of_verifying_a_wrong_draft (__main__.PracticalWorkflowTests) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.001s
+
+OK
