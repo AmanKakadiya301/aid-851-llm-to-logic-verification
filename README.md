@@ -2,7 +2,10 @@
 
 **AID 851 · Machine Reasoning course project**
 
-MT2025058 Kakadiya Aman Jitendrabhai · MT2025063 Kashyap Samitbhai Dhameliya · MT2025068 M Vinay · MT2025090 Prasanna Kumar M
+MT2025058 Kakadiya Aman Jitendrabhai 
+MT2025063 Kashyap Samitbhai Dhameliya
+MT2025068 M Vinay 
+MT2025090 Prasanna Kumar M
 
 [Final project report (PDF)](report/MR_Report_Final.pdf) · [Editable LaTeX](report/MR_Report_Final.tex) · [Setup and viva demo](SUBMISSION.md) · [Deep testing report](DEEP_TESTING_REPORT.md)
 
