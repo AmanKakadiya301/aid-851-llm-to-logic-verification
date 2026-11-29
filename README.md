@@ -15,10 +15,10 @@ MT2025090 Prasanna Kumar M
 
 | Workflow on the team's 50-case benchmark | Correct verdicts | Mean time per case |
 | --- | ---: | ---: |
-| LLM answers directly | 45/50 (90%) | 4.3 s |
+| LLM answers directly | 47/50 (94%) | 2.34 s |
 | LLM translates and the verifier checks | 47/50 (94%) | 12.41 s |
 
-These are the team's recorded aggregate measurements. The final report describes the case categories, errors and daily API limit. The [original project repository](https://github.com/Vinay-Manjunath/LLM-to-Logic-Translation-and-Formal-Verification) is the team's reference for case explanations. The bundled [evaluation CSV](evaluation_results.csv) and [JSON](evaluation_report.json) document a separate 12-case run. The current `test_evaluation.py` runs its bundled list and writes those filenames. The 50-case per-input logs are not included in this package.
+These are the archived measurements from the 50-case run. Direct timing covers the model request. Full-pipeline timing covers translation through the verdict. See the [benchmark summary](benchmark_results/benchmark_summary.json) and [per-case results](benchmark_results/benchmark_results.csv). The root evaluation CSV and JSON document a separate 12-case run. With Groq configured, `python3 test_evaluation.py` runs a fresh comparison and writes to `benchmark_runs/`.
 
 The [offline summary](testing/results/summary.json), [case register](testing/results/cases.csv), and [controlled solver experiments](testing/ABLATION_REPORT.md) document the mathematical and implementation checks.
 

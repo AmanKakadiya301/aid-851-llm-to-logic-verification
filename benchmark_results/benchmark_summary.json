@@ -1,0 +1,944 @@
+{
+    "metadata": {
+        "generated_at": "2026-11-28T20:45:11.405476",
+        "model": "openai/gpt-oss-120b",
+        "dataset_size": 50,
+        "configurations": [
+            "LLM_DIRECT",
+            "LLM_JUSTIFICATION",
+            "LLM_TO_LOGIC",
+            "FULL_PIPELINE",
+            "GOLD_REFERENCE"
+        ],
+        "reasoning_judge_enabled": true,
+        "note": "GOLD_REFERENCE is an authored reference arm, not an operational solver. Exclude it from model comparison charts."
+    },
+    "overall_metrics": {
+        "LLM_DIRECT": {
+            "total": 50,
+            "correct": 47,
+            "failed": 3,
+            "accuracy_percent": 94.0,
+            "average_latency_seconds": 2.3375,
+            "mean_reasoning_score": 3.692,
+            "reasoning_judge_coverage": 13,
+            "premise_grounding_percent": 92.31,
+            "unsupported_assumption_rate_percent": 7.69,
+            "errors": 0
+        },
+        "LLM_JUSTIFICATION": {
+            "total": 50,
+            "correct": 47,
+            "failed": 3,
+            "accuracy_percent": 94.0,
+            "average_latency_seconds": 1.5342,
+            "mean_reasoning_score": 4,
+            "reasoning_judge_coverage": 12,
+            "premise_grounding_percent": 100.0,
+            "unsupported_assumption_rate_percent": 0.0,
+            "errors": 0
+        },
+        "LLM_TO_LOGIC": {
+            "total": 50,
+            "correct": 47,
+            "failed": 3,
+            "accuracy_percent": 94.0,
+            "average_latency_seconds": 2.0854,
+            "mean_reasoning_score": 4,
+            "reasoning_judge_coverage": 12,
+            "premise_grounding_percent": 100.0,
+            "unsupported_assumption_rate_percent": 0.0,
+            "errors": 1
+        },
+        "FULL_PIPELINE": {
+            "total": 50,
+            "correct": 47,
+            "failed": 3,
+            "accuracy_percent": 94.0,
+            "average_latency_seconds": 12.4126,
+            "mean_reasoning_score": 1.083,
+            "reasoning_judge_coverage": 12,
+            "premise_grounding_percent": 16.67,
+            "unsupported_assumption_rate_percent": 75.0,
+            "errors": 0
+        },
+        "GOLD_REFERENCE": {
+            "total": 50,
+            "correct": 50,
+            "failed": 0,
+            "accuracy_percent": 100.0,
+            "average_latency_seconds": 0.0,
+            "mean_reasoning_score": null,
+            "reasoning_judge_coverage": 0,
+            "premise_grounding_percent": null,
+            "unsupported_assumption_rate_percent": null,
+            "errors": 0
+        }
+    },
+    "category_metrics": {
+        "Ambiguity - Context": {
+            "LLM_DIRECT": {
+                "total": 1,
+                "correct": 1,
+                "accuracy_percent": 100.0
+            },
+            "LLM_JUSTIFICATION": {
+                "total": 1,
+                "correct": 1,
+                "accuracy_percent": 100.0
+            },
+            "LLM_TO_LOGIC": {
+                "total": 1,
+                "correct": 1,
+                "accuracy_percent": 100.0
+            },
+            "FULL_PIPELINE": {
+                "total": 1,
+                "correct": 1,
+                "accuracy_percent": 100.0
+            },
+            "GOLD_REFERENCE": {
+                "total": 1,
+                "correct": 1,
+                "accuracy_percent": 100.0
+            }
+        },
+        "Ambiguity - Pronoun": {
+            "LLM_DIRECT": {
+                "total": 1,
+                "correct": 1,
+                "accuracy_percent": 100.0
+            },
+            "LLM_JUSTIFICATION": {
+                "total": 1,
+                "correct": 0,
+                "accuracy_percent": 0.0
+            },
+            "LLM_TO_LOGIC": {
+                "total": 1,
+                "correct": 1,
+                "accuracy_percent": 100.0
+            },
+            "FULL_PIPELINE": {
+                "total": 1,
+                "correct": 0,
+                "accuracy_percent": 0.0
+            },
+            "GOLD_REFERENCE": {
+                "total": 1,
+                "correct": 1,
+                "accuracy_percent": 100.0
+            }
+        },
+        "Ambiguity - Scope": {
+            "LLM_DIRECT": {
+                "total": 1,
+                "correct": 0,
+                "accuracy_percent": 0.0
+            },
+            "LLM_JUSTIFICATION": {
+                "total": 1,
+                "correct": 0,
+                "accuracy_percent": 0.0
+            },
+            "LLM_TO_LOGIC": {
+                "total": 1,
+                "correct": 0,
+                "accuracy_percent": 0.0
+            },
+            "FULL_PIPELINE": {
+                "total": 1,
+                "correct": 0,
+                "accuracy_percent": 0.0
+            },
+            "GOLD_REFERENCE": {
+                "total": 1,
+                "correct": 1,
+                "accuracy_percent": 100.0
+            }
+        },
+        "FOL - Contradictory knowledge": {
+            "LLM_DIRECT": {
+                "total": 1,
+                "correct": 1,
+                "accuracy_percent": 100.0
+            },
+            "LLM_JUSTIFICATION": {
+                "total": 1,
+                "correct": 1,
+                "accuracy_percent": 100.0
+            },
+            "LLM_TO_LOGIC": {
+                "total": 1,
+                "correct": 1,
+                "accuracy_percent": 100.0
+            },
+            "FULL_PIPELINE": {
+                "total": 1,
+                "correct": 1,
+                "accuracy_percent": 100.0
+            },
+            "GOLD_REFERENCE": {
+                "total": 1,
+                "correct": 1,
+                "accuracy_percent": 100.0
+            }
+        },
+        "FOL - Existential": {
+            "LLM_DIRECT": {
+                "total": 2,
+                "correct": 2,
+                "accuracy_percent": 100.0
+            },
+            "LLM_JUSTIFICATION": {
+                "total": 2,
+                "correct": 2,
+                "accuracy_percent": 100.0
+            },
+            "LLM_TO_LOGIC": {
+                "total": 2,
+                "correct": 2,
+                "accuracy_percent": 100.0
+            },
+            "FULL_PIPELINE": {
+                "total": 2,
+                "correct": 2,
+                "accuracy_percent": 100.0
+            },
+            "GOLD_REFERENCE": {
+                "total": 2,
+                "correct": 2,
+                "accuracy_percent": 100.0
+            }
+        },
+        "FOL - Existential reasoning": {
+            "LLM_DIRECT": {
+                "total": 1,
+                "correct": 1,
+                "accuracy_percent": 100.0
+            },
+            "LLM_JUSTIFICATION": {
+                "total": 1,
+                "correct": 1,
+                "accuracy_percent": 100.0
+            },
+            "LLM_TO_LOGIC": {
+                "total": 1,
+                "correct": 1,
+                "accuracy_percent": 100.0
+            },
+            "FULL_PIPELINE": {
+                "total": 1,
+                "correct": 1,
+                "accuracy_percent": 100.0
+            },
+            "GOLD_REFERENCE": {
+                "total": 1,
+                "correct": 1,
+                "accuracy_percent": 100.0
+            }
+        },
+        "FOL - Existential scope": {
+            "LLM_DIRECT": {
+                "total": 1,
+                "correct": 1,
+                "accuracy_percent": 100.0
+            },
+            "LLM_JUSTIFICATION": {
+                "total": 1,
+                "correct": 1,
+                "accuracy_percent": 100.0
+            },
+            "LLM_TO_LOGIC": {
+                "total": 1,
+                "correct": 1,
+                "accuracy_percent": 100.0
+            },
+            "FULL_PIPELINE": {
+                "total": 1,
+                "correct": 1,
+                "accuracy_percent": 100.0
+            },
+            "GOLD_REFERENCE": {
+                "total": 1,
+                "correct": 1,
+                "accuracy_percent": 100.0
+            }
+        },
+        "FOL - Insufficient information": {
+            "LLM_DIRECT": {
+                "total": 3,
+                "correct": 3,
+                "accuracy_percent": 100.0
+            },
+            "LLM_JUSTIFICATION": {
+                "total": 3,
+                "correct": 3,
+                "accuracy_percent": 100.0
+            },
+            "LLM_TO_LOGIC": {
+                "total": 3,
+                "correct": 2,
+                "accuracy_percent": 66.67
+            },
+            "FULL_PIPELINE": {
+                "total": 3,
+                "correct": 3,
+                "accuracy_percent": 100.0
+            },
+            "GOLD_REFERENCE": {
+                "total": 3,
+                "correct": 3,
+                "accuracy_percent": 100.0
+            }
+        },
+        "FOL - Quantifier ambiguity": {
+            "LLM_DIRECT": {
+                "total": 1,
+                "correct": 1,
+                "accuracy_percent": 100.0
+            },
+            "LLM_JUSTIFICATION": {
+                "total": 1,
+                "correct": 1,
+                "accuracy_percent": 100.0
+            },
+            "LLM_TO_LOGIC": {
+                "total": 1,
+                "correct": 1,
+                "accuracy_percent": 100.0
+            },
+            "FULL_PIPELINE": {
+                "total": 1,
+                "correct": 1,
+                "accuracy_percent": 100.0
+            },
+            "GOLD_REFERENCE": {
+                "total": 1,
+                "correct": 1,
+                "accuracy_percent": 100.0
+            }
+        },
+        "FOL - Quantifier negation": {
+            "LLM_DIRECT": {
+                "total": 1,
+                "correct": 1,
+                "accuracy_percent": 100.0
+            },
+            "LLM_JUSTIFICATION": {
+                "total": 1,
+                "correct": 1,
+                "accuracy_percent": 100.0
+            },
+            "LLM_TO_LOGIC": {
+                "total": 1,
+                "correct": 1,
+                "accuracy_percent": 100.0
+            },
+            "FULL_PIPELINE": {
+                "total": 1,
+                "correct": 1,
+                "accuracy_percent": 100.0
+            },
+            "GOLD_REFERENCE": {
+                "total": 1,
+                "correct": 1,
+                "accuracy_percent": 100.0
+            }
+        },
+        "FOL - Quantifier reasoning": {
+            "LLM_DIRECT": {
+                "total": 1,
+                "correct": 1,
+                "accuracy_percent": 100.0
+            },
+            "LLM_JUSTIFICATION": {
+                "total": 1,
+                "correct": 1,
+                "accuracy_percent": 100.0
+            },
+            "LLM_TO_LOGIC": {
+                "total": 1,
+                "correct": 1,
+                "accuracy_percent": 100.0
+            },
+            "FULL_PIPELINE": {
+                "total": 1,
+                "correct": 1,
+                "accuracy_percent": 100.0
+            },
+            "GOLD_REFERENCE": {
+                "total": 1,
+                "correct": 1,
+                "accuracy_percent": 100.0
+            }
+        },
+        "FOL - Relational reasoning": {
+            "LLM_DIRECT": {
+                "total": 3,
+                "correct": 3,
+                "accuracy_percent": 100.0
+            },
+            "LLM_JUSTIFICATION": {
+                "total": 3,
+                "correct": 3,
+                "accuracy_percent": 100.0
+            },
+            "LLM_TO_LOGIC": {
+                "total": 3,
+                "correct": 3,
+                "accuracy_percent": 100.0
+            },
+            "FULL_PIPELINE": {
+                "total": 3,
+                "correct": 3,
+                "accuracy_percent": 100.0
+            },
+            "GOLD_REFERENCE": {
+                "total": 3,
+                "correct": 3,
+                "accuracy_percent": 100.0
+            }
+        },
+        "FOL - Universal existential": {
+            "LLM_DIRECT": {
+                "total": 1,
+                "correct": 1,
+                "accuracy_percent": 100.0
+            },
+            "LLM_JUSTIFICATION": {
+                "total": 1,
+                "correct": 1,
+                "accuracy_percent": 100.0
+            },
+            "LLM_TO_LOGIC": {
+                "total": 1,
+                "correct": 1,
+                "accuracy_percent": 100.0
+            },
+            "FULL_PIPELINE": {
+                "total": 1,
+                "correct": 1,
+                "accuracy_percent": 100.0
+            },
+            "GOLD_REFERENCE": {
+                "total": 1,
+                "correct": 1,
+                "accuracy_percent": 100.0
+            }
+        },
+        "FOL - Universal inference": {
+            "LLM_DIRECT": {
+                "total": 4,
+                "correct": 4,
+                "accuracy_percent": 100.0
+            },
+            "LLM_JUSTIFICATION": {
+                "total": 4,
+                "correct": 4,
+                "accuracy_percent": 100.0
+            },
+            "LLM_TO_LOGIC": {
+                "total": 4,
+                "correct": 4,
+                "accuracy_percent": 100.0
+            },
+            "FULL_PIPELINE": {
+                "total": 4,
+                "correct": 4,
+                "accuracy_percent": 100.0
+            },
+            "GOLD_REFERENCE": {
+                "total": 4,
+                "correct": 4,
+                "accuracy_percent": 100.0
+            }
+        },
+        "FOL - Universal instantiation": {
+            "LLM_DIRECT": {
+                "total": 1,
+                "correct": 1,
+                "accuracy_percent": 100.0
+            },
+            "LLM_JUSTIFICATION": {
+                "total": 1,
+                "correct": 1,
+                "accuracy_percent": 100.0
+            },
+            "LLM_TO_LOGIC": {
+                "total": 1,
+                "correct": 1,
+                "accuracy_percent": 100.0
+            },
+            "FULL_PIPELINE": {
+                "total": 1,
+                "correct": 1,
+                "accuracy_percent": 100.0
+            },
+            "GOLD_REFERENCE": {
+                "total": 1,
+                "correct": 1,
+                "accuracy_percent": 100.0
+            }
+        },
+        "FOL - Universal negative": {
+            "LLM_DIRECT": {
+                "total": 2,
+                "correct": 2,
+                "accuracy_percent": 100.0
+            },
+            "LLM_JUSTIFICATION": {
+                "total": 2,
+                "correct": 2,
+                "accuracy_percent": 100.0
+            },
+            "LLM_TO_LOGIC": {
+                "total": 2,
+                "correct": 2,
+                "accuracy_percent": 100.0
+            },
+            "FULL_PIPELINE": {
+                "total": 2,
+                "correct": 2,
+                "accuracy_percent": 100.0
+            },
+            "GOLD_REFERENCE": {
+                "total": 2,
+                "correct": 2,
+                "accuracy_percent": 100.0
+            }
+        },
+        "PL - Affirming consequent": {
+            "LLM_DIRECT": {
+                "total": 2,
+                "correct": 2,
+                "accuracy_percent": 100.0
+            },
+            "LLM_JUSTIFICATION": {
+                "total": 2,
+                "correct": 2,
+                "accuracy_percent": 100.0
+            },
+            "LLM_TO_LOGIC": {
+                "total": 2,
+                "correct": 2,
+                "accuracy_percent": 100.0
+            },
+            "FULL_PIPELINE": {
+                "total": 2,
+                "correct": 2,
+                "accuracy_percent": 100.0
+            },
+            "GOLD_REFERENCE": {
+                "total": 2,
+                "correct": 2,
+                "accuracy_percent": 100.0
+            }
+        },
+        "PL - Basic inference": {
+            "LLM_DIRECT": {
+                "total": 1,
+                "correct": 1,
+                "accuracy_percent": 100.0
+            },
+            "LLM_JUSTIFICATION": {
+                "total": 1,
+                "correct": 1,
+                "accuracy_percent": 100.0
+            },
+            "LLM_TO_LOGIC": {
+                "total": 1,
+                "correct": 1,
+                "accuracy_percent": 100.0
+            },
+            "FULL_PIPELINE": {
+                "total": 1,
+                "correct": 1,
+                "accuracy_percent": 100.0
+            },
+            "GOLD_REFERENCE": {
+                "total": 1,
+                "correct": 1,
+                "accuracy_percent": 100.0
+            }
+        },
+        "PL - Conjunction": {
+            "LLM_DIRECT": {
+                "total": 1,
+                "correct": 1,
+                "accuracy_percent": 100.0
+            },
+            "LLM_JUSTIFICATION": {
+                "total": 1,
+                "correct": 1,
+                "accuracy_percent": 100.0
+            },
+            "LLM_TO_LOGIC": {
+                "total": 1,
+                "correct": 1,
+                "accuracy_percent": 100.0
+            },
+            "FULL_PIPELINE": {
+                "total": 1,
+                "correct": 1,
+                "accuracy_percent": 100.0
+            },
+            "GOLD_REFERENCE": {
+                "total": 1,
+                "correct": 1,
+                "accuracy_percent": 100.0
+            }
+        },
+        "PL - Contradiction": {
+            "LLM_DIRECT": {
+                "total": 2,
+                "correct": 2,
+                "accuracy_percent": 100.0
+            },
+            "LLM_JUSTIFICATION": {
+                "total": 2,
+                "correct": 2,
+                "accuracy_percent": 100.0
+            },
+            "LLM_TO_LOGIC": {
+                "total": 2,
+                "correct": 2,
+                "accuracy_percent": 100.0
+            },
+            "FULL_PIPELINE": {
+                "total": 2,
+                "correct": 2,
+                "accuracy_percent": 100.0
+            },
+            "GOLD_REFERENCE": {
+                "total": 2,
+                "correct": 2,
+                "accuracy_percent": 100.0
+            }
+        },
+        "PL - Denying antecedent": {
+            "LLM_DIRECT": {
+                "total": 2,
+                "correct": 2,
+                "accuracy_percent": 100.0
+            },
+            "LLM_JUSTIFICATION": {
+                "total": 2,
+                "correct": 2,
+                "accuracy_percent": 100.0
+            },
+            "LLM_TO_LOGIC": {
+                "total": 2,
+                "correct": 2,
+                "accuracy_percent": 100.0
+            },
+            "FULL_PIPELINE": {
+                "total": 2,
+                "correct": 2,
+                "accuracy_percent": 100.0
+            },
+            "GOLD_REFERENCE": {
+                "total": 2,
+                "correct": 2,
+                "accuracy_percent": 100.0
+            }
+        },
+        "PL - Disjunction": {
+            "LLM_DIRECT": {
+                "total": 2,
+                "correct": 2,
+                "accuracy_percent": 100.0
+            },
+            "LLM_JUSTIFICATION": {
+                "total": 2,
+                "correct": 2,
+                "accuracy_percent": 100.0
+            },
+            "LLM_TO_LOGIC": {
+                "total": 2,
+                "correct": 2,
+                "accuracy_percent": 100.0
+            },
+            "FULL_PIPELINE": {
+                "total": 2,
+                "correct": 2,
+                "accuracy_percent": 100.0
+            },
+            "GOLD_REFERENCE": {
+                "total": 2,
+                "correct": 2,
+                "accuracy_percent": 100.0
+            }
+        },
+        "PL - Disjunctive reasoning": {
+            "LLM_DIRECT": {
+                "total": 1,
+                "correct": 1,
+                "accuracy_percent": 100.0
+            },
+            "LLM_JUSTIFICATION": {
+                "total": 1,
+                "correct": 1,
+                "accuracy_percent": 100.0
+            },
+            "LLM_TO_LOGIC": {
+                "total": 1,
+                "correct": 1,
+                "accuracy_percent": 100.0
+            },
+            "FULL_PIPELINE": {
+                "total": 1,
+                "correct": 1,
+                "accuracy_percent": 100.0
+            },
+            "GOLD_REFERENCE": {
+                "total": 1,
+                "correct": 1,
+                "accuracy_percent": 100.0
+            }
+        },
+        "PL - Exclusive disjunction": {
+            "LLM_DIRECT": {
+                "total": 1,
+                "correct": 1,
+                "accuracy_percent": 100.0
+            },
+            "LLM_JUSTIFICATION": {
+                "total": 1,
+                "correct": 1,
+                "accuracy_percent": 100.0
+            },
+            "LLM_TO_LOGIC": {
+                "total": 1,
+                "correct": 1,
+                "accuracy_percent": 100.0
+            },
+            "FULL_PIPELINE": {
+                "total": 1,
+                "correct": 1,
+                "accuracy_percent": 100.0
+            },
+            "GOLD_REFERENCE": {
+                "total": 1,
+                "correct": 1,
+                "accuracy_percent": 100.0
+            }
+        },
+        "PL - Insufficient information": {
+            "LLM_DIRECT": {
+                "total": 2,
+                "correct": 1,
+                "accuracy_percent": 50.0
+            },
+            "LLM_JUSTIFICATION": {
+                "total": 2,
+                "correct": 1,
+                "accuracy_percent": 50.0
+            },
+            "LLM_TO_LOGIC": {
+                "total": 2,
+                "correct": 1,
+                "accuracy_percent": 50.0
+            },
+            "FULL_PIPELINE": {
+                "total": 2,
+                "correct": 1,
+                "accuracy_percent": 50.0
+            },
+            "GOLD_REFERENCE": {
+                "total": 2,
+                "correct": 2,
+                "accuracy_percent": 100.0
+            }
+        },
+        "PL - Modus ponens": {
+            "LLM_DIRECT": {
+                "total": 1,
+                "correct": 1,
+                "accuracy_percent": 100.0
+            },
+            "LLM_JUSTIFICATION": {
+                "total": 1,
+                "correct": 1,
+                "accuracy_percent": 100.0
+            },
+            "LLM_TO_LOGIC": {
+                "total": 1,
+                "correct": 1,
+                "accuracy_percent": 100.0
+            },
+            "FULL_PIPELINE": {
+                "total": 1,
+                "correct": 1,
+                "accuracy_percent": 100.0
+            },
+            "GOLD_REFERENCE": {
+                "total": 1,
+                "correct": 1,
+                "accuracy_percent": 100.0
+            }
+        },
+        "PL - Modus tollens": {
+            "LLM_DIRECT": {
+                "total": 3,
+                "correct": 2,
+                "accuracy_percent": 66.67
+            },
+            "LLM_JUSTIFICATION": {
+                "total": 3,
+                "correct": 3,
+                "accuracy_percent": 100.0
+            },
+            "LLM_TO_LOGIC": {
+                "total": 3,
+                "correct": 3,
+                "accuracy_percent": 100.0
+            },
+            "FULL_PIPELINE": {
+                "total": 3,
+                "correct": 3,
+                "accuracy_percent": 100.0
+            },
+            "GOLD_REFERENCE": {
+                "total": 3,
+                "correct": 3,
+                "accuracy_percent": 100.0
+            }
+        },
+        "PL - Multi-step": {
+            "LLM_DIRECT": {
+                "total": 1,
+                "correct": 1,
+                "accuracy_percent": 100.0
+            },
+            "LLM_JUSTIFICATION": {
+                "total": 1,
+                "correct": 1,
+                "accuracy_percent": 100.0
+            },
+            "LLM_TO_LOGIC": {
+                "total": 1,
+                "correct": 1,
+                "accuracy_percent": 100.0
+            },
+            "FULL_PIPELINE": {
+                "total": 1,
+                "correct": 1,
+                "accuracy_percent": 100.0
+            },
+            "GOLD_REFERENCE": {
+                "total": 1,
+                "correct": 1,
+                "accuracy_percent": 100.0
+            }
+        },
+        "PL - Multi-step inference": {
+            "LLM_DIRECT": {
+                "total": 2,
+                "correct": 2,
+                "accuracy_percent": 100.0
+            },
+            "LLM_JUSTIFICATION": {
+                "total": 2,
+                "correct": 2,
+                "accuracy_percent": 100.0
+            },
+            "LLM_TO_LOGIC": {
+                "total": 2,
+                "correct": 2,
+                "accuracy_percent": 100.0
+            },
+            "FULL_PIPELINE": {
+                "total": 2,
+                "correct": 2,
+                "accuracy_percent": 100.0
+            },
+            "GOLD_REFERENCE": {
+                "total": 2,
+                "correct": 2,
+                "accuracy_percent": 100.0
+            }
+        },
+        "PL - Negation": {
+            "LLM_DIRECT": {
+                "total": 2,
+                "correct": 2,
+                "accuracy_percent": 100.0
+            },
+            "LLM_JUSTIFICATION": {
+                "total": 2,
+                "correct": 2,
+                "accuracy_percent": 100.0
+            },
+            "LLM_TO_LOGIC": {
+                "total": 2,
+                "correct": 2,
+                "accuracy_percent": 100.0
+            },
+            "FULL_PIPELINE": {
+                "total": 2,
+                "correct": 2,
+                "accuracy_percent": 100.0
+            },
+            "GOLD_REFERENCE": {
+                "total": 2,
+                "correct": 2,
+                "accuracy_percent": 100.0
+            }
+        },
+        "PL - Negation query": {
+            "LLM_DIRECT": {
+                "total": 1,
+                "correct": 1,
+                "accuracy_percent": 100.0
+            },
+            "LLM_JUSTIFICATION": {
+                "total": 1,
+                "correct": 1,
+                "accuracy_percent": 100.0
+            },
+            "LLM_TO_LOGIC": {
+                "total": 1,
+                "correct": 1,
+                "accuracy_percent": 100.0
+            },
+            "FULL_PIPELINE": {
+                "total": 1,
+                "correct": 1,
+                "accuracy_percent": 100.0
+            },
+            "GOLD_REFERENCE": {
+                "total": 1,
+                "correct": 1,
+                "accuracy_percent": 100.0
+            }
+        },
+        "PL - Unknown": {
+            "LLM_DIRECT": {
+                "total": 1,
+                "correct": 1,
+                "accuracy_percent": 100.0
+            },
+            "LLM_JUSTIFICATION": {
+                "total": 1,
+                "correct": 1,
+                "accuracy_percent": 100.0
+            },
+            "LLM_TO_LOGIC": {
+                "total": 1,
+                "correct": 1,
+                "accuracy_percent": 100.0
+            },
+            "FULL_PIPELINE": {
+                "total": 1,
+                "correct": 1,
+                "accuracy_percent": 100.0
+            },
+            "GOLD_REFERENCE": {
+                "total": 1,
+                "correct": 1,
+                "accuracy_percent": 100.0
+            }
+        }
+    }
+}

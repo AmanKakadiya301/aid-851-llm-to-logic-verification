@@ -72,7 +72,7 @@ MT2025090 & Prasanna Kumar M\\
 
 The project takes statements in English and a question about them. A large language model (LLM) translates the statements and question into logical formulas. A separate verifier checks whether the conclusion follows from the translated premises. The program shows the formulas alongside the verdict so users can review both steps.
 
-\note{\textbf{Evaluation snapshot.} The team reports 47 correct verdicts across 50 English cases (94\%). Direct LLM answers matched 45 of 50 (90\%). Mean response times were 12.41 seconds with verification and 4.3 seconds for the LLM alone.}
+\note{\textbf{Evaluation snapshot.} In the archived 50-case benchmark, direct LLM answers and the full verification pipeline each matched 47 of 50 expected verdicts (94\%). Mean measured times were 2.34 and 12.41 seconds per case, respectively.}
 
 \subsection*{Why use a verifier?}
 Suppose someone says, ``If the alarm sounds, the light turns on'' and ``The light is on.'' The light could be on for another reason. The verifier can show this by finding an assignment in which both statements are true and the alarm is off. This is a \emph{counterexample} to the claim that the alarm must have sounded.
@@ -126,12 +126,12 @@ The first-order verifier uses a limited search budget. If it produces no decisiv
 
 \clearpage
 \section{Practical evaluation on English inputs}
-The team's 50-case evaluation scores the final verdict for each English question. Translation fidelity is a separate question: two different formalizations can produce the same verdict.
+The archived benchmark used Groq with \texttt{openai/gpt-oss-120b} and scored the final verdict on 50 English cases. Verdict agreement measures the answer. Checking translation fidelity also requires comparing the proposed formulas with the original wording.
 
 \begin{center}
 \begin{tabularx}{\linewidth}{@{}Yrrr@{}}
 \toprule
-\textbf{Team benchmark} & \textbf{Cases} & \textbf{Correct} & \textbf{Accuracy}\\
+\textbf{Full pipeline by case type} & \textbf{Cases} & \textbf{Correct} & \textbf{Accuracy}\\
 \midrule
 Propositional logic & 25 & 24 & 96\%\\
 First-order logic & 22 & 22 & 100\%\\
@@ -141,23 +141,23 @@ Overall & 50 & 47 & 94\%\\
 \bottomrule
 \end{tabularx}
 \end{center}
-The team timed the running program from English input to final verdict. Across the 50 cases, the mean was \textbf{12.41 seconds per case}. The team's case analysis attributes the three missed verdicts to translation: one involved a pronoun, one involved scope, and one involved a propositional question with insufficient information. The \href{https://github.com/Vinay-Manjunath/LLM-to-Logic-Translation-and-Formal-Verification}{project repository} contains the team's detailed case explanations.
+The full pipeline missed two ambiguity cases and one propositional case. The \href{https://github.com/Vinay-Manjunath/LLM-to-Logic-Translation-and-Formal-Verification/tree/master/benchmark_results}{archived records} contain the case labels, model responses, and verdicts.
 
-\subsection*{What changed when the verifier was removed?}
+\subsection*{Direct answers and the full pipeline}
 \begin{center}
 \begin{tabularx}{\linewidth}{@{}Yrrr@{}}
 \toprule
 \textbf{Workflow} & \textbf{Correct / tested} & \textbf{Accuracy} & \textbf{Mean latency}\\
 \midrule
-LLM answers directly & 45/50 & 90\% & 4.3 s\\
+LLM answers directly & 47/50 & 94\% & 2.34 s\\
 LLM translates, verifier checks & 47/50 & 94\% & 12.41 s\\
 \bottomrule
 \end{tabularx}
 \end{center}
-Direct answers were faster. Across the 50 cases, the verification workflow returned two more correct verdicts overall, a difference of four percentage points. Its mean end-to-end time was about 8.1 seconds longer per case. This difference measures the two complete workflows, including their model calls. The team stopped at 50 cases when further requests exceeded the provider's daily quota.
+Both workflows had the same overall accuracy. The direct timing covers the model request, and the full-pipeline timing covers translation through the final verdict. These measurements do not isolate the solver's runtime. The team reported reaching the provider's daily quota when attempting additional live evaluation.
 
 \subsection*{Running the evaluation}
-From the project directory, run \api{python test_evaluation.py} with Groq access configured. The script evaluates the cases in its local test list, compares each verdict with its expected label, and writes \api{evaluation_results.csv} and \api{evaluation_report.json}. The repository linked above contains the team's explanations for the reported benchmark.
+Run \api{python test_evaluation.py} with the project's dependencies and Groq access configured. The script compares verdicts with the expected labels and writes new results to \api{benchmark_runs/}. The report quotes the archived run in \api{benchmark_results/}. A new run uses the current implementation and may produce different results.
 
 \clearpage
 \section{Example inference output}
@@ -246,7 +246,7 @@ If rain makes the ground wet, does finding wet ground prove that it rained? A la
 
 The LLM translates the rule as $R\to W$. Given wet ground ($W$), the verifier tests whether rain ($R$) must follow. It finds a counterexample: $W$ is true and $R$ is false. That single assignment satisfies everything the user stated, so the system can explain exactly why the evidence is insufficient. When the observation is instead that it is raining, as in the console example, the verifier shows why wet ground \emph{does} follow. In each case the displayed evidence comes from the computation that produced the verdict. Users can inspect both the rule and the decisive step, an approach also explored in work on solver-assisted language models~\cite{logiclm,faithful,pal}.
 
-On our 50 cases, verification produced two more correct verdicts overall (47 versus 45) and took about 8.1 seconds longer per case. The extra time is most useful when someone needs to justify a decision or challenge an unsupported claim. One limitation matters in practice: if the translator reverses the rule or drops a negation, the solver can correctly prove a conclusion about the wrong statement. Showing the English alongside its formal translation gives the user a chance to catch that error before accepting the proof.
+In the archived 50-case run, both workflows reached 94\% verdict agreement. Direct answers averaged 2.34 seconds and the full pipeline averaged 12.41 seconds. The practical benefit of verification is evidence a reader can check. If the translator reverses a rule or drops a negation, the solver can still correctly prove a conclusion about the wrong statement. Showing the English alongside its formal translation gives the user a chance to catch that error before accepting the proof.
 
 \begin{thebibliography}{9}
 \small\raggedright
