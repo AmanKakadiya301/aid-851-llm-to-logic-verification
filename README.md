@@ -2,25 +2,33 @@
 
 **AID 851 · Machine Reasoning course project**
 
-MT2025058 Kakadiya Aman Jitendrabhai 
-MT2025063 Kashyap Samitbhai Dhameliya
-MT2025068 M Vinay 
-MT2025090 Prasanna Kumar M
+[Final project report (PDF)](MR_Report.pdf) · [Editable LaTeX](report/MR_Report_Final.tex) · [Viva guide from zero](VIVA_GUIDE.md) · [Setup and offline demo](SUBMISSION.md) · [Deep testing report](DEEP_TESTING_REPORT.md)
 
-[Final project report (PDF)](report/MR_Report_Final.pdf) · [Editable LaTeX](report/MR_Report_Final.tex) · [Setup and viva demo](SUBMISSION.md) · [Deep testing report](DEEP_TESTING_REPORT.md)
+## Quick start
 
-**Run the offline demo:** from the repository root, run `python3 demo.py` with Python 3.10 or later. It uses bundled translations and runs the verifiers locally. To check your own formulas, run `python3 inference.py --formal PL` or `python3 inference.py --formal FOL`. For live English input, install `requirements.txt`, configure `GROQ_API_KEY` locally, and run `python3 inference.py`.
+Python 3.10 or later is required. From the repository root, run the offline demo without an API key:
 
-### Reading the evaluation evidence
+```bash
+python3 demo.py
+```
 
-| Workflow on the team's 50-case benchmark | Correct verdicts | Mean time per case |
-| --- | ---: | ---: |
-| LLM answers directly | 47/50 (94%) | 2.34 s |
-| LLM translates and the verifier checks | 47/50 (94%) | 12.41 s |
+The demo exercises propositional entailment, a counterexample, and first-order inference. To verify your own formulas offline, run `python3 inference.py --formal PL` or `python3 inference.py --formal FOL`. For English input, install `requirements.txt`, set `GROQ_API_KEY` locally, then run `python3 inference.py`. The interactive workflow shows the proposed formulas for review before verification.
 
-These are the archived measurements from the 50-case run. Direct timing covers the model request. Full-pipeline timing covers translation through the verdict. See the [benchmark summary](benchmark_results/benchmark_summary.json) and [per-case results](benchmark_results/benchmark_results.csv). The root evaluation CSV and JSON document a separate 12-case run. With Groq configured, `python3 test_evaluation.py` runs a fresh comparison and writes to `benchmark_runs/`.
+## Results and evidence
 
-The [offline summary](testing/results/summary.json), [case register](testing/results/cases.csv), and [controlled solver experiments](testing/ABLATION_REPORT.md) document the mathematical and implementation checks.
+In the [archived 50-case benchmark](benchmark_results/benchmark_summary.json), direct LLM answers and the full pipeline each matched **47/50 expected verdicts (94%)**. The direct model request averaged **2.34 s** and the full pipeline averaged **12.41 s**. The [per-case results](benchmark_results/benchmark_results.csv) and [full benchmark record](benchmark_results/benchmark_report.json) preserve the comparison. The full pipeline provides inspectable translations and solver evidence, while its added latency is a real cost. With Groq configured, `python3 test_evaluation.py` runs a fresh comparison and writes to `benchmark_runs/`.
+
+The [offline audit](testing/results/summary.json) records 3,481 passed checks, zero failed, and 106 skipped. The [case register](testing/results/cases.csv) lists individual checks. The [ablation report](testing/ABLATION_REPORT.md) documents the solver experiments. These offline checks assess formal reasoning and integration, not live translation accuracy.
+
+## Reproduce the offline checks
+
+```bash
+python3 -m pip install -r testing/requirements.txt
+python3 testing/run_all.py
+python3 -m unittest testing.practical_workflow
+```
+
+For a shorter run with no third-party packages, use `python3 demo.py` and `python3 -m unittest testing.practical_workflow`. See [SUBMISSION.md](SUBMISSION.md) for the viva sequence and [the report](MR_Report.pdf) for the evaluated scope and limitations.
 
 An LLM-assisted formal reasoning system that translates natural-language statements into **Propositional Logic (PL)** and **First-Order Logic (FOL)**, then independently verifies logical conclusions using automated theorem-proving techniques.
 
@@ -84,7 +92,7 @@ The central idea is:
 ### Propositional Logic Verification
 
 - Recursive-descent parsing.
-- Direct definitional clauses for implication and biconditional.
+- Implication and biconditional elimination.
 - Tseitin transformation into CNF.
 - DPLL-based SAT solving.
 - Unit propagation.
@@ -219,21 +227,32 @@ The verifier does not simply trust the LLM's conclusion. It checks the conclusio
 # 5. Project Structure
 
 ```text
-llm/translator.py
-logic/pl_verifier.py
-logic/fol_verifier.py
-logic/verification_pipeline.py
-inference.py
-test_pl_verifier.py
-test_fol_verifier.py
-test_llm.py
-test_pipeline.py
-test_evaluation.py
-testing/
-evaluation_report.json
-evaluation_results.csv
-requirements.txt
-README.md
+LLM-to-Logic-Translation-and-Formal-Verification/
+│
+├── llm/
+│   └── translator.py
+│
+├── logic/
+│   ├── pl_verifier.py
+│   ├── fol_verifier.py
+│   └── verification_pipeline.py
+│
+├── inference.py
+├── demo.py
+├── test_llm.py
+├── test_pl_verifier.py
+├── test_fol_verifier.py
+├── test_pipeline.py
+├── test_evaluation.py
+├── testing/
+│   ├── run_all.py
+│   └── results/
+├── benchmark_results/
+├── report/
+├── MR_Report.pdf
+│
+├── requirements.txt
+└── README.md
 ```
 
 ### Module Responsibilities
@@ -274,8 +293,7 @@ verify_fol(
     premises,
     conclusion,
     max_steps=10000,
-    max_clauses=5000,
-    timeout_seconds=3
+    max_clauses=5000
 )
 ```
 
@@ -301,8 +319,8 @@ display_pipeline_result(result)
 
 ## Prerequisites
 
-- Python 3.10 or later. The deep audit used Python 3.12.
-- A Groq account, API key, and internet access for live translation. The symbolic engines and offline audit can run without them.
+- Python 3.10 or later.
+- Groq API account, API key, and internet connection for optional live translation.
 
 ## Step 1: Clone the repository
 
@@ -341,7 +359,7 @@ Create a `.env` file in the project root:
 GROQ_API_KEY=your_groq_api_key
 ```
 
-The default Groq model is listed below. Set `GROQ_MODEL` to select another model for a separately recorded run.
+The translator uses the configured Groq model:
 
 ```text
 openai/gpt-oss-120b
@@ -349,39 +367,51 @@ openai/gpt-oss-120b
 
 Never commit your API key to GitHub.
 
-Add the following to `.gitignore`:
-
-```gitignore
-.env
-venv/
-__pycache__/
-*.pyc
-.pytest_cache/
-```
+The repository's `.gitignore` already excludes `.env` and local virtual environments.
 
 ---
 
 # 7. Running the Project
 
-Run commands from the directory containing this README. For the quickest start, see [the submission guide](SUBMISSION.md).
+From the project root:
+
+## Run the interactive verification pipeline
 
 ```bash
-# Offline demo with reviewed inputs and offline verification
-python demo.py
-python inference.py --formal PL
-python test_pl_verifier.py
-python test_fol_verifier.py
-python testing/run_all.py
-
-# Natural-language translation with Groq configured
-python inference.py
-python -m logic.verification_pipeline
-python test_llm.py
-python test_pipeline.py
-python testing/translation_audit.py --live --output testing/results/translation_live.json
+python3 inference.py
 ```
 
-`inference.py` accepts interactive input. The interactive English modes show suggested formulas for approval and offer manual verification if a draft is declined or translation fails. Run the direct PL or FOL modes to verify your own inputs without Groq. The module command runs a fixed live example. The key-free demo uses reviewed fixture replies through the production verifier and marks the transport as offline. Install the optional requirements in `testing/requirements.txt` to include SymPy, PySAT MiniSat22, and Hypothesis in the offline audit. The runner uses `testing/results/` for new evidence.
+## Run the translator
+
+```bash
+python3 test_llm.py
+```
+
+## Run the Propositional Logic verifier
+
+```bash
+python test_pl_verifier.py
+```
+
+## Run the First-Order Logic verifier
+
+```bash
+python test_fol_verifier.py
+```
+
+## Run the complete pipeline tests
+
+```bash
+python test_pipeline.py
+```
+
+## Run the offline integration audit
+
+```bash
+python3 testing/run_all.py
+```
+
+The complete audit requires the packages in `testing/requirements.txt`. Live provider calls need an API key and are evaluated separately.
 
 ---
 
@@ -574,7 +604,7 @@ The resulting clauses are:
 
 ### Tseitin Transformation
 
-Tseitin transformation introduces auxiliary variables and asserts the encoded root. Each original satisfying assignment extends to a satisfying CNF assignment. Projection onto the original variables recovers the original models. The native implication and biconditional gates keep clause count linear in the number of syntax-tree connectives.
+For complex propositional expressions, Tseitin transformation introduces auxiliary variables to produce an equivalent satisfiability-preserving CNF representation without potentially exponential formula expansion.
 
 ### DPLL Algorithm
 
@@ -1222,7 +1252,7 @@ The system uses verification statuses to communicate the outcome of reasoning.
 |---|---|
 | `ENTAILED` | The conclusion logically follows from the premises. |
 | `CONTRADICTED` | The implementation identifies the conclusion as contradicted. |
-| `UNKNOWN` | PL found models for both query polarities. FOL found no decisive refutation within its search. |
+| `UNKNOWN` | The verifier could not establish entailment or a supported definitive result. |
 | `INCONSISTENT_PREMISES` | The premises themselves are inconsistent. |
 
 ### Important distinction
@@ -1233,9 +1263,7 @@ First-order resolution is a semi-decision procedure: it can establish entailment
 
 Therefore, `UNKNOWN` must not be interpreted as `CONTRADICTED`.
 
-FOL reports each premise, entailment, and contradiction check under `resolution.checks`. Outcomes identify refutation, exhausted search, or the specific resource limit. `premises_consistent` is null when the engine has no certificate of consistency. The pipeline also reports `CLARIFICATION_REQUIRED`, `UNSUPPORTED_INPUT`, and `VERIFICATION_INCONCLUSIVE` when applicable. A translation marked structurally valid still requires semantic review.
-
-Inconsistent premises have their own verdict because classical logic permits arbitrary conclusions from a contradiction.
+Similarly, inconsistent premises need to be identified separately because classical logic permits deriving arbitrary conclusions from a contradiction.
 
 ---
 
@@ -1366,9 +1394,49 @@ The empty clause establishes that the premises together with the negated conclus
 
 # 13. Testing
 
-Run `python testing/run_all.py` for the offline case repository, mathematical and differential tests, isolated mutation testing, and mocked provider integration. The optional packages are pinned in `testing/requirements.txt`. The runner exits unsuccessfully if a case fails. It records skipped cases separately. The current run passes all executed checks. The revised FOL search matches all 800 reference verdicts at the original 500-step budget. The report records the earlier mismatches and two independently seeded follow-up comparisons.
+The project includes separate tests for translation, propositional reasoning, first-order reasoning, and end-to-end verification.
 
-See [the deep testing report](DEEP_TESTING_REPORT.md), [the case repository](testing/results/cases.json), and [the worked mathematical evidence](testing/MATHEMATICAL_VALIDATION.md). The uploaded historical `evaluation_report.json` and `evaluation_results.csv` contain verdict agreement from November 22, 2026. The annotated translation benchmark is in `testing/translation_benchmark.json`.
+| Test file | Purpose |
+|---|---|
+| `test_llm.py` | Natural-language translation tests |
+| `test_pl_verifier.py` | Propositional parsing and SAT verification |
+| `test_fol_verifier.py` | First-order parsing, unification, and resolution |
+| `test_pipeline.py` | End-to-end pipeline tests |
+| `testing/run_all.py` | Offline mathematical, integration, and regression audit |
+| `testing/practical_workflow.py` | Manual verification, review, and provider-failure regressions |
+
+Run all test modules individually:
+
+```bash
+python3 test_llm.py
+
+python test_pl_verifier.py
+
+python test_fol_verifier.py
+
+python test_pipeline.py
+
+python3 testing/run_all.py
+```
+
+### Testing strategy
+
+The test suite covers:
+
+- Basic propositional inference.
+- Modus Ponens.
+- Disjunctive Syllogism.
+- Biconditional reasoning.
+- Nested conditionals.
+- Contradictory premises.
+- Universal instantiation.
+- Existential witnesses.
+- Multiple predicates and relations.
+- Insufficient information.
+- Multi-step FOL inference.
+- Complex natural-language sentence structures.
+
+The end-to-end tests evaluate both translation quality and formal verification correctness.
 
 ---
 
@@ -1384,7 +1452,7 @@ Current limitations include:
 
 3. **First-order termination:** Resolution may fail to terminate for some non-entailed queries. Step and clause limits are used to constrain the search.
 
-4. **Equality reasoning:** Identity and equality are unsupported in both the translator and first-order verifier.
+4. **Equality reasoning:** Full first-order equality reasoning, such as paramodulation, is not implemented.
 
 5. **Domain assumptions:** The logical representation must explicitly encode relevant facts and assumptions. The verifier does not automatically introduce real-world knowledge.
 
@@ -1400,7 +1468,7 @@ Potential extensions include:
 
 - Improved translation validation and automatic schema repair.
 - Better detection and resolution of natural-language ambiguity.
-- Clause deduplication and subsumption in FOL resolution.
+- Further resolution indexing and stronger search heuristics.
 - Set-of-support resolution strategy.
 - Resolution indexing to reduce unnecessary clause comparisons.
 - Proof trace minimization.

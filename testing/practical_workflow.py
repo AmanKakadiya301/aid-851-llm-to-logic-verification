@@ -37,6 +37,35 @@ class PracticalWorkflowTests(TestCase):
         self.assertEqual(result["status"], "INVALID_FORMULAS")
         self.assertNotIn("verification", result)
 
+    def test_manual_equality_input_never_receives_a_fol_verdict(self):
+        result = pipeline.process_formulas(
+            "FOL", ["A = B", "P(A)"], "P(B)"
+        )
+        self.assertEqual(result["status"], "INVALID_FORMULAS")
+        self.assertIn("Equality is not supported", result["reason"])
+        self.assertNotIn("verification", result)
+
+    def test_undetermined_claim_returns_independently_valid_counterexample(self):
+        result = pipeline.process_formulas("PL", ["A -> L", "L"], "A")
+        verification = result["verification"]
+        self.assertEqual(verification["status"], "UNKNOWN")
+
+        model = verification["model"]
+        self.assertIn("A", model)
+        self.assertIn("L", model)
+        self.assertTrue((not model["A"]) or model["L"])
+        self.assertTrue(model["L"])
+        self.assertFalse(model["A"])
+
+    def test_denying_antecedent_does_not_prove_negated_consequent(self):
+        result = pipeline.process_formulas("PL", ["A -> L", "!A"], "!L")
+        verification = result["verification"]
+        self.assertEqual(verification["status"], "UNKNOWN")
+
+        model = verification["model"]
+        self.assertFalse(model["A"])
+        self.assertTrue(model["L"])
+
     def test_review_cancels_instead_of_verifying_a_wrong_draft(self):
         with patch.object(pipeline, "translate_to_logic", return_value=DRAFT):
             with patch.object(pipeline, "run_verification") as verify:
