@@ -2,6 +2,8 @@
 
 This guide follows the code and saved results in this repository. Start with the offline demo, then explain one result at each stage. The final report is `MR_Report.pdf` and the 50-case evidence is in `benchmark_results/`.
 
+For structured practice, open `viva/MR_Viva_Prep.html` in a browser. It contains 120 questions across 15 sections with examiner follow-ups, common mistakes, search and local study progress. Its source questions are in `viva/questions.json`.
+
 ## 1. The problem and the idea
 
 A language model can turn English into a logical formula, but a fluent answer can still contain a wrong inference. Our approach asks the model to propose a formalization and lets a separate program check the consequence. The user can review the proposed formulas. The formal verifier proves statements about those formulas. Translation fidelity is a separate concern.

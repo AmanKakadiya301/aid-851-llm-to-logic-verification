@@ -2,7 +2,7 @@
 
 **AID 851 · Machine Reasoning course project**
 
-[Final project report (PDF)](MR_Report.pdf) · [Editable LaTeX](report/MR_Report_Final.tex) · [Viva guide from zero](VIVA_GUIDE.md) · [Setup and offline demo](SUBMISSION.md) · [Deep testing report](DEEP_TESTING_REPORT.md)
+[Final project report (PDF)](MR_Report.pdf) · [Editable LaTeX](report/MR_Report_Final.tex) · [Interactive 120-question viva guide](viva/MR_Viva_Prep.html) · [Viva notes](VIVA_GUIDE.md) · [Setup and offline demo](SUBMISSION.md) · [Deep testing report](DEEP_TESTING_REPORT.md)
 
 ## Quick start
 
